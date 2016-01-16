@@ -1,0 +1,71 @@
+1. Update the packages:
+
+ $ sudo apt-get dist-upgrade
+
+2. Install the packages of subversion, gimp, meld, vim and git:
+
+ $ sudo apt-get install gimp meld subversion vim git
+
+3. Install this packages required by Carmen:
+
+ $ sudo apt-get install swig libgtk2.0-dev qt-sdk libimlib2 libimlib2-dev imagemagick libmagick++-dev libwrap0 \
+ libwrap0-dev tcpd libncurses5 libncurses5-dev libgsl0-dev libgsl0ldbl libdc1394-22 libdc1394-22-dev \
+ libdc1394-utils cmake libgtkglext1 libgtkglext1-dev libgtkglextmm-x11-1.2-0 libgtkglextmm-x11-1.2-dev \
+ libglade2-0 libglade2-dev freeglut3 freeglut3-dev libcurl3 libcurl3-nss libcurl4-nss-dev libglew1.5 \
+ libglew1.5-dev libglewmx1.5 libglewmx1.5-dev libglew-dev libkml0 libkml-dev liburiparser1 liburiparser-dev \
+ libusb-1.0-0 libusb-1.0-0-dev libusb-dev libxi-dev libxi6 libxmu-dev libxmu6 build-essential libforms-dev \
+ byacc flex doxygen libespeak-dev
+
+4. Install the Java:
+
+ $ sudo add-apt-repository ppa:webupd8team/java
+ $ sudo apt-get update && sudo apt-get install oracle-jdk8-installer
+ $ sudo update-alternatives --display java
+
+Edit the file /etc/environment:
+
+ $ sudo gedit /etc/environment
+
+Adicione no final do arquivo:
+
+JAVA_HOME=/usr/lib/jvm/java-8-oracle
+
+5. Install the eclipse
+
+First download eclipse from:
+
+ [http://www.eclipse.org/downloads/]
+
+It's recommended utilize the Eclipse IDE for C/C++ Developers. The current version of Eclipse is eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz
+
+Unzip the eclipse:
+
+ $ cd Downloads/
+ $ sudo mv eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz  /opt
+ $ cd /opt/
+ $ sudo tar -xvf eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz 
+
+Create a desktop link e edit him in /usr/share/applications:
+
+ $sudo gedit /usr/share/applications/eclipse.desktop
+
+Put the below content in file :
+
+ [Desktop Entry]
+ Name=Eclipse
+ Type=Application
+ Exec=/opt/eclipse/eclipse
+ Terminal=false
+ Icon=/opt/eclipse/icon.xpm
+ Comment=Integrated Development Environment
+ NoDisplay=false
+ Categories=Development;IDE
+ Name[en]=Eclipse
+
+6. Install the dependencies of PCL:
+ $ sudo apt-get install libeigen3-dev libboost-all-dev libflann-dev libvtk5-dev cmake-gui
+
+7. Install the dependencies of OPENCV 3.1:
+ $ sudo apt-get install build-essential
+ $ sudo apt-get install cmake git libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev
+ $ sudo apt-get install python-dev python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev libdc1394-22-dev
