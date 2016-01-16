@@ -34,7 +34,7 @@ JAVA_HOME=/usr/lib/jvm/java-8-oracle
 
 First download eclipse from:
 
- [http://www.eclipse.org/downloads/]
+ [http://www.eclipse.org/downloads Eclipse]
 
 It's recommended utilize the Eclipse IDE for C/C++ Developers. The current version of Eclipse is eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz
 
