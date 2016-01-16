@@ -2,7 +2,7 @@
 
 ![LCAD Logo](http://www.lcad.inf.ufes.br/wiki/skins/common/images/wiki.png) CARMEN, the Carnegie Mellon Robot Navigation Toolkit, is an open-source collection of software for mobile robot control. CARMEN is modular software designed to provide basic navigation primatives including: base and sensor control, logging, obstacle avoidance, localization, path planning, and mapping.
 
-The CARMEN LCAD is a modification of original code of CARMEN with additions of LCAD.
+The CARMEN LCAD is Version of the carmen robot framework developed by LCAD for IARA - Intelligent Autonomous Robotic Autonomobile. 
 
 ## About LCAD
 
