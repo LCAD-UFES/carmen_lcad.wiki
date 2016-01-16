@@ -1,14 +1,14 @@
 1. Update the packages:
 
- $ sudo apt-get dist-upgrade
+ sudo apt-get dist-upgrade
 
 2. Install the packages of subversion, gimp, meld, vim and git:
 
- $ sudo apt-get install gimp meld subversion vim git
+ sudo apt-get install gimp meld subversion vim git
 
 3. Install this packages required by Carmen:
 
- $ sudo apt-get install swig libgtk2.0-dev qt-sdk libimlib2 libimlib2-dev imagemagick libmagick++-dev libwrap0 \
+ sudo apt-get install swig libgtk2.0-dev qt-sdk libimlib2 libimlib2-dev imagemagick libmagick++-dev libwrap0 \
  libwrap0-dev tcpd libncurses5 libncurses5-dev libgsl0-dev libgsl0ldbl libdc1394-22 libdc1394-22-dev \
  libdc1394-utils cmake libgtkglext1 libgtkglext1-dev libgtkglextmm-x11-1.2-0 libgtkglextmm-x11-1.2-dev \
  libglade2-0 libglade2-dev freeglut3 freeglut3-dev libcurl3 libcurl3-nss libcurl4-nss-dev libglew1.5 \
@@ -18,36 +18,36 @@
 
 4. Install the Java:
 
- $ sudo add-apt-repository ppa:webupd8team/java
- $ sudo apt-get update && sudo apt-get install oracle-jdk8-installer
- $ sudo update-alternatives --display java
+ sudo add-apt-repository ppa:webupd8team/java
+ sudo apt-get update && sudo apt-get install oracle-jdk8-installer
+ sudo update-alternatives --display java
 
 Edit the file /etc/environment:
 
- $ sudo gedit /etc/environment
+ sudo gedit /etc/environment
 
 Adicione no final do arquivo:
 
-JAVA_HOME=/usr/lib/jvm/java-8-oracle
+ JAVA_HOME=/usr/lib/jvm/java-8-oracle
 
 5. Install the eclipse
 
 First download eclipse from:
 
- [http://www.eclipse.org/downloads Eclipse]
+ http://www.eclipse.org/downloads/
 
 It's recommended utilize the Eclipse IDE for C/C++ Developers. The current version of Eclipse is eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz
 
 Unzip the eclipse:
 
- $ cd Downloads/
- $ sudo mv eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz  /opt
- $ cd /opt/
- $ sudo tar -xvf eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz 
+ cd Downloads/
+ sudo mv eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz  /opt
+ cd /opt/
+ sudo tar -xvf eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz 
 
 Create a desktop link e edit him in /usr/share/applications:
 
- $sudo gedit /usr/share/applications/eclipse.desktop
+ sudo gedit /usr/share/applications/eclipse.desktop
 
 Put the below content in file :
 
@@ -63,9 +63,56 @@ Put the below content in file :
  Name[en]=Eclipse
 
 6. Install the dependencies of PCL:
- $ sudo apt-get install libeigen3-dev libboost-all-dev libflann-dev libvtk5-dev cmake-gui
+ sudo apt-get install libeigen3-dev libboost-all-dev libflann-dev libvtk5-dev cmake-gui
 
 7. Install the dependencies of OPENCV 3.1:
- $ sudo apt-get install build-essential
- $ sudo apt-get install cmake git libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev
- $ sudo apt-get install python-dev python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev libdc1394-22-dev
+ sudo apt-get install build-essential
+ sudo apt-get install cmake git libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev
+ sudo apt-get install python-dev python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev libdc1394-22-dev
+
+8. Execute the below commands:
+ sudo su
+ cd /usr/local/
+ wget http://bullet.googlecode.com/files/bullet-2.78-r2387.tgz
+ wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz
+ wget http://www.kvaser.com/software/7330130980754/V5_3_0/linuxcan.tar.gz
+ tar -xvf bullet-2.78-r2387.tgz
+ tar -xvf linuxcan.tar.gz
+ tar -xvf FANN-2.2.0-Source.tar.gz
+ mv bullet-2.78 bullet
+ cd bullet
+ ./configure
+ make
+ make install
+ cd ..
+ cd linuxcan
+ make
+ make install
+ cd ..
+ cd FANN-2.2.0-Source
+ mkdir build
+ cd build
+ cmake ..
+ make
+ make install
+ cd ../..
+ rm bullet-2.78-r2387.tgz FANN-2.2.0-Source.tar.gz linuxcan.tar.gz
+
+9. Install the OPENCV:
+
+Coloque o opencv em uma pasta que você queria, normalmente no LCAD é usado /usr/local:
+
+ sudo su
+ cd /usr/local
+ git clone https://github.com/Itseez/opencv.git
+ git clone https://github.com/Itseez/opencv_contrib.git
+ cd opencv
+ git checkout 3.1.0
+ cd /opt/opencv_contrib
+ git checkout 3.1.0
+ cd ../opencv
+ mkdir build
+ cd build
+ cmake -D CMAKE_BUILD_TYPE=Release -D WITH_TBB=ON -D WITH_CUDA=OFF -D BUILD_NEW_PYTHON_SUPPORT=ON -D WITH_V4L=ON -D INSTALL_C_EXAMPLES=ON -D INSTALL_PYTHON_EXAMPLES=ON -D BUILD_EXAMPLES=ON -D WITH_QT=ON -D WITH_OPENGL=ON ..
+ make -j7
+ sudo make install
