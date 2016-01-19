@@ -34,9 +34,7 @@ Adicione no final do arquivo:
 
 5. Install the eclipse
 
-First download eclipse from:
-
- http://www.eclipse.org/downloads/
+First download eclipse from http://www.eclipse.org/downloads/.
 
 It's recommended utilize the Eclipse IDE for C/C++ Developers. The current version of Eclipse is eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz
 
@@ -104,17 +102,13 @@ Put the below content in file :
 
 9. Install the OPENCV:
 
-Coloque o opencv em uma pasta que você queria, normalmente no LCAD é usado /usr/local:
+Put the OPENCV folder in a place you want.In LCAD is used the folder <code>/usr/local</code>:
 
  sudo su
  cd /usr/local
  git clone https://github.com/Itseez/opencv.git
  git clone https://github.com/Itseez/opencv_contrib.git
  cd opencv
- git checkout 3.1.0
- cd /opt/opencv_contrib
- git checkout 3.1.0
- cd ../opencv
  mkdir build
  cd build
  cmake -D WITH_TBB=ON -D WITH_CUDA=OFF -D BUILD_NEW_PYTHON_SUPPORT=ON -D WITH_V4L=ON -D INSTALL_C_EXAMPLES=ON -D INSTALL_PYTHON_EXAMPLES=ON -D BUILD_EXAMPLES=ON -D WITH_QT=ON -D WITH_OPENGL=ON -D WITH_VTK=ON ..
@@ -125,6 +119,18 @@ Edit the file /etc/ld.so.conf.d/opencv.conf:
 
  gedit /etc/ld.so.conf.d/opencv.conf
 
+Put the below content in file:
+
+ /usr/local/lib
+
+Execute in terminal:
+
+ ldconfig
+
+Edit file /etc/bash.bashrc:
+
+ gedit /etc/bash.bashrc
+
 Put the below content at end of file:
 
  PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
@@ -133,3 +139,131 @@ Put the below content at end of file:
 Exit of root:
  
  exit
+
+10. Download the CARMEN_LCAD and MAE
+
+Clone the repository of CARMEN_LCAD:
+
+ git clone https://github.com/LCAD-UFES/carmen_lcad.git
+
+Execute a checkout of MAE:
+ 
+ svn co http://www.lcad.inf.ufes.br/svn/MAE
+
+ Attention: So you'll get download MAE you need a LCAD account. For more informations access http://www.lcad.inf.ufes.br
+
+Open the file <code>~/.bashrc</code>:
+
+ gedit ~/.bashrc
+
+Place in your the below content:
+
+ #CARMEN
+ export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
+ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib:/usr/lib/x86_64-linux-gnu:/usr/lib/i386-linux-gnu/:/usr/lib/libkml
+ export CARMEN_HOME=~/carmen
+ #MAE
+ export MAEHOME=~/MAE
+ export PATH=$PATH:$MAEHOME/bin
+
+11. Additional installs:
+
+Reopen the terminal and install the packages imlib and flycapture: 
+
+ cd $CARMEN_HOME/ubuntu_packages/
+ sudo dpkg -i imlib_1.9.15-20_amd64.deb 
+ sudo dpkg -i imlib-devel_1.9.15-20_amd64.deb
+ tar -xvf flycapture2-2.5.3.4-amd64-pkg.tgz
+ cd flycapture2-2.5.3.4-amd64/
+ sudo apt-get install libglademm-2.4-1c2a
+ sudo apt-get install libglademm-2.4-dev
+ sudo apt-get install libgtkmm-2.4-dev
+ sudo sh install_flycapture.sh
+
+Make the links:
+ sudo ln -s /usr/lib64/libgdk_imlib.so.1.9.15 /usr/lib64/libgdk_imlib.a
+ sudo ln -s /usr/src/linux-headers-3.19.0-45/ /usr/src/linux
+
+Install PCL:
+
+ sudo add-apt-repository ppa:v-launchpad-jochen-sprickerhof-de/pcl
+ sudo apt-get update
+ sudo apt-get install libpcl-all
+
+Install Kinect Camera:
+ 
+ sudo su
+ apt-get install libudev-dev
+ cd /usr/local
+ wget http://sourceforge.net/projects/libusb/files/libusb-1.0/libusb-1.0.19/libusb-1.0.19.tar.bz2
+ tar xvf libusb-1.0.19.tar.bz2
+ cd libusb-1.0.19
+ ./configure
+ make
+ make install
+
+Install TPLIB:
+
+ mkdir /usr/local/tplib
+ cd /usr/local/tplib
+ git clone git://github.com/OpenKinect/libfreenect.git
+ cd libfreenect
+ mkdir build
+ cd build
+ cmake ..
+ cp src/libfreenect.pc /usr/local/tplib/
+ make
+ cp ../src/libfreenect.pc.in src/libfreenect.pc 
+ cp ../fakenect/fakenect.sh.in fakenect/fakenect.sh
+ make install
+ ldconfig /usr/local/lib64/
+ exit
+
+Execute:
+
+ glview
+
+If give error, try:
+
+ freenect-glview
+
+If give error, execute:
+
+ sudo ldconfig /usr/local/lib
+
+Install library G2O:
+
+ sudo apt-get install cmake libsuitesparse-dev libqt4-dev qt4-qmake libqglviewer-dev -y
+ cd /usr/local/
+ sudo svn co https://svn.openslam.org/data/svn/g2o
+ cd /usr/local/g2o/trunk/build/
+ sudo cmake ../ -DBUILD_CSPARSE=ON -DG2O_BUILD_DEPRECATED_TYPES=ON -DG2O_BUILD_LINKED_APPS=ON
+ sudo make
+ sudo make install
+
+Packages additional:
+
+ cd $CARMEN_HOME/ubuntu_packages/
+ sudo dpkg -i zlib1g_1.2.3.4.dfsg-3ubuntu4_amd64.deb
+ sudo dpkg -i zlib1g-dev_1.2.3.4.dfsg-3ubuntu4_amd64.deb
+ sudo ln -s /usr/lib/x86_64-linux-gnu/libboost_thread.so /usr/lib/x86_64-linux-gnu/libboost_thread-mt.so
+
+Close all terminals and execute:
+
+cd $CARMEN_HOME/src
+./configure --nojava --nocuda
+  Should the C++ tools be installed for CARMEN: [Y/n] Y
+  Should Python Bindings be installed: [y/N] y
+  Searching for Python2.4... Should the old laser server be used instead of the new one: [y/N] N
+  Install path [/usr/local/]: 
+  Robot numbers [*]: 1,2
+make
+
+If give error of libusb.h, edit the file <code>/usr/local/include/libfreenect.hpp</code>:
+
+ sudo vim /usr/local/include/libfreenect.hpp
+
+And alter the line <code>#include <libusb.h></code> to:
+
+ #include <libusb-1.0/libusb.h>
+
