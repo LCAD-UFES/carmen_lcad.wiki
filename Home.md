@@ -8,7 +8,7 @@ The CARMEN LCAD is Version of the carmen robot framework developed by LCAD for I
 
 The goal of the High Performance Computing Laboratory (LCAD) is to provide a computational environment that supports processing of multiple applications that require or benefit from parallel processing / distribution. The implementation of LCAD was made possible by CTPETRO INFRA notice resources - FINEP, aiming to provide universities and research centers in the basic infrastructure necessary for research and development in the oil industry context. Today, LCAD acts not only in the oil industry-related projects, but also projects in the scientific community at large that require high processing power / memory and storage capacity.
 
-To learn more about our participation in the "Amazon Picking Challenge" visit: Amazon_Picking_Challenge
+To learn more about our participation in the "Amazon Picking Challenge" visit: http://www.lcad.inf.ufes.br/wiki/index.php/Amazon_Picking_Challenge
 
 To learn more about the "Autonomous UFES vehicle" visit the project blog: http://lcadufes.wordpress.com
 
