@@ -15,7 +15,7 @@ The following tutorial is for install CARMEN LCAD. He was tested in Ubuntu 14.04
  libdc1394-utils cmake libgtkglext1 libgtkglext1-dev libgtkglextmm-x11-1.2-0 libgtkglextmm-x11-1.2-dev \
  libglade2-0 libglade2-dev freeglut3 freeglut3-dev libcurl3 libcurl3-nss libcurl4-nss-dev libglew1.5 \
  libglew1.5-dev libglewmx1.5 libglewmx1.5-dev libglew-dev libkml0 libkml-dev liburiparser1 liburiparser-dev \
- libusb-1.0-0 libu sb-1.0-0-dev libusb-dev libxi-dev libxi6 libxmu-dev libxmu6 build-essential libforms-dev \
+ libusb-1.0-0 libusb-1.0-0-dev libusb-dev libxi-dev libxi6 libxmu-dev libxmu6 build-essential libforms-dev \
  byacc flex doxygen libespeak-dev libtiff4-dev tcsh
 
 4. Install the Java:
