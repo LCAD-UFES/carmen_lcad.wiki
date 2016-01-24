@@ -68,9 +68,12 @@ Put the below content in file :
 
 7. Install the dependencies of OPENCV 3.1:
 
- sudo apt-get install build-essential
- sudo apt-get install cmake git libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev
- sudo apt-get install python-dev python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev libdc1394-22-dev
+ sudo apt-get install build-essential cmake git libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev \
+ libswscale-dev python-dev python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev \
+ libdc1394-22-dev libtiff4-dev libopenexr-dev python-tk libtbb-dev libeigen3-dev yasm libfaac-dev \
+ libopencore-amrnb-dev libopencore-amrwb-dev libtheora-dev libvorbis-dev libxvidcore-dev libx264-dev libqt4-dev \
+ libqt4-opengl-dev sphinx-common texlive-latex-extra libv4l-dev libavcodec-dev libavformat-dev libswscale-dev ant \ 
+ libvtk5-qt4-dev
 
 8. Execute the below commands:
 
