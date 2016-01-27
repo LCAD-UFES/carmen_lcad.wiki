@@ -77,6 +77,7 @@ Put the below content in file :
 
 8. Execute the below commands:
 
+ sudo su
  cd /usr/local/
  wget http://bullet.googlecode.com/files/bullet-2.78-r2387.tgz
  wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz
@@ -102,6 +103,7 @@ Put the below content in file :
  make install
  cd ../..
  rm bullet-2.78-r2387.tgz FANN-2.2.0-Source.tar.gz linuxcan.tar.gz
+ exit
 
 9. Install the OPENCV:
 
@@ -162,7 +164,6 @@ Open the file <code>~/.bashrc</code>:
 Place in your the below content:
 
  #CARMEN
- export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
  export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib:/usr/lib/x86_64-linux-gnu:/usr/lib/i386-linux-gnu/:/usr/lib/libkml
  export CARMEN_HOME=~/carmen
  #MAE
@@ -185,7 +186,7 @@ Reopen the terminal and install the packages imlib and flycapture:
 
 Make the links:
  sudo ln -s /usr/lib64/libgdk_imlib.so.1.9.15 /usr/lib64/libgdk_imlib.a
- sudo ln -s /usr/src/linux-headers-3.19.0-45/ /usr/src/linux
+ sudo ln -s /usr/src/linux-headers-3.19.0-47/ /usr/src/linux
 
 Install PCL:
 
@@ -219,7 +220,7 @@ Install TPLIB:
  cp ../src/libfreenect.pc.in src/libfreenect.pc 
  cp ../fakenect/fakenect.sh.in fakenect/fakenect.sh
  make install
- ldconfig /usr/local/lib64/
+ ldconfig
  exit
 
 Execute:
@@ -238,18 +239,13 @@ Install library G2O:
 
  sudo apt-get install cmake libsuitesparse-dev libqt4-dev qt4-qmake libqglviewer-dev -y
  cd /usr/local/
- sudo svn co https://svn.openslam.org/data/svn/g2o
- cd /usr/local/g2o/trunk/build/
+ sudo git clone https://github.com/RainerKuemmerle/g2o.git
+ cd /usr/local/g2o/
+ sudo mkdir build
+ cd build 
  sudo cmake ../ -DBUILD_CSPARSE=ON -DG2O_BUILD_DEPRECATED_TYPES=ON -DG2O_BUILD_LINKED_APPS=ON
  sudo make
  sudo make install
-
-Packages additional:
-
- cd $CARMEN_HOME/ubuntu_packages/
- sudo dpkg -i zlib1g_1.2.3.4.dfsg-3ubuntu4_amd64.deb
- sudo dpkg -i zlib1g-dev_1.2.3.4.dfsg-3ubuntu4_amd64.deb
- sudo ln -s /usr/lib/x86_64-linux-gnu/libboost_thread.so /usr/lib/x86_64-linux-gnu/libboost_thread-mt.so
 
 Close all terminals and execute:
 
