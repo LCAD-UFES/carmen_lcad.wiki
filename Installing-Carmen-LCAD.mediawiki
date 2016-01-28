@@ -249,14 +249,14 @@ Install library G2O:
 
 Close all terminals and execute:
 
-cd $CARMEN_HOME/src
-./configure --nojava --nocuda
-  Should the C++ tools be installed for CARMEN: [Y/n] Y
-  Should Python Bindings be installed: [y/N] y
-  Searching for Python2.4... Should the old laser server be used instead of the new one: [y/N] N
-  Install path [/usr/local/]: 
-  Robot numbers [*]: 1,2
-make
+ cd $CARMEN_HOME/src
+ ./configure --nojava --nocuda
+   Should the C++ tools be installed for CARMEN: [Y/n] Y
+   Should Python Bindings be installed: [y/N] y
+   Searching for Python2.4... Should the old laser server be used instead of the new one: [y/N] N
+   Install path [/usr/local/]: 
+   Robot numbers [*]: 1,2
+ make
 
 If give error of libusb.h, edit the file <code>/usr/local/include/libfreenect.hpp</code>:
 
