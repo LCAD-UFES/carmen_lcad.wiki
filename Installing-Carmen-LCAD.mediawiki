@@ -1,3 +1,5 @@
+This tutorial is old, use the updated here: http://www.lcad.inf.ufes.br/wiki/index.php/Instalação_Carmen_para_Ubuntu_14.04
+
 The following tutorial is for install CARMEN LCAD. He was tested in Ubuntu 14.04 LTS.
 
 1. Update the packages:
