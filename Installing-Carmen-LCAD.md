@@ -1,0 +1,342 @@
+###The following tutorial is for install CARMEN LCAD. It was tested in Ubuntu 14.04.5 LTS.
+
+Update apt:
+```
+sudo apt-get update
+```
+Install the packages of subversion, gimp, meld, vim and git:
+```
+sudo apt-get install gimp meld subversion vim git
+```
+Download Carmen through git (do it while doing the next steps):
+```
+git clone https://github.com/LCAD-UFES/carmen_lcad.git
+```
+Download MAE through git:
+```
+git clone https://github.com/LCAD-UFES/MAE.git
+```
+Install this packages required by Carmen:
+```
+sudo apt-get install swig \
+libgtk2.0-dev \
+qt-sdk \
+libimlib2 libimlib2-dev \
+imagemagick libmagick++-dev \
+libwrap0 libwrap0-dev tcpd \
+libncurses5 libncurses5-dev \
+libgsl0-dev libgsl0ldbl \
+libdc1394-22 libdc1394-22-dev libdc1394-utils \
+cmake \
+libgtkglext1 libgtkglext1-dev \
+libgtkglextmm-x11-1.2-0 libgtkglextmm-x11-1.2-dev \
+libglade2-0 libglade2-dev \
+freeglut3 freeglut3-dev \
+libcurl3 libcurl3-nss libcurl4-nss-dev \
+libglew1.5 libglew1.5-dev libglewmx1.5 libglewmx1.5-dev libglew-dev \
+libkml0 libkml-dev \
+liburiparser1 liburiparser-dev \
+libusb-1.0-0 libusb-1.0-0-dev libusb-dev \
+libxi-dev libxi6 \
+libxmu-dev libxmu6 \
+build-essential libforms-dev \
+byacc \
+flex \
+doxygen \
+libespeak-dev libfftw3-dev
+```
+In the case an error occur because of  libcheese-gtk23, install the packages below before installing the packages above: 
+```
+sudo apt-get install libglew-dev libcheese7 libcheese-gtk23 libclutter-gst-2.0-0 libcogl15 libclutter-gtk-1.0-0 libclutter-1.0-0
+```
+Installing Java:
+obs: if You want the most updated Java version for personal use, change oracle-jdk7-installer to oracle-java8-installer
+```
+sudo add-apt-repository ppa:webupd8team/java
+sudo apt-get update && sudo apt-get install oracle-jdk7-installer
+update-alternatives --display java
+```
+Edit the file /etc/environment:
+```
+sudo gedit /etc/environment
+```
+Add to the end of the file (if installed java 8 change java-7-oracle to java-8-oracle):
+```
+JAVA_HOME=/usr/lib/jvm/java-7-oracle
+```
+Installing Eclipse:
+Download Eclipse from: 
+```
+https://www.eclipse.org/downloads/eclipse-packages/
+```
+It's recommended utilize the Eclipse IDE for C/C++ Developers. The current version of Eclipse is eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz
+
+Unzip the eclipse:
+```
+cd Downloads/
+sudo mv eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz  /opt
+cd /opt/
+sudo tar -xvf eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz 
+```
+Create a desktop link e edit it in /usr/share/applications:
+```
+sudo gedit /usr/share/applications/eclipse.desktop
+```
+Put the below content in file :
+```
+[Desktop Entry]
+Name=Eclipse
+Type=Application
+Exec=/opt/eclipse/eclipse
+Terminal=false
+Icon=/opt/eclipse/icon.xpm
+Comment=Integrated Development Environment
+NoDisplay=false
+Categories=Development;IDE
+Name[en]=Eclipse
+```
+8. Install the dependencies of PCL:
+```
+sudo apt-get install libeigen3-dev libboost-all-dev libflann-dev libvtk5-dev cmake-gui
+```
+Install OPENCV 3.1:
+```
+sudo mkdir /opt/opencv3.1.0/
+cd /opt/opencv3.1.0/
+sudo git clone https://github.com/Itseez/opencv.git
+sudo git clone https://github.com/Itseez/opencv_contrib.git
+cd opencv
+sudo git checkout 3.1.0
+cd /opt/opencv3.1.0/opencv_contrib
+sudo git checkout 3.1.0
+cd /opt/opencv3.1.0/opencv
+sudo mkdir build
+cd build
+sudo cmake -D -DWITH_IPP=ON -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local -D OPENCV_EXTRA_MODULES_PATH=/opt/opencv3.1.0/opencv_contrib/modules /opt/opencv3.1.0/opencv/
+sudo make
+sudo make install
+```
+Execute the below commands:
+```
+sudo su
+cd /usr/local/
+wget http://downloads.sourceforge.net/project/opencvlibrary/opencv-unix/2.4.9/opencv-2.4.9.zip
+wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/bullet/bullet-2.78-r2387.tgz
+wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz
+wget http://www.kvaser.com/software/7330130980754/V5_3_0/linuxcan.tar.gz
+tar -xvf bullet-2.78-r2387.tgz
+unzip opencv-2.4.9.zip 
+tar -xvf linuxcan.tar.gz
+tar -xvf FANN-2.2.0-Source.tar.gz
+mv bullet-2.78 bullet
+cd bullet
+./configure
+make
+make install
+cd ..
+cd linuxcan
+make
+make install
+cd ..
+cd FANN-2.2.0-Source
+mkdir build
+cd build
+cmake ..
+make
+make install
+```
+Edit the file /etc/ld.so.conf.d/opencv.conf:
+```
+gedit /etc/ld.so.conf.d/opencv.conf
+```
+Add to it's end:
+```
+/usr/local/lib
+```
+Execute:
+```
+ldconfig
+```
+edit /etc/bash.bashrc:
+```
+gedit /etc/bash.bashrc
+```
+Add to it's end:
+```
+PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
+export PKG_CONFIG_PATH
+```
+Exit root:
+```
+exit
+```
+Open the file ~/.bashrc:
+```
+gedit ~/.bashrc
+```
+Place in yours the content below:
+```
+#CARMEN
+export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib:/usr/lib/x86_64-linux-gnu:/usr/lib/i386-linux-gnu/:/usr/lib/libkml
+export CARMEN_HOME=~/carmen_lcad
+
+#MAE
+export MAEHOME=~/MAE
+export PATH=$PATH:$MAEHOME/bin
+```
+
+
+Additional installs:
+
+Reopen the terminal and install the packages imlib and flycapture: 
+```
+cd $CARMEN_HOME/ubuntu_packages/
+sudo dpkg -i imlib_1.9.15-20_amd64.deb 
+sudo dpkg -i imlib-devel_1.9.15-20_amd64.deb
+tar -xvf flycapture2-2.5.3.4-amd64-pkg.tgz
+cd flycapture2-2.5.3.4-amd64/
+sudo apt-get install libglademm-2.4-1c2a
+sudo apt-get install libglademm-2.4-dev
+sudo apt-get install libgtkmm-2.4-dev
+sudo sh install_flycapture.sh
+```
+Make the links:
+```
+sudo ln -s /usr/lib64/libgdk_imlib.so.1.9.15 /usr/lib64/libgdk_imlib.a
+sudo ln -s /usr/src/linux-headers-3.8.0-30/ /usr/src/linux
+```
+Install PCL:
+```
+sudo add-apt-repository ppa:v-launchpad-jochen-sprickerhof-de/pcl
+sudo apt-get update
+sudo apt-get install libpcl-all
+```
+Install Kinect Camera:
+```
+sudo su
+cd /usr/local
+wget http://sourceforge.net/projects/libusb/files/libusb-1.0/libusb-1.0.19/libusb-1.0.19.tar.bz2
+tar xvf libusb-1.0.19.tar.bz2
+cd libusb-1.0.19
+./configure
+make
+make install
+```
+if a error occur during installation, execute:
+```
+sudo apt-get install libudev-dev
+```
+Install TPLIB:
+```
+mkdir /usr/local/tplib
+cd /usr/local/tplib
+git clone git://github.com/OpenKinect/libfreenect.git
+cd libfreenect
+mkdir build
+cd build
+cmake ..
+cp src/libfreenect.pc /usr/local/tplib/
+make
+cp ../src/libfreenect.pc.in src/libfreenect.pc 
+cp ../fakenect/fakenect.sh.in fakenect/fakenect.sh
+make install
+ldconfig /usr/local/lib64/
+exit
+```
+Execute:
+```
+glview
+```
+If give error, try:
+```
+freenect-glview
+```
+If give error, execute:
+```
+sudo ldconfig /usr/local/lib
+```
+Install library G2O:
+```
+sudo apt-get install cmake libsuitesparse-dev libqt4-dev qt4-qmake
+cd /usr/local/
+sudo svn co https://svn.openslam.org/data/svn/g2o
+cd /usr/local/g2o/trunk/build/
+sudo cmake ../ -DBUILD_CSPARSE=ON -DG2O_BUILD_DEPRECATED_TYPES=ON -DG2O_BUILD_LINKED_APPS=ON
+sudo make
+sudo make install
+```
+Create the link of boost:
+```
+sudo ln -s /usr/lib/x86_64-linux-gnu/libboost_thread.so /usr/lib/x86_64-linux-gnu/libboost_thread-mt.so
+```
+Install the dependencies of MAE:
+```
+sudo apt-get install make g++ freeglut3-dev byacc libforms-dev libtiff4-dev libXi-dev libXmu-dev doxygen tcsh flex libdc1394-22-dev
+```
+Install MAE itself:
++ Enter MAE directory:
+```
+cd $MAEHOME
+```
++ Compile MAE:
+```
+make
+```
++ Check if libnet_conn.a was created at $MAEHOME/lib
++ Check if netcomp was created at $MAEHOME/bin
+
+Install Dlib:
+```
+cd /usr/local
+sudo su
+git clone https://github.com/davisking/dlib.git
+cd dlib/
+mkdir build
+cd build/
+cmake .. {Vai reclamar de coisas CUDA. Mas pode compilar sem suporte a CUDA}
+make
+make install
+```
+Close all terminals and execute:
+```
+cd $CARMEN_HOME/src
+./configure --nojava --nocuda --nozlib
+  Should the C++ tools be installed for CARMEN: [Y/n] Y
+  Should Python Bindings be installed: [y/N] N
+  Searching for Python2.4... Should the old laser server be used instead of the new one: [y/N] N
+  Install path [/usr/local/]: 
+  Robot numbers [*]: 1,2
+```
+Before compiling CARMEN, we need to compile the module tracker beforehand for navigator_spline to work:
+```
+cd $CARMEN_HOME/src/tracker
+make
+```
+It will give an error compiling, but it's okay.
+
+To compile CARMEN, run:
+```
+cd $CARMEN_HOME/src
+make
+```
+If give error of libusb.h, edit the file <code>/usr/local/include/libfreenect.hpp</code>:
+```
+sudo vim /usr/local/include/libfreenect.hpp
+```
+And alter the line `#include <libusb.h>` to:
+```
+#include <libusb-1.0/libusb.h>
+```
+If an error occur because of z_stream, try:
+```
+cd $CARMEN_HOME/src
+make clean
+./configure --nojava --nocuda
+  Should the C++ tools be installed for CARMEN: [Y/n] Y
+  Should Python Bindings be installed: [y/N] N
+  Searching for Python2.4... Should the old laser server be used instead of the new one: [y/N] N
+  Install path [/usr/local/]: 
+  Robot numbers [*]: 1,2
+make
+```
