@@ -1,5 +1,12 @@
-###The following tutorial is for install CARMEN LCAD. It was tested in Ubuntu 14.04.5 LTS.
+These are the instructions for a fresh install of CARMEN. It is expected that you already have minimal experience with Linux and know how to use the Terminal.  
 
+## What do you need before starting?
++ A machine running Ubuntu 14.04.5 LTS. Other versions may work, but are not guaranteed. You can find it [here](http://releases.ubuntu.com/14.04/). We advise against using a virtual machine because of the performance.  
++ Patience. This is a long process and requires attention while following the steps.
+
+## Installation process
+
+### Initial Downloads
 Update apt:
 ```
 sudo apt-get update
@@ -8,7 +15,9 @@ Install the packages of subversion, gimp, meld, vim and git:
 ```
 sudo apt-get install gimp meld subversion vim git
 ```
-Download Carmen through git (do it while doing the next steps):
+>**Download the next two items while doing the next steps.**
+
+Download Carmen through git :
 ```
 git clone https://github.com/LCAD-UFES/carmen_lcad.git
 ```
@@ -16,6 +25,7 @@ Download MAE through git:
 ```
 git clone https://github.com/LCAD-UFES/MAE.git
 ```
+### Install the dependencies
 Install this packages required by Carmen:
 ```
 sudo apt-get install swig \
@@ -45,12 +55,13 @@ flex \
 doxygen \
 libespeak-dev libfftw3-dev
 ```
-In the case an error occur because of  libcheese-gtk23, install the packages below before installing the packages above: 
+In the case an error occur because of  libcheese-gtk23, install this packages and try again: 
 ```
 sudo apt-get install libglew-dev libcheese7 libcheese-gtk23 libclutter-gst-2.0-0 libcogl15 libclutter-gtk-1.0-0 libclutter-1.0-0
 ```
-Installing Java:
-obs: if You want the most updated Java version for personal use, change oracle-jdk7-installer to oracle-java8-installer
+### Install Java
+>obs: if You want the most updated Java version for personal use, change oracle-jdk7-installer to oracle-java8-installer
+
 ```
 sudo add-apt-repository ppa:webupd8team/java
 sudo apt-get update && sudo apt-get install oracle-jdk7-installer
@@ -64,7 +75,7 @@ Add to the end of the file (if installed java 8 change java-7-oracle to java-8-o
 ```
 JAVA_HOME=/usr/lib/jvm/java-7-oracle
 ```
-Installing Eclipse:
+### Install Eclipse
 Download Eclipse from: 
 ```
 https://www.eclipse.org/downloads/eclipse-packages/
@@ -82,7 +93,7 @@ Create a desktop link e edit it in /usr/share/applications:
 ```
 sudo gedit /usr/share/applications/eclipse.desktop
 ```
-Put the below content in file :
+Put the content below in file :
 ```
 [Desktop Entry]
 Name=Eclipse
@@ -95,11 +106,17 @@ NoDisplay=false
 Categories=Development;IDE
 Name[en]=Eclipse
 ```
-8. Install the dependencies of PCL:
+### Install the dependencies of PCL:
 ```
 sudo apt-get install libeigen3-dev libboost-all-dev libflann-dev libvtk5-dev cmake-gui
 ```
-Install OPENCV 3.1:
+### Install OpenCV 3.1:
+Start installing the dependencies:
+```
+sudo apt-get install build-essential cmake git libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev \
+python-dev python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev libdc1394-22-dev
+```
+Download and select the correct version:
 ```
 sudo mkdir /opt/opencv3.1.0/
 cd /opt/opencv3.1.0/
@@ -110,25 +127,30 @@ sudo git checkout 3.1.0
 cd /opt/opencv3.1.0/opencv_contrib
 sudo git checkout 3.1.0
 cd /opt/opencv3.1.0/opencv
+```
+Build it:
+```
 sudo mkdir build
 cd build
 sudo cmake -D -DWITH_IPP=ON -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local -D OPENCV_EXTRA_MODULES_PATH=/opt/opencv3.1.0/opencv_contrib/modules /opt/opencv3.1.0/opencv/
 sudo make
 sudo make install
 ```
-Execute the below commands:
+### Install bullet, FANN and linux-CAN:
+Download and extract:
 ```
 sudo su
 cd /usr/local/
-wget http://downloads.sourceforge.net/project/opencvlibrary/opencv-unix/2.4.9/opencv-2.4.9.zip
 wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/bullet/bullet-2.78-r2387.tgz
 wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz
 wget http://www.kvaser.com/software/7330130980754/V5_3_0/linuxcan.tar.gz
-tar -xvf bullet-2.78-r2387.tgz
-unzip opencv-2.4.9.zip 
+tar -xvf bullet-2.78-r2387.tgz 
 tar -xvf linuxcan.tar.gz
 tar -xvf FANN-2.2.0-Source.tar.gz
 mv bullet-2.78 bullet
+```
+Build:
+```
 cd bullet
 ./configure
 make
@@ -145,6 +167,7 @@ cmake ..
 make
 make install
 ```
+### Configure the paths of installed packages 
 Edit the file /etc/ld.so.conf.d/opencv.conf:
 ```
 gedit /etc/ld.so.conf.d/opencv.conf
@@ -185,11 +208,7 @@ export CARMEN_HOME=~/carmen_lcad
 export MAEHOME=~/MAE
 export PATH=$PATH:$MAEHOME/bin
 ```
-
-
-Additional installs:
-
-Reopen the terminal and install the packages imlib and flycapture: 
+### Install imlib and flycapture: 
 ```
 cd $CARMEN_HOME/ubuntu_packages/
 sudo dpkg -i imlib_1.9.15-20_amd64.deb 
@@ -201,18 +220,18 @@ sudo apt-get install libglademm-2.4-dev
 sudo apt-get install libgtkmm-2.4-dev
 sudo sh install_flycapture.sh
 ```
-Make the links:
+### Make some links:
 ```
 sudo ln -s /usr/lib64/libgdk_imlib.so.1.9.15 /usr/lib64/libgdk_imlib.a
 sudo ln -s /usr/src/linux-headers-3.8.0-30/ /usr/src/linux
 ```
-Install PCL:
+### Install PCL:
 ```
 sudo add-apt-repository ppa:v-launchpad-jochen-sprickerhof-de/pcl
 sudo apt-get update
 sudo apt-get install libpcl-all
 ```
-Install Kinect Camera:
+### Install Kinect Camera:
 ```
 sudo su
 cd /usr/local
@@ -227,7 +246,7 @@ if a error occur during installation, execute:
 ```
 sudo apt-get install libudev-dev
 ```
-Install TPLIB:
+### Install TPLIB:
 ```
 mkdir /usr/local/tplib
 cd /usr/local/tplib
@@ -256,7 +275,7 @@ If give error, execute:
 ```
 sudo ldconfig /usr/local/lib
 ```
-Install library G2O:
+### Install library G2O:
 ```
 sudo apt-get install cmake libsuitesparse-dev libqt4-dev qt4-qmake
 cd /usr/local/
@@ -266,15 +285,16 @@ sudo cmake ../ -DBUILD_CSPARSE=ON -DG2O_BUILD_DEPRECATED_TYPES=ON -DG2O_BUILD_LI
 sudo make
 sudo make install
 ```
-Create the link of boost:
+### Create the link of boost:
 ```
 sudo ln -s /usr/lib/x86_64-linux-gnu/libboost_thread.so /usr/lib/x86_64-linux-gnu/libboost_thread-mt.so
 ```
-Install the dependencies of MAE:
+### Install MAE:
+First, it's dependencies:
 ```
 sudo apt-get install make g++ freeglut3-dev byacc libforms-dev libtiff4-dev libXi-dev libXmu-dev doxygen tcsh flex libdc1394-22-dev
 ```
-Install MAE itself:
+Now, MAE itself:
 + Enter MAE directory:
 ```
 cd $MAEHOME
@@ -286,7 +306,7 @@ make
 + Check if libnet_conn.a was created at $MAEHOME/lib
 + Check if netcomp was created at $MAEHOME/bin
 
-Install Dlib:
+### Install Dlib:
 ```
 cd /usr/local
 sudo su
@@ -298,6 +318,7 @@ cmake .. {Vai reclamar de coisas CUDA. Mas pode compilar sem suporte a CUDA}
 make
 make install
 ```
+### Installing CARMEN
 Close all terminals and execute:
 ```
 cd $CARMEN_HOME/src
