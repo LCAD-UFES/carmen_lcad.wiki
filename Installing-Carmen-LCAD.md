@@ -1,4 +1,4 @@
-These are the instructions for a fresh install of CARMEN. It is expected that you already have minimal experience with Linux and know how to use the Terminal.  
+These are the instructions for a fresh install of CARMEN LCAD. It is expected that you already have minimal experience with Linux and know how to use the Terminal.  
 
 ## What do you need before starting?
 + A machine running Ubuntu 14.04.5 LTS. Other versions may work, but are not guaranteed. You can find it [here](http://releases.ubuntu.com/14.04/). We advise against using a virtual machine because of the performance.  
