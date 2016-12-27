@@ -136,6 +136,11 @@ sudo cmake -D -DWITH_IPP=ON -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=
 sudo make
 sudo make install
 ```
+It is common to have problems with ippicv using this version of OpenCV. To fix it:
++ Edit `/usr/local/lib/pkgconfig/opencv.pc`
++ Add `libdir3rd=${exec_prefix}/share/OpenCV/3rdparty/lib` after libdir
++ Add `-L${libdir3rd}` at Libs  
+
 ### Install bullet, FANN and linux-CAN:
 Download and extract:
 ```
