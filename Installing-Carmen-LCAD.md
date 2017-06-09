@@ -323,6 +323,28 @@ cmake .. {Vai reclamar de coisas CUDA. Mas pode compilar sem suporte a CUDA}
 make
 make install
 ```
+### Install libwnn
+```
+cd /usr/local
+git clone https://github.com/filipemtz/libwnn.git
+cd libwnn
+mkdir build
+cd build
+cmake ..
+make -j 4
+make install
+```
+
+If cmake failed to found OpenCV, remove the generated files from the build directory, and run cmake with the option -DOpenCV_DIR=[path to directory build of your opencv installation]. Ex.:
+
+```
+cd build
+rm -rf *
+cmake -DOpenCV_DIR=/opt/opencv3.1.0/opencv/build/ ..
+make -j 8
+make install
+```
+
 ### Installing CARMEN
 Close all terminals and execute:
 ```
