@@ -53,7 +53,8 @@ build-essential libforms-dev \
 byacc \
 flex \
 doxygen \
-libespeak-dev libfftw3-dev
+libespeak-dev libfftw3-dev \
+libpng++
 ```
 In the case an error occur because of  libcheese-gtk23, install this packages and try again: 
 ```
