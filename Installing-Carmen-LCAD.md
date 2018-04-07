@@ -61,29 +61,27 @@ In the case an error occur because of  libcheese-gtk23, install this packages an
 sudo apt-get install libglew-dev libcheese7 libcheese-gtk23 libclutter-gst-2.0-0 libcogl15 libclutter-gtk-1.0-0 libclutter-1.0-0
 ```
 ### Install Java
->obs: if You want the most updated Java version for personal use, change oracle-jdk7-installer to oracle-java8-installer
-
 ```
 sudo add-apt-repository ppa:webupd8team/java
-sudo apt-get update && sudo apt-get install oracle-jdk7-installer
+sudo apt-get update && sudo apt-get install oracle-java8-installer
 update-alternatives --display java
 ```
 Edit the file /etc/environment:
 ```
 sudo gedit /etc/environment
 ```
-Add to the end of the file (if installed java 8 change java-7-oracle to java-8-oracle):
+Add to the end of the file:
 ```
-JAVA_HOME=/usr/lib/jvm/java-7-oracle
+JAVA_HOME=/usr/lib/jvm/java-8-oracle
 ```
 ### Install Eclipse
 Download Eclipse from: 
 ```
 https://www.eclipse.org/downloads/eclipse-packages/
 ```
-It's recommended utilize the Eclipse IDE for C/C++ Developers. The current version of Eclipse is eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz
+It's recommended to utilize the Eclipse IDE for C/C++ Developers. The current version of Eclipse is eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz
 
-Unzip the eclipse:
+Unzip eclipse:
 ```
 cd Downloads/
 sudo mv eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz  /opt
@@ -210,7 +208,11 @@ Place in yours the content below:
 export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib:/usr/lib/x86_64-linux-gnu:/usr/lib/i386-linux-gnu/:/usr/lib/libkml
 export CARMEN_HOME=~/carmen_lcad
-
+#OpenJaus
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$CARMEN_HOME/sharedlib/OpenJAUS/libopenJaus/lib:$CARMEN_HOME/sharedlib/OpenJAUS/libjaus/lib:$CARMEN_HOME/sharedlib/OpenJAUS/ojTorc/lib:$CARMEN_HOME/sharedlib/OpenJAUS/ojIARASim/lib
+# Darknet
+export DARKNET_HOME=$CARMEN_HOME/sharedlib/darknet
+export LD_LIBRARY_PATH=$DARKNET_HOME/lib:$LD_LIBRARY_PATH
 #MAE
 export MAEHOME=~/MAE
 export PATH=$PATH:$MAEHOME/bin
