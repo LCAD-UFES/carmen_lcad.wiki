@@ -321,8 +321,12 @@ cd /usr/local
 sudo su
 git clone https://github.com/davisking/dlib.git
 cd dlib/
+git checkout v19.4 -b dlib_v19.4
 mkdir build
 cd build/
+Nas máquinas da IARA use:
+cmake -D DLIB_USE_CUDA=OFF ..
+Otherwise:
 cmake .. {Vai reclamar de coisas CUDA. Mas pode compilar sem suporte a CUDA}
 make
 make install
