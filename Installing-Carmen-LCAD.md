@@ -324,10 +324,10 @@ cd dlib/
 git checkout v19.4 -b dlib_v19.4
 mkdir build
 cd build/
-Nas máquinas da IARA use:
+In the IARA's computers, compile without CUDA:
 cmake -D DLIB_USE_CUDA=OFF ..
-Otherwise:
-cmake .. {Vai reclamar de coisas CUDA. Mas pode compilar sem suporte a CUDA}
+If you need use CUDA, just to:
+cmake .. 
 make
 make install
 ```
