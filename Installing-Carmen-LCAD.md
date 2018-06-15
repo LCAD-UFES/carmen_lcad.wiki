@@ -310,8 +310,8 @@ cd $MAEHOME
 ```
 make
 ```
-+ Check if libnet_conn.a was created at $MAEHOME/lib
-+ Check if netcomp was created at $MAEHOME/bin
++ Check if $MAEHOME/lib/libnet_conn.a was created  
++ Check if $MAEHOME/bin/netcomp was created 
 
 ### Install Dlib:
 ```
