@@ -355,6 +355,7 @@ exit
 
 ### Installing Caffe
 ```
+sudo apt-get install libgoogle-glog-dev protobuf-compiler libhdf5-dev liblmdb-dev libleveldb-dev libsnappy-dev libatlas-base-dev
 cd $CARMEN_HOME/sharedlib/ENet/caffe-enet
 mkdir build && cd build
 cmake ..
