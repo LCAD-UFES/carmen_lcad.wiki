@@ -224,9 +224,7 @@ sudo dpkg -i imlib_1.9.15-20_amd64.deb
 sudo dpkg -i imlib-devel_1.9.15-20_amd64.deb
 tar -xvf flycapture2-2.5.3.4-amd64-pkg.tgz
 cd flycapture2-2.5.3.4-amd64/
-sudo apt-get install libglademm-2.4-1c2a
-sudo apt-get install libglademm-2.4-dev
-sudo apt-get install libgtkmm-2.4-dev
+sudo apt-get install libglademm-2.4-1c2a libglademm-2.4-dev libgtkmm-2.4-dev libudev-dev
 sudo sh install_flycapture.sh
 ```
 ### Make some links:
