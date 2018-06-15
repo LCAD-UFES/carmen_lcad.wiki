@@ -341,14 +341,59 @@ make -j 4
 make install
 ```
 
-If cmake failed to found OpenCV, remove the generated files from the build directory, and run cmake with the option -DOpenCV_DIR=[path to directory build of your opencv installation]. Ex.:
+If cmake failed to find OpenCV, remove the generated files from the build directory, and run cmake with the option -DOpenCV_DIR=[path to directory build of your opencv installation]. Ex.:
 
 ```
-cd build
+cd /usr/local/libwnn/build
 rm -rf *
 cmake -DOpenCV_DIR=/opt/opencv3.1.0/opencv/build/ ..
 make -j 8
 make install
+```
+
+### Installing Caffe
+```
+cd $CARMEN_HOME/sharedlib/ENet/caffe-enet
+mkdir build && cd build
+cmake ..
+make all -j 8
+make pycaffe
+```
+If cmake failed to find OpenCV, remove the generated files from the build directory, and run cmake with the option -DOpenCV_DIR=[path to directory build of your opencv installation]. Ex.:
+
+```
+cd $CARMEN_HOME/sharedlib/ENet/caffe-enet/build
+rm -rf *
+cmake -DOpenCV_DIR=/opt/opencv3.1.0/opencv/build/ ..
+make -j 8
+make pycaffe
+```
+
+If cmake fails, you may compile with **make**, uncommenting the following line in the Makefile.config. Please refer to the generic [Caffe installation guide](http://caffe.berkeleyvision.org/installation.html) for further help. 
+```
+WITH_PYTHON_LAYER := 1 
+```
+
+Please add the following to your ~/.bashrc file:
+```
+#Caffe ENet
+export CAFFE_ENET_HOME=$CARMEN_HOME/sharedlib/ENet/caffe-enet
+export CAFFE_HOME=$CAFFE_ENET_HOME
+export PYTHONPATH=$CAFFE_ENET_HOME/python
+export LD_LIBRARY_PATH=$CAFFE_ENET_HOME/build/lib:$LD_LIBRARY_PATH
+```
+
+In order to suppress the verbose messages of libcaffe, please add the following to your ~/.bashrc file:
+```
+export GLOG_minloglevel=1
+```
+
+Check the existence of file $CAFFE_ENET_HOME/include/caffe/proto/caffe.pb.h. If not present, please do the following: 
+```
+cd $CAFFE_ENET_HOME
+protoc src/caffe/proto/caffe.proto --cpp_out=.
+mkdir include/caffe/proto
+mv src/caffe/proto/caffe.pb.h include/caffe/proto/
 ```
 
 ### Installing CARMEN
