@@ -339,6 +339,7 @@ cd build
 cmake ..
 make -j 4
 make install
+exit
 ```
 
 If cmake failed to find OpenCV, remove the generated files from the build directory, and run cmake with the option -DOpenCV_DIR=[path to directory build of your opencv installation]. Ex.:
@@ -349,6 +350,7 @@ rm -rf *
 cmake -DOpenCV_DIR=/opt/opencv3.1.0/opencv/build/ ..
 make -j 8
 make install
+exit
 ```
 
 ### Installing Caffe
