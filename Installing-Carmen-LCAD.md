@@ -381,7 +381,7 @@ export PATH=/usr/local/cuda/bin:$PATH
 export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
 ```
 
-### Installing Caffe
+### Install Caffe
 ```
 sudo apt-get install libgoogle-glog-dev protobuf-compiler libhdf5-dev liblmdb-dev libleveldb-dev libsnappy-dev libatlas-base-dev
 cd $CARMEN_HOME/sharedlib/ENet/caffe-enet
@@ -427,7 +427,7 @@ mkdir include/caffe/proto
 mv src/caffe/proto/caffe.pb.h include/caffe/proto/
 ```
 
-### Installing CARMEN
+### Install CARMEN
 Close all terminals and execute:
 ```
 cd $CARMEN_HOME/src
