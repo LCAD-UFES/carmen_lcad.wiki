@@ -358,7 +358,9 @@ exit
 
 ### Install cuDNN
 
-If using cuda 7.5 download files clicking here: [cudnn-7.5-linux-x64-v5.1.tgz](https://drive.google.com/open?id=1W77WSKRnW-oyyCfJsmIrZCSCZOLBgxBB)
+Note: CUDA Toolkit 7.5 does not support NVIDIA Pascal architecture (GTX 1060, GTX 1070, GTX 1080, Pascal Titan X). For For these GPU models use CUDA Toolkit 8.0.
+
+If using CUDA Toolkit 7.5 download cuDNN files by clicking here: [cudnn-7.5-linux-x64-v5.1.tgz](https://drive.google.com/open?id=1W77WSKRnW-oyyCfJsmIrZCSCZOLBgxBB)
 ```
 cd ~/Downloads
 tar -xzvf cudnn-7.5-linux-x64-v5.1.tgz
@@ -366,7 +368,7 @@ sudo cp -rH cuda/* /usr/local/cuda-7.5/
 rm -rf cuda
 ```
 
-If using cuda 8.0 download files clicking here: [cudnn-8.0-linux-x64-v5.1.tgz](https://drive.google.com/open?id=1hVW0mzgYfM7nsgWguVJUwwQCYk2WVUGd)
+If using CUDA Toolkit 8.0 download cuDNN files by clicking here: [cudnn-8.0-linux-x64-v5.1.tgz](https://drive.google.com/open?id=1hVW0mzgYfM7nsgWguVJUwwQCYk2WVUGd)
 ```
 cd ~/Downloads
 tar -xzvf cudnn-8.0-linux-x64-v5.1.tgz
@@ -376,7 +378,7 @@ rm -rf cuda
 
 Make sure ~/.bashrc contains the following:
 ```
-# CUDA and cuDNN
+#CUDA and cuDNN
 export PATH=/usr/local/cuda/bin:$PATH
 export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
 ```
