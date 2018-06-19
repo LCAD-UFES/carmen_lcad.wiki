@@ -353,6 +353,31 @@ make install
 exit
 ```
 
+### Installing cuDNN
+
+If using cuda 7.5 download files clicking here: [cudnn-7.5-linux-x64-v5.1.tgz](https://drive.google.com/open?id=1W77WSKRnW-oyyCfJsmIrZCSCZOLBgxBB)
+```
+cd ~/Downloads
+tar -xzvf cudnn-7.5-linux-x64-v5.1.tgz
+sudo cp -rH cuda/* /usr/local/cuda-7.5/
+rm -rf cuda
+```
+
+If using cuda 8.0 download files clicking here: [cudnn-8.0-linux-x64-v5.1.tgz](https://drive.google.com/open?id=1hVW0mzgYfM7nsgWguVJUwwQCYk2WVUGd)
+```
+cd ~/Downloads
+tar -xzvf cudnn-8.0-linux-x64-v5.1.tgz
+sudo cp -rH cuda/* /usr/local/cuda-8.0/
+rm -rf cuda
+```
+
+Make sure ~/.bashrc contains the following:
+```
+# CUDA and cuDNN
+export PATH=/usr/local/cuda/bin:$PATH
+export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
+```
+
 ### Installing Caffe
 ```
 sudo apt-get install libgoogle-glog-dev protobuf-compiler libhdf5-dev liblmdb-dev libleveldb-dev libsnappy-dev libatlas-base-dev
@@ -362,7 +387,7 @@ cmake ..
 make all -j 8
 make pycaffe
 ```
-If cmake failed to find OpenCV, remove the generated files from the build directory, and run cmake with the option -DOpenCV_DIR=[path to directory build of your opencv installation]. Ex.:
+If cmake fails to find OpenCV, remove the generated files from the build directory, and run cmake with the option -DOpenCV_DIR=[path to directory build of your opencv installation]. For example:
 
 ```
 cd $CARMEN_HOME/sharedlib/ENet/caffe-enet/build
