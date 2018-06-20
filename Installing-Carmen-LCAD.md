@@ -384,6 +384,9 @@ export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
 ```
 
 ### Install Caffe
+
+Note: Caffe may be installed even if your computer does not have NVIDIA GPU, CUDA Toolkit, cuDNN library. In this case Caffe will be installed with the CPU_ONLY flag activated.
+
 ```
 sudo apt-get install libgoogle-glog-dev protobuf-compiler libhdf5-dev liblmdb-dev libleveldb-dev libsnappy-dev libatlas-base-dev
 cd $CARMEN_HOME/sharedlib/ENet/caffe-enet
