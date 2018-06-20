@@ -358,7 +358,7 @@ exit
 
 ### Install cuDNN
 
-Note: CUDA Toolkit 7.5 does not support NVIDIA Pascal architecture (GTX 1060, GTX 1070, GTX 1080, Pascal Titan X). For For these GPU models use CUDA Toolkit 8.0.
+Note: Install cuDNN library only if your computer has a NVIDIA GPU. First install the proper NVIDIA driver, then the NVIDIA CUDA Toolkit 7.5 or 8.0. Version 7.5 does not support NVIDIA Pascal architecture (GTX 1060, GTX 1070, GTX 1080, Titan X). For these GPU models use the CUDA Toolkit 8.0.
 
 If using CUDA Toolkit 7.5 download cuDNN files by clicking here: [cudnn-7.5-linux-x64-v5.1.tgz](https://drive.google.com/open?id=1W77WSKRnW-oyyCfJsmIrZCSCZOLBgxBB)
 ```
