@@ -360,7 +360,7 @@ exit
 
 Note: Install cuDNN library only if your computer has a NVIDIA GPU. First install the proper NVIDIA driver, then the NVIDIA CUDA Toolkit 7.5 or 8.0. Version 7.5 does not support NVIDIA Pascal architecture (GTX 1060, GTX 1070, GTX 1080, Titan X). For these GPU models use the CUDA Toolkit 8.0.
 
-If using CUDA Toolkit 7.5 download cuDNN files by clicking here: [cudnn-7.5-linux-x64-v5.1.tgz](https://drive.google.com/open?id=1W77WSKRnW-oyyCfJsmIrZCSCZOLBgxBB)
+If using CUDA Toolkit 7.5 download cuDNN files by clicking here: [cudnn-7.5-linux-x64-v5.1.tgz](https://developer.nvidia.com/cudnn)
 ```
 cd ~/Downloads
 tar -xzvf cudnn-7.5-linux-x64-v5.1.tgz
@@ -368,7 +368,7 @@ sudo cp -rH cuda/* /usr/local/cuda-7.5/
 rm -rf cuda
 ```
 
-If using CUDA Toolkit 8.0 download cuDNN files by clicking here: [cudnn-8.0-linux-x64-v5.1.tgz](https://drive.google.com/open?id=1hVW0mzgYfM7nsgWguVJUwwQCYk2WVUGd)
+If using CUDA Toolkit 8.0 download cuDNN files by clicking here: [cudnn-8.0-linux-x64-v5.1.tgz](https://developer.nvidia.com/cudnn)
 ```
 cd ~/Downloads
 tar -xzvf cudnn-8.0-linux-x64-v5.1.tgz
@@ -381,6 +381,7 @@ Make sure ~/.bashrc contains the following:
 #CUDA and cuDNN
 export PATH=/usr/local/cuda/bin:$PATH
 export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
+export CUDA_LIBS=/usr/local/cuda/lib64
 ```
 
 ### Install Caffe
