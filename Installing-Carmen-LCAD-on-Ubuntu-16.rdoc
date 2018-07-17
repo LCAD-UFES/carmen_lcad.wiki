@@ -5,7 +5,7 @@ sudo apt-get update
 sudo apt-get install gimp meld vim git
 
  
-=== 3) Baixar o Carmen e a MAE pelo git (faÃ§a o download enquanto segue os próximos passos): 
+=== 3) Baixar o Carmen e a MAE pelo git (faça o download enquanto segue os próximos passos): 
 git clone https://github.com/LCAD-UFES/carmen_lcad 
 git clone https://github.com/LCAD-UFES/MAE.git
 
@@ -192,7 +192,7 @@ sudo tar -xvf eclipse-cpp-photon-R-linux-gtk-x86_64.tar.gz
 sudo gedit /usr/share/applications/eclipse.desktop
 
 Coloque o seguinte conteúdo:
- 
+
 [Desktop Entry]
 Name=Eclipse
 Type=Application
@@ -212,20 +212,32 @@ sudo apt-get install build-essential cmake git libgtk2.0-dev pkg-config libavcod
 python-dev python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev libdc1394-22-dev
 
 === 11.2) criar uma pasta e baixar o clone da open cv
-sudo mkdir /opt/opencv3.1.0/ 
+sudo mkdir /opt/opencv3.1.0/
+ 
 cd /opt/opencv3.1.0/ 
+
 sudo git clone https://github.com/Itseez/opencv.git
+
 sudo git clone https://github.com/Itseez/opencv_contrib.git
+
 cd opencv
+
 sudo git checkout 3.1.0
+
 cd /opt/opencv3.1.0/opencv_contrib 
+
 sudo git checkout 3.1.0
+
 cd /opt/opencv3.1.0/opencv 
+
 
 === 11.3 instalar o pacote 
 apt-get install libgstreamer-plugins-base1.0-dev
+
 sudo mkdir build
+
 cd build
+
 sudo cmake -D -DWITH_IPP=ON -D WITH_CUDA=OFF -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local \
 -D OPENCV_EXTRA_MODULES_PATH=/opt/opencv3.1.0/opencv_contrib/modules /opt/opencv3.1.0/opencv/ ..
 sudo make -j8
@@ -244,16 +256,18 @@ recrie a pasta build e compile novamente
 
 === 12) Camara / api google
 
-sudo su
-cd /usr/local/
-wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/bullet/bullet-2.78-r2387.tgz
-wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz
 
+sudo su
+
+cd /usr/local/
+
+wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/bullet/bullet-2.78-r2387.tgz
+
+wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz
 
 === 12.1 - baixar a ver 5.22.39
 
 https://www.kvaser.com/downloads-kvaser
-
 tar -xvf bullet-2.78-r2387.tgz
 tar -xvf linuxcan.tar.gz
 tar -xvf FANN-2.2.0-Source.tar.gz
