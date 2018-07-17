@@ -404,6 +404,7 @@ rm -rf *
 cmake -DOpenCV_DIR=/opt/opencv3.1.0/opencv/build/ ..
 make -j 8
 make pycaffe
+sudo apt-get install python-matplotlib python-numpy python-pil python-scipy build-essential cython python-skimage python-protobuf
 ```
 
 If cmake fails, you may compile with **make**, uncommenting the following line in the Makefile.config. Please refer to the generic [Caffe installation guide](http://caffe.berkeleyvision.org/installation.html) for further help. 
