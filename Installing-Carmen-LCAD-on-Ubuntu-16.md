@@ -5,9 +5,10 @@ sudo apt-get update
 sudo apt-get install gimp meld vim git
 
  
-### 3) Baixar o Carmen e a MAE pelo git (faÃ§a o download enquanto segue os próximos passos): 
+### 3) Baixar o Carmen e a MAE pelo git (faça o download enquanto segue os próximos passos): 
 
 git clone https://github.com/LCAD-UFES/carmen_lcad 
+
 git clone https://github.com/LCAD-UFES/MAE.git
 
 ### 4) Instalar as bibliotecas/pacotes abaixo abaixo
@@ -52,9 +53,13 @@ libespeak-dev libfftw3-dev
 https://developer.nvidia.com/cuda-91-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1604&target_type=deblocal
 
 sudo apt-key add /var/cuda-repo-ubuntu1604-9-1-local_9.1.85-1_amd64/7fa2af80.pub
+
 sudo dpkg -i cuda-repo-cuda-repo-ubuntu1604-9-1-local_9.1.85-1_amd64.deb
+
 sudo apt-key adv --fetch-keys 
+
 sudo apt-get update
+
 sudo apt-get install cuda
 
 
@@ -76,50 +81,54 @@ Result = PASS
 **acesse https://developer.nvidia.com/cudnn , faça login e baixe os arquivos:**
 
 cuDNN v7.1.3 Runtime Library for Ubuntu16.04 (Deb)
+
 cuDNN v7.1.3 Developer Library for Ubuntu16libgsl2.04 (Deb)
+
 cuDNN v7.1.3 Code Samples and User Guide for Ubuntu16.04 (Deb)
 
 ### 7.2 - instalar
 sudo dpkg -i libcudnn7_7.1.3.16-1+cuda9.1_amd64.deb
+
 sudo dpkg -i libcudnn7-dev_7.1.3.16-1+cuda9.1_amd64.deb
+
 sudo dpkg -i libcudnn7-doc_7.1.3.16-1+cuda9.1_amd64.deb
 
 ### 7.3 – Para retirar os warnning, edite o arquivo cudnn.hpp , e atualize a função cudnnGetErrorString pelas linhas abaixo.
 
- inline const char* cudnnGetErrorString(cudnnStatus_t status) {
-   switch (status) {
-     case CUDNN_STATUS_SUCCESS:
-       return "CUDNN_STATUS_SUCCESS";
-     case CUDNN_STATUS_NOT_INITIALIZED:
-       return "CUDNN_STATUS_NOT_INITIALIZED";
-     case CUDNN_STATUS_ALLOC_FAILED:
-       return "CUDNN_STATUS_ALLOC_FAILED";
-     case CUDNN_STATUS_BAD_PARAM:
-       return "CUDNN_STATUS_BAD_PARAM";
-     case CUDNN_STATUS_INTERNAL_ERROR:
-       return "CUDNN_STATUS_INTERNAL_ERROR";
-     case CUDNN_STATUS_INVALID_VALUE:
-       return "CUDNN_STATUS_INVALID_VALUE";
-     case CUDNN_STATUS_ARCH_MISMATCH:
-       return "CUDNN_STATUS_ARCH_MISMATCH";
-     case CUDNN_STATUS_MAPPING_ERROR:
-       return "CUDNN_STATUS_MAPPING_ERROR";
-     case CUDNN_STATUS_EXECUTION_FAILED:
-       return "CUDNN_STATUS_EXECUTION_FAILED";
-     case CUDNN_STATUS_NOT_SUPPORTED:
-       return "CUDNN_STATUS_NOT_SUPPORTED";
-     case CUDNN_STATUS_LICENSE_ERROR:
-       return "CUDNN_STATUS_LICENSE_ERROR";
- #if CUDNN_VERSION > 7
-     case CUDNN_STATUS_RUNTIME_PREREQUISITE_MISSING:
-       return "CUDNN_STATUS_RUNTIME_PREREQUISITE_MISSING";
-     case CUDNN_STATUS_RUNTIME_FP_OVERFLOW:
-       return "CUDNN_STATUS_RUNTIME_FP_OVERFLOW";
-     case CUDNN_STATUS_RUNTIME_IN_PROGRESS:
-       return "CUDNN_STATUS_RUNTIME_IN_PROGRESS";
- #endif
+  inline const char* cudnnGetErrorString(cudnnStatus_t status) {
+    switch (status) {
+      case CUDNN_STATUS_SUCCESS:
+        return "CUDNN_STATUS_SUCCESS";
+      case CUDNN_STATUS_NOT_INITIALIZED:
+        return "CUDNN_STATUS_NOT_INITIALIZED";
+      case CUDNN_STATUS_ALLOC_FAILED:
+        return "CUDNN_STATUS_ALLOC_FAILED";
+      case CUDNN_STATUS_BAD_PARAM:
+        return "CUDNN_STATUS_BAD_PARAM";
+      case CUDNN_STATUS_INTERNAL_ERROR:
+        return "CUDNN_STATUS_INTERNAL_ERROR";
+      case CUDNN_STATUS_INVALID_VALUE:
+        return "CUDNN_STATUS_INVALID_VALUE";
+      case CUDNN_STATUS_ARCH_MISMATCH:
+        return "CUDNN_STATUS_ARCH_MISMATCH";
+      case CUDNN_STATUS_MAPPING_ERROR:
+        return "CUDNN_STATUS_MAPPING_ERROR";
+      case CUDNN_STATUS_EXECUTION_FAILED:
+        return "CUDNN_STATUS_EXECUTION_FAILED";
+      case CUDNN_STATUS_NOT_SUPPORTED:
+        return "CUDNN_STATUS_NOT_SUPPORTED";
+      case CUDNN_STATUS_LICENSE_ERROR:
+        return "CUDNN_STATUS_LICENSE_ERROR";
+  #if CUDNN_VERSION > 7
+      case CUDNN_STATUS_RUNTIME_PREREQUISITE_MISSING:
+        return "CUDNN_STATUS_RUNTIME_PREREQUISITE_MISSING";
+      case CUDNN_STATUS_RUNTIME_FP_OVERFLOW:
+        return "CUDNN_STATUS_RUNTIME_FP_OVERFLOW";
+      case CUDNN_STATUS_RUNTIME_IN_PROGRESS:
+        return "CUDNN_STATUS_RUNTIME_IN_PROGRESS";
+  #endif
    }
-   return "Unknown cudnn status";
+    return "Unknown cudnn status";
  }
 
 
@@ -145,10 +154,12 @@ sudo apt-get update
 sudo apt-get install oracle-java8-installer
 update-alternatives --display java
 
-**Edite o arquivo /etc/environment: **
+**Edite o arquivo /etc/environment:**
+
 sudo gedit /etc/environment
 
 **Adicione no final do arquivo:**
+
 JAVA_HOME=/usr/lib/jvm/java-8-oracle
 
 
@@ -158,8 +169,11 @@ https://www.eclipse.org/downloads/eclipse-packages/
 
 ### 10.1) Descompacte o ecplise 
 cd Downloads/
+
 sudo mv eclipse-cpp-photon-R-linux-gtk-x86_64.tar.gz  /opt
+
 cd /opt/
+
 sudo tar -xvf eclipse-cpp-photon-R-linux-gtk-x86_64.tar.gz 
 
 ### 10.2) Crie um link para a área de trabalho.
@@ -169,6 +183,7 @@ sudo gedit /usr/share/applications/eclipse.desktop
 **Insira o seguinte conteúdo:**
  
 [Desktop Entry]
+
 Name=Eclipse
 Type=Application
 Exec=/opt/eclipse/eclipse
@@ -187,10 +202,13 @@ python-dev python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev li
 
 ### 11.2) criar uma pasta e clonar a open cv
 sudo mkdir /opt/opencv3.1.0/ 
+
 cd /opt/opencv3.1.0/ 
+
 sudo git clone https://github.com/Itseez/opencv.git
 
 sudo git clone https://github.com/Itseez/opencv_contrib.git
+
 cd opencv
 sudo git checkout 3.1.0
 cd /opt/opencv3.1.0/opencv_contrib 
@@ -214,8 +232,6 @@ find_package(HDF5)
 include_directories(${HDF5_INCLUDE_DIRS})
 
 **recrie a pasta build e compile novamente**
-
-
 
 ### 12) Indtalação Camara / api google
 sudo su
