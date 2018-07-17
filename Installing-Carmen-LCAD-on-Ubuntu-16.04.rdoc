@@ -165,18 +165,14 @@ sudo apt-get install oracle-java8-installer
 
 update-alternatives --display java
 
-
-Edite o arquivo /etc/environment: 
+((*Edite o arquivo /etc/environment e adicione no final do arquivo*))
 sudo gedit /etc/environment
 
-Adicione no final do arquivo:
 JAVA_HOME=/usr/lib/jvm/java-8-oracle
 
 === 10)Instalar o eclipse de: 
 
 https://www.eclipse.org/downloads/eclipse-packages/
-
-*** foi utilizado a versão para c/c++
 
 === 10.1) - Descompacte o ecplise 
 cd Downloads/
@@ -255,7 +251,6 @@ recrie a pasta build e compile novamente
 *********************
 
 === 12) Camara / api google
-
 
 sudo su
 
