@@ -562,9 +562,9 @@ a) Se der erro na compilação por falta da biblioteca lippivc (modulos Road_fin
 
 b) Em função da ordem de compilação do Carmen, pode aparecer erro na compilação de alguns môdulos. Quando isso acontecer, tente entrar na pasta do modulo que apresentou erro, compile o mesmo e tente novamente.
 
-**************************************
-****** ((*Ajustes para a IARA*))******
-**************************************
+ **************************************
+ ****** ((*Ajustes para a IARA*))******
+ **************************************
 Os demais passos não foram testados!! 
 
 a) Para configurar o OpenJAUS siga o tutorial em :
