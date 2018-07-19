@@ -11,31 +11,31 @@
 
 === 4) Instalar as bibliotecas/pacotes abaixo abaixo
   sudo apt-get install swig \
-libgtk2.0-dev \
-qt-sdk \
-libimlib2 libimlib2-dev \
-imagemagick libmagick++-dev \
-libwrap0 libwrap0-dev tcpd \
-libncurses5 libncurses5-dev \
-libgsl2 libgsl2:i386 \
-libdc1394-22 libdc1394-22-dev libdc1394-utils \
-cmake \
-libgtkglext1 libgtkglext1-dev \
-libgtkglextmm-x11-1.2-0v5:i386 libgtkglextmm-x11-1.2-0v5 \
-libglade2-0 libglade2-dev \
-freeglut3 freeglut3-dev \
-libcurl3 libcurl3-nss libcurl4-nss-dev \
-libglew1.5 libglew1.5-dev libglewmx1.5 libglewmx1.5-dev libglew-dev \
-libkml-dev \
-liburiparser1 liburiparser-dev \
-libusb-1.0-0 libusb-1.0-0-dev libusb-dev \
-libxi-dev libxi6 \
-libxmu-dev libxmu6 \
-build-essential libforms-dev \
-byacc \
-flex \
-doxygen \
-libespeak-dev libfftw3-dev
+ libgtk2.0-dev \
+ qt-sdk \
+ libimlib2 libimlib2-dev \
+ imagemagick libmagick++-dev \
+ libwrap0 libwrap0-dev tcpd \
+ libncurses5 libncurses5-dev \
+ libgsl2 libgsl2:i386 \
+ libdc1394-22 libdc1394-22-dev libdc1394-utils \
+ cmake \
+ libgtkglext1 libgtkglext1-dev \
+ libgtkglextmm-x11-1.2-0v5:i386 libgtkglextmm-x11-1.2-0v5 \
+ libglade2-0 libglade2-dev \
+ freeglut3 freeglut3-dev \
+ libcurl3 libcurl3-nss libcurl4-nss-dev \
+ libglew1.5 libglew1.5-dev libglewmx1.5 libglewmx1.5-dev libglew-dev \
+ libkml-dev \
+ liburiparser1 liburiparser-dev \
+ libusb-1.0-0 libusb-1.0-0-dev libusb-dev \
+ libxi-dev libxi6 \
+ libxmu-dev libxmu6 \
+ build-essential libforms-dev \
+ byacc \
+ flex \
+ doxygen \
+ libespeak-dev libfftw3-dev
 
 === 5) Baixar o driver adequado para a gpu da máquina (no caso da Tesla K40 é o 390.46) e siga os passos abaixo para instalar:
 
@@ -145,7 +145,7 @@ acesse https://developer.nvidia.com/cudnn , faça login e baixe os arquivos:
   sudo apt-get install oracle-java8-installer
   update-alternatives --display java
 
-((*Edite o arquivo /etc/environment e adicione no final do arquivo*))
+=== Edite o arquivo /etc/environment e adicione no final do arquivo
   sudo gedit /etc/environment
   JAVA_HOME=/usr/lib/jvm/java-8-oracle
 
@@ -188,265 +188,247 @@ python-dev python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev li
   sudo git clone https://github.com/Itseez/opencv.git
   sudo git clone https://github.com/Itseez/opencv_contrib.git
   cd opencv
-
-sudo git checkout 3.1.0
-
-cd /opt/opencv3.1.0/opencv_contrib 
-
-sudo git checkout 3.1.0
-
-cd /opt/opencv3.1.0/opencv 
+  sudo git checkout 3.1.0
+  cd /opt/opencv3.1.0/opencv_contrib 
+  sudo git checkout 3.1.0
+  cd /opt/opencv3.1.0/opencv 
 
 
 === 11.3 instalar o pacote 
-apt-get install libgstreamer-plugins-base1.0-dev
-
-sudo mkdir build
-
-cd build
-
-sudo cmake -D -DWITH_IPP=ON -D WITH_CUDA=OFF -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local \
+ apt-get install libgstreamer-plugins-base1.0-dev
+ sudo mkdir build
+ cd build
+ sudo cmake -D -DWITH_IPP=ON -D WITH_CUDA=OFF -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local \
 -D OPENCV_EXTRA_MODULES_PATH=/opt/opencv3.1.0/opencv_contrib/modules /opt/opencv3.1.0/opencv/ ..
-sudo make -j8
-sudo make install
+ sudo make -j8
+ sudo make install
 
 ***********************
-NA compilação provavelmente pode aparecer o erro de "Hdf5 nÃo encontrado", para resolver, edit o arquivo common.cmake (no diretorio ../opencv/modules/python) e , (logo abaixo da linha
-set(PYTHON_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../"), insira as seguintes linhas:
+NA compilação pode aparecer o erro de "Hdf5 nÃo encontrado", para resolver, edit o arquivo common.cmake (no diretório ../opencv/modules/python) e , (logo abaixo da linha set(PYTHON_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../"), insira as seguintes linhas:
 ***********************
+  find_package(HDF5)
+  include_directories(${HDF5_INCLUDE_DIRS})
 
-find_package(HDF5)
-include_directories(${HDF5_INCLUDE_DIRS})
-
-recrie a pasta build e compile novamente
-*********************
+  recrie a pasta build e compile novamente
 
 === 12) Camara / api google
 
-sudo su
-
-cd /usr/local/
-
-wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/bullet/bullet-2.78-r2387.tgz
-
-wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz
+  sudo su
+  cd /usr/local/
+  wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/bullet/bullet-2.78-r2387.tgz
+  wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz
 
 === 12.1 - baixar a ver 5.22.39
 
-https://www.kvaser.com/downloads-kvaser
-tar -xvf bullet-2.78-r2387.tgz
-tar -xvf linuxcan.tar.gz
-tar -xvf FANN-2.2.0-Source.tar.gz
+ https://www.kvaser.com/downloads-kvaser
+ tar -xvf bullet-2.78-r2387.tgz
+ tar -xvf linuxcan.tar.gz
+ tar -xvf FANN-2.2.0-Source.tar.gz
 
-mv bullet-2.78 bullet 
-cd bullet
-./configure
-make
-make install
+ mv bullet-2.78 bullet 
+ cd bullet
+ ./configure
+ make
+ make install
 
-cd .. 
-cd linuxcan
-make
-make install
+ cd .. 
+ cd linuxcan
+ make
+ make install 
 
-cd ..
-cd FANN-2.2.0-Source 
-mkdir build
-cd build
-cmake ..
-make
-make install
+ cd ..
+ cd FANN-2.2.0-Source 
+ mkdir build
+ cd build
+ cmake ..
+ make
+ make install
 
 === 12.2) - Edite(ou crie) o arquivo /etc/ld.so.conf.d/opencv.conf
-gedit /etc/ld.so.conf.d/opencv.conf
+  gedit /etc/ld.so.conf.d/opencv.conf
 
 Adicione ao final dele: 
-/usr/local/lib
+  /usr/local/lib
 
 Execute: 
-ldconfig
+ ldconfig
 
 Edite o arquivo /etc/bash.bashrc e Adicione no final do arquivo: 
-PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
-export PKG_CONFIG_PATH
+ PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
+ export PKG_CONFIG_PATH
 
-sair do rooot 
-   exit
+ sair do rooot 
+  exit
 
 === 13) - Edit o .bashrc (gedit ~/.bashrc) e coloque no final
 
-#CARMEN
-export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib:/usr/lib/x86_64-linux-gnu:/usr/lib/i386-linux-gnu/:/usr/lib/libkml
-export CARMEN_HOME=~/carmen_lcad
+ #CARMEN
+ export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
+ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib:/usr/lib/x86_64-linux-gnu:/usr/lib/i386-linux-gnu/:/usr/lib/libkml
+ export CARMEN_HOME=~/carmen_lcad
 
-#OpenJaus
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$CARMEN_HOME/sharedlib/OpenJAUS/libopenJaus/lib:$CARMEN_HOME/sharedlib/OpenJAUS/libjaus/lib:$CARMEN_HOME/sharedlib/OpenJAUS/ojTorc/lib:$CARMEN_HOME/sharedlib/OpenJAUS/ojIARASim/lib
+ #OpenJaus
+ export 
+ LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$CARMEN_HOME/sharedlib/OpenJAUS/libopenJaus/lib:$CARMEN_HOME/sharedlib/OpenJAUS/libjaus/ lib:$CARMEN_HOME/sharedlib/OpenJAUS/ojTorc/lib:$CARMEN_HOME/sharedlib/OpenJAUS/ojIARASim/lib
 
-#MAE
-export MAEHOME=~/MAE
-export PATH=$PATH:$MAEHOME/bin
+ #MAE
+ export MAEHOME=~/MAE
+ export PATH=$PATH:$MAEHOME/bin
 
-# Darknet
-export DARKNET_HOME=$CARMEN_HOME/sharedlib/darknet
-export LD_LIBRARY_PATH=$DARKNET_HOME/lib:$LD_LIBRARY_PATH
+ #Darknet
+ export DARKNET_HOME=$CARMEN_HOME/sharedlib/darknet
+ export LD_LIBRARY_PATH=$DARKNET_HOME/lib:$LD_LIBRARY_PATH
 
-#Cuda
-export PATH=/usr/local/cuda-9.1/bin${PATH:+:${PATH}}
-export LD_LIBRARY_PATH=/usr/local/cuda-9.1/lib64:${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
-export LD_LIBRARY_PATH=/usr/local/cuda/extras/CUPTI/lib64:$LD_LIBRARY_PATH
-export CUDA_LIBS=/usr/local/cuda/lib64/
+ #Cuda
+ export PATH=/usr/local/cuda-9.1/bin${PATH:+:${PATH}}
+ export LD_LIBRARY_PATH=/usr/local/cuda-9.1/lib64:${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+ export LD_LIBRARY_PATH=/usr/local/cuda/extras/CUPTI/lib64:$LD_LIBRARY_PATH
+ export CUDA_LIBS=/usr/local/cuda/lib64/
 
 === 14) Intalar a versao 2.11 do flycapture
 
-Dependências da versao 2.11
-1) libraw1394-11
-2) libgtkmm-2.4-dev
-3) libglademm-2.4-dev
-4) libgtkglextmm-x11-1.2-dev
-5) libusb-1.0-0 (version 1.0.17 ou maior)
+ Conferir as dependências da versao 2.11
+ 1) libraw1394-11
+ 2) libgtkmm-2.4-dev
+ 3) libglademm-2.4-dev
+ 4) libgtkglextmm-x11-1.2-dev
+ 5) libusb-1.0-0 (version 1.0.17 ou maior)
 
-=== 14.1 - Instalar as dependências
-sudo apt-get install libraw1394-11 libgtkmm-2.4-dev  \
- libglademm-2.4-dev libgtkglextmm-x11-1.2-dev libusb-1.0-0
+=== 14.1 - Se necessário, instalar as dependências
+ sudo apt-get install libraw1394-11 libgtkmm-2.4-dev  \
+  libglademm-2.4-dev libgtkglextmm-x11-1.2-dev libusb-1.0-0
 
 === 14.2 Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/modules:
-raw1394 
+ raw1394 
 
 
 criar os link:
-sudo ln -s /usr/lib64/libgdk_imlib.so.1.9.15 /usr/lib64/libgdk_imlib.a
-sudo ln -s /usr/src/linux-headers-3.8.0-30/ /usr/src/linux
+ sudo ln -s /usr/lib64/libgdk_imlib.so.1.9.15 /usr/lib64/libgdk_imlib.a
+ sudo ln -s /usr/src/linux-headers-3.8.0-30/ /usr/src/linux
 
 
 === 15) entre para a pasta ubuntu_packages
 
 === 15.1 - Baixar e instalar a versao 2.11 da FlyCapture
 
-sudo git clone https://github.com/RhobanDeps/flycapture.git
-cd flycapture
-sudo sh install_flycapture.sh
-
+ sudo git clone https://github.com/RhobanDeps/flycapture.git
+ cd flycapture
+ sudo sh install_flycapture.sh
 
 === 16) PCL 1.8 
 === 16.1)  instalar dependências PCL
-sudo apt -y install g++ cmake cmake-gui doxygen mpi-default-dev openmpi-bin openmpi-common libusb-1.0-0-dev libqhull* libusb-dev libgtest-dev
-sudo apt -y install git-core freeglut3-dev pkg-config build-essential libxmu-dev libxi-dev 
-sudo apt -y install libflann1.8 libboost1.58-all-dev
-sudo apt-get install libeigen3-dev libboost-all-dev libflann-dev libvtk5-dev 
-make-qt-gui
+ sudo apt -y install g++ cmake cmake-gui doxygen mpi-default-dev openmpi-bin openmpi-common libusb-1.0-0-dev libqhull* 
+ libusb-dev libgtest-dev
+ sudo apt -y install git-core freeglut3-dev pkg-config build-essential libxmu-dev libxi-dev 
+ sudo apt -y install libflann1.8 libboost1.58-all-dev
+ sudo apt-get install libeigen3-dev libboost-all-dev libflann-dev libvtk5-dev 
+ make-qt-gui
 
-wget http://www.vtk.org/files/release/7.1/VTK-7.1.0.tar.gz
-tar -xf VTK-7.1.0.tar.gz
-cd VTK-7.1.0 
-mkdir build 
-cd build
-cmake ..
-make 
-sudo make install
+ wget http://www.vtk.org/files/release/7.1/VTK-7.1.0.tar.gz
+ tar -xf VTK-7.1.0.tar.gz
+ cd VTK-7.1.0 
+ mkdir build 
+ cd build
+ cmake ..
+ make 
+ sudo make install
 
 === 16.2 – Baixar e instalar a PCL1.8
-wget https://github.com/PointCloudLibrary/pcl/archive/pcl-1.8.0.tar.gz
-tar -xf pcl-1.8.0.tar.gz
-cd pcl-pcl-1.8.0
-mkdir build
-cd build
-cmake ..
-make
-sudo make install
+ wget https://github.com/PointCloudLibrary/pcl/archive/pcl-1.8.0.tar.gz
+ tar -xf pcl-1.8.0.tar.gz
+ cd pcl-pcl-1.8.0
+ mkdir build
+ cd build
+ cmake ..
+ make
+ sudo make install
 
 === 17) KINET 1.0.20
 === 17.1 - Instale a camera Kinect: 
-sudo apt-get install libudev-dev
-sudo su
-cd /usr/local
-wget http://sourceforge.net/projects/libusb/files/libusb-1.0/libusb-1.0.19/libusb-1.0.19.tar.bz2
-tar xvf libusb-1.0.19.tar.bz2
-cd libusb-1.0.19
-./configure
-make
-make install
+ sudo apt-get install libudev-dev
+ sudo su
+ cd /usr/local
+ wget http://sourceforge.net/projects/libusb/files/libusb-1.0/libusb-1.0.19/libusb-1.0.19.tar.bz2
+ tar xvf libusb-1.0.19.tar.bz2
+ cd libusb-1.0.19
+ ./configure
+ make
+ make install
 
-mkdir /usr/local/tplib
-cd /usr/local/tplib
-git clone git://github.com/OpenKinect/libfreenect.git
-cd libfreenect
-mkdir build
-cd build
-cmake ..
-cp src/libfreenect.pc /usr/local/tplib/
+ mkdir /usr/local/tplib
+ cd /usr/local/tplib
+ git clone git://github.com/OpenKinect/libfreenect.git
+ cd libfreenect
+ mkdir build
+ cd build
+ cmake ..
+ cp src/libfreenect.pc /usr/local/tplib/
 
-make
-cp ../src/libfreenect.pc.in src/libfreenect.pc 
-cp ../fakenect/fakenect.sh.in fakenect/fakenect.sh
-make install
-ldconfig /usr/local/lib64/
-exit
+ make
+ cp ../src/libfreenect.pc.in src/libfreenect.pc 
+ cp ../fakenect/fakenect.sh.in fakenect/fakenect.sh
+ make install
+ ldconfig /usr/local/lib64/
+ exit
 
 === 17.2) - Para testar Execute: 
-freenect-glview
+ freenect-glview
 
 Se der erro execute: 
-sudo ldconfig /usr/local/lib64/
+ sudo ldconfig /usr/local/lib64/
 
 === 18) Instalação da biblioteca G2O 14.04:
-sudo apt-get install cmake libsuitesparse-dev libqt4-dev qt4-qmake
+ sudo apt-get install cmake libsuitesparse-dev libqt4-dev qt4-qmake
 
 ### O link esta quebrado e a versão disponível no git apresenta erro na compilação. Utilize a cópia disponível em ubuntu_packet
 
-##cd /usr/local/
-##sudo svn co https://svn.openslam.org/data/svn/g2o
-##cd /usr/local/g2o/trunk/build/
-##sudo cmake ../ -DBUILD_CSPARSE=ON -DG2O_BUILD_DEPRECATED_TYPES=ON -DG2O_BUILD_LINKED_APPS=ON
-
-sudo cp -r g2o /usr/local/g2o/
-cd /usr/local/g2o/trunk
-sudo mkdir build
-cd build
-sudo make
-sudo make install
+ sudo cp -r g2o /usr/local/g2o/
+ cd /usr/local/g2o/trunk
+ sudo mkdir build
+ cd build
+ sudo make
+ sudo make install
 
 Faça o link da boost: 
-
-sudo ln -s /usr/lib/x86_64-linux-gnu/libboost_thread.so /usr/lib/x86_64-linux-gnu/libboost_thread-mt.so
+ sudo ln -s /usr/lib/x86_64-linux-gnu/libboost_thread.so /usr/lib/x86_64-linux-gnu/libboost_thread-mt.so
 
 === 19 - Instalação da dlib: 
-cd /usr/local
-sudo git clone https://github.com/davisking/dlib.git
-cd dlib/
-sudo mkdir build
-cd build/
-sudo cmake ..
-sudo make
-sudo make install
-
+ cd /usr/local
+ sudo git clone https://github.com/davisking/dlib.git
+ cd dlib/
+ sudo mkdir build
+ cd build/
+ sudo cmake ..
+ sudo make
+ sudo make install
 
 === 20) Instalação da MAE
-
 === 20.1- Conferir se as as bibliotecas da MAE estao todas instaladas: 
-sudo apt-get install make g++ freeglut3-dev
-sudo apt-get install make g++ byacc 
-sudo apt-get install libforms-dev \
-libtiff5-dev \
-doxygen \
-tcsh \
-flex \
-libdc1394-22-dev
+ sudo apt-get install make g++ freeglut3-dev
+ sudo apt-get install make g++ byacc 
+ sudo apt-get install libforms-dev \
+ libtiff5-dev \
+ doxygen \
+ tcsh \
+ flex \
+ libdc1394-22-dev
 
 
 1. Pré-requisito: as variáveis de ambiente MAEHOME e PATH devem estar ajustadas;
-2. Entrar no diretório da MAE: "cd $MAEHOME"; 
-3. Compilar a MAE: "make". 
+2. Entrar no diretório da MAE: 
+  cd $MAEHOME"
+3. Compilar a MAE: 
+  make
 4. Verificar se a biblioteca da MAE libnet_conn.a foi gerado em MAEHOME/lib; 
 5. Verificar se o compilador da MAE netcomp foi gerado em MAEHOME/bin.
 
 === 21) Instalação da CAFFE
 === 21.1 - instalar bibliotec gflag
 
-sudo apt-get install -y libgflags-dev libgoogle-glog-dev liblmdb-dev
+ sudo apt-get install -y libgflags-dev libgoogle-glog-dev liblmdb-dev
 
 === 21.2) Instalar outras dependências da caffe
-sudo apt-get install -y --no-install-recommends \
+ sudo apt-get install -y --no-install-recommends \
  build-essential \
  cmake \
  git \
@@ -467,140 +449,131 @@ sudo apt-get install -y --no-install-recommends \
 
 
 === 22.2) Baixa e instalar o OpenBLAS (https://sourceforge.net/projects/openblas/files/v0.3.0/)
-tar -vzxf OpenBLAS\ 0.3.0\ version.tar.gz 
-cd xianyi-OpenBLAS-939452e/
-make
-sudo make install
+ tar -vzxf OpenBLAS\ 0.3.0\ version.tar.gz 
+ cd xianyi-OpenBLAS-939452e/
+ make
+ sudo make install
 
 
 === 22.3) Compilar a Caffe
-cd $CARMEN_HOME/sharedlib/ENet/caffe-enet
-mkdir build && cd build
 
-### o parâmetro  DCUDA_ARCH_BIN="XX" informa a arquitetura utilizada pela GPU
+Obs: o parâmetro  DCUDA_ARCH_BIN="XX" informa a arquitetura utilizada pela GPU
 
- cmake -DBLAS=open -DCUDA_ARCH_NAME=Manual -DCUDA_ARCH_BIN="50" -DCUDA_ARCH_PTX="" ..
-
- $ make all -j 20 && make pycaffe
-
+ cd $CARMEN_HOME/sharedlib/ENet/caffe-enet
+ mkdir build && cd build
+ cmake -DBLAS=open -DCUDA_ARCH_NAME=Manual -DCUDA_ARCH_BIN="50" -DCUDA_ARCH_PTX="" .. $ make all -j 20 && make pycaffe
 
 === 22.4) - inserir no  basch:
 
-#Caffe ENet
-export CAFFE_ENET_HOME=$CARMEN_HOME/sharedlib/ENet/caffe-enet
-export CAFFE_HOME=$CAFFE_ENET_HOME
-export PYTHONPATH=$CAFFE_ENET_HOME/python
-export LD_LIBRARY_PATH=$CAFFE_ENET_HOME/build/lib:$LD_LIBRARY_PATH
+ #Caffe ENet
+ export CAFFE_ENET_HOME=$CARMEN_HOME/sharedlib/ENet/caffe-enet
+ export CAFFE_HOME=$CAFFE_ENET_HOME
+ export PYTHONPATH=$CAFFE_ENET_HOME/python
+ export LD_LIBRARY_PATH=$CAFFE_ENET_HOME/build/lib:$LD_LIBRARY_PATH
 
 === 22.5) - Verificar se existe a pasta/arquivo $CAFFE_ENET_HOME/include/caffe/proto/caffe.pb.h. se nao existir, siga os passos abaixo.
 
-cd $CAFFE_ENET_HOME
-protoc src/caffe/proto/caffe.proto --cpp_out=.
-mkdir include/caffe/proto
-mv src/caffe/proto/caffe.pb.h include/caffe/proto/
+ cd $CAFFE_ENET_HOME
+ protoc src/caffe/proto/caffe.proto --cpp_out=.
+ mkdir include/caffe/proto
+ mv src/caffe/proto/caffe.pb.h include/caffe/proto/
 
 === 23) Instalação da libwnn: 
-cd /usr/local
-git clone http://github.com/filipemtz/libwnn
-cd libwnn
-mkdir build
-cd build
-cmake ..
-make -j 8
-sudo make install
+ cd /usr/local
+ git clone http://github.com/filipemtz/libwnn
+ cd libwnn
+ mkdir build
+ cd build
+ cmake ..
+ make -j 8
+ sudo make install
 
  
 === 24) Instalar a  ZED stereo CÃ¢mera: 2.3.3
 baixe o arquivo .run do endereco
-https://www.stereolabs.com/developers/release/2.3/
-
-chmod  +777 ZED_SDK_Linux_Ubuntu16_v2.3.3.run
-./ZED_SDK_Linux_Ubuntu16_v2.3.3.run
+ https://www.stereolabs.com/developers/release/2.3/
+ chmod  +777 ZED_SDK_Linux_Ubuntu16_v2.3.3.run
+ ./ZED_SDK_Linux_Ubuntu16_v2.3.3.run
 
 (siga a instalação padrão...)
 
-
 === 25)instalar GSL
-wget ftp://ftp.gnu.org/gnu/gsl/gsl-2.4.tar.gz
-tar -zxvf gsl-*.*.tar.gz
-cd gsl-2.4
-mkdir /home/car01/gsl
-./configure --prefix=/home/car01/gsl
-make
-make check
-make install
-
+ wget ftp://ftp.gnu.org/gnu/gsl/gsl-2.4.tar.gz
+ tar -zxvf gsl-*.*.tar.gz
+ cd gsl-2.4
+ mkdir /home/car01/gsl
+ ./configure --prefix=/home/car01/gsl
+ make
+ make check
+ make install
 
 === 26) instalar o Carmen 
 
 Observações importantes:
 
-a) Se necessário, trocar a arquitetura da placa de -arch=sm_20 para -arch=sm_50 (ou maior) nos arquivos Makefile da libstereo e libsterovgram na pasta sharedlib
+a) A compilação do Carmen procura a biblioteca gdk_imlib, porém no Ubuntu 16 esta biblioteca faz parte do GTK 2.0. Para resolver, comente as linhas do configure do Carmen que fazem menção a esta biblioteca (ver abaixo). 
 
-
-b) A compilação do Carmen procura a biblioteca gdk_imlib, porém no Ubuntu 16 esta biblioteca faz parte do GTK 2.0. Para resolver, comente as linhas do configure do Carmen que fazem menção a esta biblioteca (ver abaixo). 
-
-#  print "Searching for libgdk_imlib.a...";
-#  if (-e "/usr/lib/libgdk_imlib.a" or 
-#      -e "/usr/local/lib/libgdk_imlib.a" or
-#      -e "/opt/gnome/lib/libgdk_imlib.a") {
-#      print " found\n";
-#  } else {
-#
-#      print " ${red}not found ${normal}\n\n";
-#      print "Could not find libgdk_imlib.a in /usr/lib,\n";
-#      print "/usr/local/lib, nor in /opt/gnome/lib/\n";
-#      print "Please install libgdk_imlib.a or\n${red}re-run $PROGRAM_NAME with --nographics${normal}\n";
-#      die "\n";
-#  }
+ #  print "Searching for libgdk_imlib.a...";
+ #  if (-e "/usr/lib/libgdk_imlib.a" or 
+ #      -e "/usr/local/lib/libgdk_imlib.a" or
+ #      -e "/opt/gnome/lib/libgdk_imlib.a") {
+ #      print " found\n";
+ #  } else {
+ #
+ #      print " ${red}not found ${normal}\n\n";
+ #      print "Could not find libgdk_imlib.a in /usr/lib,\n";
+ #      print "/usr/local/lib, nor in /opt/gnome/lib/\n";
+ #      print "Please install libgdk_imlib.a or\n${red}re-run $PROGRAM_NAME with --nographics${normal}\n";
+ #      die "\n";
+ #  }
 
 
 
 === 26.1 - Copiar os arquivo da gsl (trocar car01 pelo usuário da maquina)
-sudo cp -r /home/car01/gsl/include/gsl/ /usr/include/
-sudo cp /home/car01/gsl/lib/libgsl* /usr/lib/
-sudo cp /home/car01/gsl/lib/pkgconfig/gsl.pc /usr/lib/pkgconfig/
+ sudo cp -r /home/car01/gsl/include/gsl/ /usr/include/
+ sudo cp /home/car01/gsl/lib/libgsl* /usr/lib/
+ sudo cp /home/car01/gsl/lib/pkgconfig/gsl.pc /usr/lib/pkgconfig/
 
 === 26.2 -  fazer os links (trocar car01 pelo usuário da maquina)
-cd $CARMEN_HOME/include/carmen 
-sudo ln -s /home/car01/carmen_lcad/src/camera_boxes_to_world/camera_boxes_to_world.h
-sudo ln -s /home/car01/carmen_lcad/src/camera/camera_messages.h 
-sudo ln -s /home/car01/carmen_lcad/src/camera/camera_interface.h
+ cd $CARMEN_HOME/include/carmen 
+ sudo ln -s /home/car01/carmen_lcad/src/camera_boxes_to_world/camera_boxes_to_world.h
+ sudo ln -s /home/car01/carmen_lcad/src/camera/camera_messages.h 
+ sudo ln -s /home/car01/carmen_lcad/src/camera/camera_interface.h
 
-=== 26.3 – executar o .configure (Se não utilizar gpu use o parametro  --nocuda )
-
-cd $CARMEN_HOME/src
-./configure --nojava  --nozlib
-  Should the C++ tools be installed for CARMEN: [Y/n] Y
-  Should Python Bindings be installed: [y/N] N
-  Searching for Python2.4... Should the old laser server be used instead of the new one: [y/N] N
-  Install path [/usr/local/]: 
-  Robot numbers [*]: 1,2
+=== 26.3 – executar o .configure (Se não utilizar gpu use o parâmetro  --nocuda )
+ cd $CARMEN_HOME/src
+ ./configure --nojava  --nozlib
+ Should the C++ tools be installed for CARMEN: [Y/n] Y
+ Should Python Bindings be installed: [y/N] N
+ Searching for Python2.4... Should the old laser server be used instead of the new one: [y/N] N
+ Install path [/usr/local/]: 
+ Robot numbers [*]: 1,2
 
 Antes de compilar o CARMEN, compile o modulo tracker.
 
-cd $CARMEN_HOME/src/tracker
-make
+ cd $CARMEN_HOME/src/tracker
+ make
 
-cd ..
-make
+ cd ..
+ make
 
 Observações:
-a) Se der erro na compilação por falta da biblioteca lippivc (modulos Road_finding, moving_objets..) localize a biblioteca libippicv (find /usr/local/ -name "libippicv*" ) e colocar a pasta onde ela está localizada no path, ou simplesmente copie a mesma para a pasta usr/loca/lib
-b) Em função da ordem de compilação do Carmen, pode aparecer erro na compilação de alguns modulos. Quando isso acontecer, tente entrar na pasta do modulo que apresentou erro, compile o mesmo e tente novamente.
+ a) Se der erro na compilação por falta da biblioteca lippivc (modulos Road_finding, moving_objets..) localize a biblioteca libippicv (find /usr/local/ -name "libippicv*" ) e colocar a pasta onde ela está localizada no path, ou 
+ simplesmente copie a mesma para a pasta usr/loca/lib
+ b) Em função da ordem de compilação do Carmen, pode aparecer erro na compilação de alguns môdulos. Quando isso acontecer, tente entrar na pasta do modulo que apresentou erro, compile o mesmo e tente novamente.
 
 
+=== ((*Ajustes para a IARA*))
+Os demais passos não foram testados!! 
 
-Ajustes para a IARA
-Para configurar o OpenJAUS siga o tutorial em :
+a) Para configurar o OpenJAUS siga o tutorial em :
 $CARMEN_HOME/sharedlib/OpenJAUS/README_ALBERTO.txt
-Para que o GPS e o XSENS sejam configurados automaticamente ao serem conectados às portas USB, copie o seguinte arquivo do diretório data do Carmen para sua máquina:
-cd $CARMEN_HOME/data
-sudo cp 99-usb-serial.rules /etc/udev/rules.d/
 
-Não TESTADO!! 
+b) Para que o GPS e o XSENS sejam configurados automaticamente ao serem conectados às portas USB, copie o seguinte arquivo do diretório data do Carmen para sua máquina:
+ cd $CARMEN_HOME/data
+ sudo cp 99-usb-serial.rules /etc/udev/rules.d/
 
-Ajustes na rede para o GPS Trimble
+c) Ajustes na rede para o GPS Trimble
 Para conectar o novo GPS Trimble é necessário uma conexão com a Internet dentro da IARA. Optamos por usar um iPhone com conexão 3G.
 Para o iPhone funcionar no Ubuntu 12.04 é necessário um tanto de coisas... Perdemos o histórico mas dá para achar na Internet (Google iPhone 4S ubuntu 12.04 mount). Precisa instalar uns pacotes (apt-get install ...). Se você tiver sucesso, vai ser possível usar o iPhone como Personal Hotspot, ou seja, usar a Internet de dentro da IARA.
 Feito isso, é necessário criar um Gateway da máquina que tem acesso a Internet (car01) para uma subrede da IARA (192.168.0.0 - a subrede de Carro Network). Para isso (ver página de referência em https://help.ubuntu.com/community/Internet/ConnectionSharing (Gateway set up)), considerando o iPhone em eth2 e a subrede da IARA em eth1:
@@ -609,6 +582,7 @@ Feito isso, é necessário criar um Gateway da máquina que tem acesso a Interne
  sudo iptables -t nat -F POSTROUTING
  sudo iptables -t nat -A POSTROUTING -o eth2 -j MASQUERADE
  sudo iptables-save | sudo tee /etc/iptables.sav
+
 Os comandos acima criam um NAT do iPhone para a subrede da IARA. Em seguida, é necessário editar o /etc/rc.local e adicionar a linha abaixo antes de "exit 0":
  iptables-restore < /etc/iptables.sav
 É necessário ainda:
