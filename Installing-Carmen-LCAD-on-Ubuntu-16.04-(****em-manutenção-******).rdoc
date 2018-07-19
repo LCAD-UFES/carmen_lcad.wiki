@@ -414,7 +414,8 @@ b) Entrar no diretório da MAE:
   cd $MAEHOME"
 c) Compilar a MAE: 
   make
-d) Verificar se a biblioteca da MAE libnet_conn.a foi gerado em MAEHOME/lib; 
+d) Verificar se a biblioteca da MAE libnet_conn.a foi gerado em MAEHOME/lib
+
 e) Verificar se o compilador da MAE netcomp foi gerado em MAEHOME/bin.
 
 === 21) Instalação da CAFFE
@@ -492,11 +493,11 @@ a)baixe o arquivo .run do endereco
  https://www.stereolabs.com/developers/release/2.3/
 b) Mude o atributo do arquivo para que possa ser executado
   chmod  +777 ZED_SDK_Linux_Ubuntu16_v2.3.3.run
-c) execute o arquivo e siga a instalaçÃo padrão
+c) execute o arquivo e siga a instalação padrão
  ./ZED_SDK_Linux_Ubuntu16_v2.3.3.run
 
 
-=== 25)instalar GSL (trocar car01 pelo usuário da maquina)
+=== 25)instalar GSL (trocar car01 pelo usuário da mãquina)
  wget ftp://ftp.gnu.org/gnu/gsl/gsl-2.4.tar.gz
  tar -zxvf gsl-*.*.tar.gz
  cd gsl-2.4
@@ -557,13 +558,13 @@ Antes de compilar o CARMEN, compile o modulo tracker.
  make
 
 Observações:
-a) Se der erro na compilação por falta da biblioteca lippivc (modulos Road_finding, moving_objets..) localize a biblioteca libippicv (find /usr/local/ -name "libippicv*" ) e colocar a pasta onde ela está localizada no path, ou 
- simplesmente copie a mesma para a pasta usr/loca/lib
+a) Se der erro na compilação por falta da biblioteca lippivc (modulos Road_finding, moving_objets..) localize a biblioteca libippicv (find /usr/local/ -name "libippicv*" ) e coloque a pasta onde ela está localizada no path, ou simplesmente copie a mesma para a pasta usr/loca/lib
 
 b) Em função da ordem de compilação do Carmen, pode aparecer erro na compilação de alguns môdulos. Quando isso acontecer, tente entrar na pasta do modulo que apresentou erro, compile o mesmo e tente novamente.
 
-
-=== ((*Ajustes para a IARA*))
+**************************************
+****** ((*Ajustes para a IARA*))******
+**************************************
 Os demais passos não foram testados!! 
 
 a) Para configurar o OpenJAUS siga o tutorial em :
