@@ -297,8 +297,7 @@ Edite o arquivo /etc/bash.bashrc e Adicione no final do arquivo:
  5) libusb-1.0-0 (version 1.0.17 ou maior)
 
 === 14.1 - Se necessário, instalar as dependências
- sudo apt-get install libraw1394-11 libgtkmm-2.4-dev  \
-  libglademm-2.4-dev libgtkglextmm-x11-1.2-dev libusb-1.0-0
+ sudo apt-get install libraw1394-11 libgtkmm-2.4-dev \  libglademm-2.4-dev libgtkglextmm-x11-1.2-dev libusb-1.0-0
 
 === 14.2 Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/modules:
  raw1394 
