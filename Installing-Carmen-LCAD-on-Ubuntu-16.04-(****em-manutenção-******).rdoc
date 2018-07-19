@@ -1,8 +1,8 @@
 === 1) Atualizar o apt: 
-sudo apt-get update 
+  sudo apt-get update 
 
 === 2) Instalar o git, gimp, meld e vim: 
-sudo apt-get install gimp meld vim git
+  sudo apt-get install gimp meld vim git
 
  
 === 3) Baixar o Carmen e a MAE pelo git (faça o download enquanto segue os próximos passos): 
@@ -10,7 +10,7 @@ sudo apt-get install gimp meld vim git
   git clone https://github.com/LCAD-UFES/MAE.git
 
 === 4) Instalar as bibliotecas/pacotes abaixo abaixo
-sudo apt-get install swig \
+  sudo apt-get install swig \
 libgtk2.0-dev \
 qt-sdk \
 libimlib2 libimlib2-dev \
@@ -47,24 +47,18 @@ libespeak-dev libfftw3-dev
 
 === 6) instalar o Cuda 9.1 (somente se tiver placa GPU instalada na maquina)
 
-https://developer.nvidia.com/cuda-91-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1604&target_type=deblocal
+  https://developer.nvidia.com/cuda-91-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1604&target_type=deblocal
 
-sudo apt-key add /var/cuda-repo-ubuntu1604-9-1-local_9.1.85-1_amd64/7fa2af80.pub
-
-sudo dpkg -i cuda-repo-cuda-repo-ubuntu1604-9-1-local_9.1.85-1_amd64.deb
-
-sudo apt-key adv --fetch-keys 
-
-sudo apt-get update
-
-sudo apt-get install cuda
+  sudo apt-key add /var/cuda-repo-ubuntu1604-9-1-local_9.1.85-1_amd64/7fa2af80.pub
+  sudo dpkg -i cuda-repo-cuda-repo-ubuntu1604-9-1-local_9.1.85-1_amd64.deb
+  sudo apt-key adv --fetch-keys 
+  sudo apt-get update
+  sudo apt-get install cuda
 
 === 6.1) testar a instalacao
-cd /usr/local/cuda-9.1/samples/1_Utilities/deviceQuery
-
-sudo make 
-
-./deviceQuery
+  cd /usr/local/cuda-9.1/samples/1_Utilities/deviceQuery
+  sudo make 
+  ./deviceQuery
 
 se tudo estiver ok irá aparecer uma tela com os dados da placa e o resultado do teste:
 
@@ -78,18 +72,14 @@ Result = PASS
 
 acesse https://developer.nvidia.com/cudnn , faça login e baixe os arquivos:
 
-cuDNN v7.1.3 Runtime Library for Ubuntu16.04 (Deb)
-
-cuDNN v7.1.3 Developer Library for Ubuntu16libgsl2.04 (Deb)
-
-cuDNN v7.1.3 Code Samples and User Guide for Ubuntu16.04 (Deb)
+  cuDNN v7.1.3 Runtime Library for Ubuntu16.04 (Deb)
+  cuDNN v7.1.3 Developer Library for Ubuntu16libgsl2.04 (Deb)
+  cuDNN v7.1.3 Code Samples and User Guide for Ubuntu16.04 (Deb)
 
 === 7.2 - instalar
-sudo dpkg -i libcudnn7_7.1.3.16-1+cuda9.1_amd64.deb
-
-sudo dpkg -i libcudnn7-dev_7.1.3.16-1+cuda9.1_amd64.deb
-
-sudo dpkg -i libcudnn7-doc_7.1.3.16-1+cuda9.1_amd64.deb
+  sudo dpkg -i libcudnn7_7.1.3.16-1+cuda9.1_amd64.deb
+  sudo dpkg -i libcudnn7-dev_7.1.3.16-1+cuda9.1_amd64.deb
+  sudo dpkg -i libcudnn7-doc_7.1.3.16-1+cuda9.1_amd64.deb
 
 
 === 7.3 – Para retirar os warnning, edite o arquivo cudnn.hpp , e atualize a função cudnnGetErrorString pelas linhas abaixo.
@@ -132,91 +122,72 @@ sudo dpkg -i libcudnn7-doc_7.1.3.16-1+cuda9.1_amd64.deb
 
 
 === 7.4 testar:
-cp -r /usr/src/cudnn_samples_v7/ $HOME
-
-cd  $HOME/cudnn_samples_v7/mnistCUDNN
-
-make clean && make
-
-./mnistCUDNN
+  cp -r /usr/src/cudnn_samples_v7/ $HOME
+  cd  $HOME/cudnn_samples_v7/mnistCUDNN
+  make clean && make
+  ./mnistCUDNN
 
 
 === 7.5 - instalar outras dependencias
-sudo apt-get install libcupti-dev
-
-echo 'export LD_LIBRARY_PATH=/usr/local/cuda/extras/CUPTI/lib64:$LD_LIBRARY_PATH' >> ~/.bashrc
-
-sudo apt-get install openjdk-8-jdk
-
-wget https://github.com/bazelbuild/bazel/releases/download/0.11.1/bazel_0.11.1-linux-x86_64.deb
-
-sudo dpkg -i bazel_0.11.1-linux-x86_64.deb
+  sudo apt-get install libcupti-dev
+  echo 'export LD_LIBRARY_PATH=/usr/local/cuda/extras/CUPTI/lib64:$LD_LIBRARY_PATH' >> ~/.bashrc
+  sudo apt-get install openjdk-8-jdk
+  wget https://github.com/bazelbuild/bazel/releases/download/0.11.1/bazel_0.11.1-linux-x86_64.deb
+  sudo dpkg -i bazel_0.11.1-linux-x86_64.deb
 
 
 === 8 – Instalar o Python
-sudo apt-get install python-numpy python-dev python-pip python-wheel
+  sudo apt-get install python-numpy python-dev python-pip python-wheel
 
 === 9- Instalar o java
-sudo add-apt-repository ppa:webupd8team/java
-
-sudo apt-get update
-
-sudo apt-get install oracle-java8-installer
-
-update-alternatives --display java
+  sudo add-apt-repository ppa:webupd8team/java
+  sudo apt-get update
+  sudo apt-get install oracle-java8-installer
+  update-alternatives --display java
 
 ((*Edite o arquivo /etc/environment e adicione no final do arquivo*))
-sudo gedit /etc/environment
-
-JAVA_HOME=/usr/lib/jvm/java-8-oracle
+  sudo gedit /etc/environment
+  JAVA_HOME=/usr/lib/jvm/java-8-oracle
 
 === 10)Instalar o eclipse de: 
 
-https://www.eclipse.org/downloads/eclipse-packages/
+  https://www.eclipse.org/downloads/eclipse-packages/
 
 === 10.1) - Descompacte o ecplise 
-cd Downloads/
-
-sudo mv eclipse-cpp-photon-R-linux-gtk-x86_64.tar.gz  /opt
-
-cd /opt/
-
-sudo tar -xvf eclipse-cpp-photon-R-linux-gtk-x86_64.tar.gz 
-
+  cd Downloads/
+  sudo mv eclipse-cpp-photon-R-linux-gtk-x86_64.tar.gz  /opt
+  cd /opt/
+  sudo tar -xvf eclipse-cpp-photon-R-linux-gtk-x86_64.tar.gz 
 
 === 10.2) - Crie um link para a área de trabalho.
-sudo gedit /usr/share/applications/eclipse.desktop
+  sudo gedit /usr/share/applications/eclipse.desktop
 
 Coloque o seguinte conteúdo:
 
-[Desktop Entry]
-Name=Eclipse
-Type=Application
-Exec=/opt/eclipse/eclipse
-Terminal=false
-Icon=/opt/eclipse/icon.xpm
-Comment=Integrated Development Environment
-NoDisplay=false
-Categories=Development;IDE
-Name[en]=Eclipse
+  [Desktop Entry]
+  Name=Eclipse
+  Type=Application
+  Exec=/opt/eclipse/eclipse
+  Terminal=false
+  Icon=/opt/eclipse/icon.xpm
+  Comment=Integrated Development Environment
+  NoDisplay=false
+  Categories=Development;IDE
+  Name[en]=Eclipse
 
 === 11) Install OpenCV 3.1: 
 
 === 11.1) – Instalar depêndencias:
 
-sudo apt-get install build-essential cmake git libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev \
+  sudo apt-get install build-essential cmake git libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev \
 python-dev python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev libdc1394-22-dev
 
 === 11.2) criar uma pasta e baixar o clone da open cv
-sudo mkdir /opt/opencv3.1.0/
- 
-cd /opt/opencv3.1.0/ 
-
-sudo git clone https://github.com/Itseez/opencv.git
-
-sudo git clone https://github.com/Itseez/opencv_contrib.git
-
-cd opencv
+  sudo mkdir /opt/opencv3.1.0/
+  cd /opt/opencv3.1.0/ 
+  sudo git clone https://github.com/Itseez/opencv.git
+  sudo git clone https://github.com/Itseez/opencv_contrib.git
+  cd opencv
 
 sudo git checkout 3.1.0
 
