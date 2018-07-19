@@ -409,13 +409,13 @@ Faça o link da boost:
  sudo apt-get install libforms-dev \ libtiff5-dev \ doxygen \ tcsh \ flex \ libdc1394-22-dev
 
 
-a. Pré-requisitos: as variáveis de ambiente MAEHOME e PATH devem estar ajustadas;
-b. Entrar no diretório da MAE: 
+a) Pré-requisitos: as variáveis de ambiente MAEHOME e PATH devem estar ajustadas;
+b) Entrar no diretório da MAE: 
   cd $MAEHOME"
-b. Compilar a MAE: 
+c) Compilar a MAE: 
   make
-d. Verificar se a biblioteca da MAE libnet_conn.a foi gerado em MAEHOME/lib; 
-e. Verificar se o compilador da MAE netcomp foi gerado em MAEHOME/bin.
+d) Verificar se a biblioteca da MAE libnet_conn.a foi gerado em MAEHOME/lib; 
+e) Verificar se o compilador da MAE netcomp foi gerado em MAEHOME/bin.
 
 === 21) Instalação da CAFFE
 === 21.1 - instalar bibliotec gflag
