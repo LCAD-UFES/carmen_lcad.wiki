@@ -6,8 +6,8 @@ sudo apt-get install gimp meld vim git
 
  
 === 3) Baixar o Carmen e a MAE pelo git (faça o download enquanto segue os próximos passos): 
-git clone https://github.com/LCAD-UFES/carmen_lcad 
-git clone https://github.com/LCAD-UFES/MAE.git
+  git clone https://github.com/LCAD-UFES/carmen_lcad 
+  git clone https://github.com/LCAD-UFES/MAE.git
 
 === 4) Instalar as bibliotecas/pacotes abaixo abaixo
 sudo apt-get install swig \
