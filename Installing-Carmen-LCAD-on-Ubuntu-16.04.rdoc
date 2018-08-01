@@ -202,16 +202,17 @@ NA compilação pode aparecer o erro de "Hdf5 nÃo encontrado", para resolver, e
 
   recrie a pasta build e compile novamente
 
-=== 12) Camara / api google
+=== 12) Faça o download da bullet, da FANN, e do Kvaser SDK
 
   sudo su
   cd /usr/local/
   wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/bullet/bullet-2.78-r2387.tgz
   wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz
 
-=== 12.1 - baixar a ver 5.22.39
+Em seguida, acesse https://www.kvaser.com/downloads-kvaser, no item "Kvaser LINUX Driver and SDK" escolha older versions, e selecione a versão 5.22.392.
 
- https://www.kvaser.com/downloads-kvaser
+=== 12.1 - Instalação da bullet, FANN, e Kvaser SDK
+
  tar -xvf bullet-2.78-r2387.tgz
  tar -xvf linuxcan.tar.gz
  tar -xvf FANN-2.2.0-Source.tar.gz
