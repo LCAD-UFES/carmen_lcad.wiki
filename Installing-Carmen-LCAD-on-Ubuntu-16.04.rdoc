@@ -184,17 +184,6 @@ Coloque o seguinte conteúdo:
       libjasper-dev libdc1394-22-dev libgstreamer-plugins-base1.0-dev
 
 === 11.2) criar uma pasta e baixar o clone da open cv
-{::comment}
-  sudo mkdir /opt/opencv3.1.0/
-  cd /opt/opencv3.1.0/ 
-  sudo git clone https://github.com/Itseez/opencv.git
-  sudo git clone https://github.com/Itseez/opencv_contrib.git
-  cd opencv
-  sudo git checkout 3.1.0
-  cd /opt/opencv3.1.0/opencv_contrib 
-  sudo git checkout 3.1.0
-  cd /opt/opencv3.1.0/opencv 
-{:/comment}
   git clone https://github.com/opencv/opencv.git
 
 === 11.3 instalar o pacote 
