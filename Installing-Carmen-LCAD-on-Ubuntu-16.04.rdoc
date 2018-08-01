@@ -209,7 +209,7 @@ NA compilação pode aparecer o erro de "Hdf5 nÃo encontrado", para resolver, e
   wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/bullet/bullet-2.78-r2387.tgz
   wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz
 
-Em seguida, acesse https://www.kvaser.com/downloads-kvaser, no item "Kvaser LINUX Driver and SDK" escolha older versions, e selecione a versão 5.22.392.
+Em seguida, acesse https://www.kvaser.com/downloads-kvaser, no item "Kvaser LINUX Driver and SDK" escolha older versions, e selecione a versão 5.22.392. Salve o arquivo linuxcan.tar.gz no mesmo diretório dos pacotes da bullet e da FANN.
 
 === 12.1 - Instalação da bullet, FANN, e Kvaser SDK
 
