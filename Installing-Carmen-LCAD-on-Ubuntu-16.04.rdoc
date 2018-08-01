@@ -35,7 +35,7 @@
  byacc \
  flex \
  doxygen \
- libespeak-dev libfftw3-dev
+ libespeak-dev libfftw3-dev build-essential cmake git libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev python-dev python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev libdc1394-22-dev libgstreamer-plugins-base1.0-dev
 
 === 5) Baixar o driver adequado para a gpu da máquina (no caso da Tesla K40 é o 390.46) e siga os passos abaixo para instalar:
 
@@ -177,10 +177,6 @@ Coloque o seguinte conteúdo:
 
 === 11) Install OpenCV 3.1: 
 
-=== 11.1) – Instalar depêndencias:
-
-  sudo apt-get install build-essential cmake git libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev python-dev python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev libdc1394-22-dev libgstreamer-plugins-base1.0-dev
-
 === 11.2) criar uma pasta e baixar o clone da open cv
   git clone https://github.com/opencv/opencv.git
 
@@ -236,21 +232,10 @@ Em seguida, acesse https://www.kvaser.com/downloads-kvaser, no item "Kvaser LINU
  make
  make install
 
-=== 12.2) - Edite(ou crie) o arquivo /etc/ld.so.conf.d/opencv.conf
-  gedit /etc/ld.so.conf.d/opencv.conf
+=== 12.2) - Adiciona as linhas abaixo no final do arquivo ~/.bashrc
 
-Adicione ao final dele: 
-  /usr/local/lib
-
-Execute: 
- ldconfig
-
-Edite o arquivo /etc/bash.bashrc e Adicione no final do arquivo: 
- PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
- export PKG_CONFIG_PATH
-
- sair do rooot 
-  exit
+ # OPENCV
+ export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
 
 === 13) - Edit o .bashrc (gedit ~/.bashrc) e coloque no final
 
