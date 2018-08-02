@@ -370,10 +370,7 @@ Faça o link da boost:
 
 === 20) Instalação da MAE
 === 20.1- Conferir se as as bibliotecas da MAE estao todas instaladas: 
- sudo apt-get install make g++ freeglut3-dev
- sudo apt-get install make g++ byacc 
- sudo apt-get install libforms-dev \ libtiff5-dev \ doxygen \ tcsh \ flex \ libdc1394-22-dev
-
+ sudo apt-get install make g++ freeglut3-dev byacc libforms-dev libtiff5-dev doxygen tcsh flex libdc1394-22-dev
 
 a) Pré-requisitos: as variáveis de ambiente MAEHOME e PATH devem estar ajustadas;
 b) Entrar no diretório da MAE: 
@@ -425,7 +422,7 @@ Obs: o parâmetro  DCUDA_ARCH_BIN="XX" informa a arquitetura utilizada pela GPU
  mkdir build && cd build
  cmake -DBLAS=open -DCUDA_ARCH_NAME=Manual -DCUDA_ARCH_BIN="50" -DCUDA_ARCH_PTX="" .. $ make all -j 20 && make pycaffe
 
-=== 22.4) - inserir no  basch:
+=== 22.4) Inserir no .bashrc:
 
  #Caffe ENet
  export CAFFE_ENET_HOME=$CARMEN_HOME/sharedlib/ENet/caffe-enet
@@ -458,10 +455,11 @@ se nao existir, siga os passos abaixo.
 a)baixe o arquivo .run do endereco
  https://www.stereolabs.com/developers/release/2.3/
 b) Mude o atributo do arquivo para que possa ser executado
-  chmod  +777 ZED_SDK_Linux_Ubuntu16_v2.3.3.run
-c) execute o arquivo e siga a instalação padrão
+  chmod  +x ZED_SDK_Linux_Ubuntu16_v2.3.3.run
+c) execute o arquivo e siga a instalação padrão 
  ./ZED_SDK_Linux_Ubuntu16_v2.3.3.run
 
+IMPORTANTE: O SDK da ZED só funciona com CUDA 9.1 e não com CUDA 9.0. Tensorflow só funciona com CUDA 9.0. Eu imagino que só algumas funcionalidades devem ser prejudicadas (por exemplo, o estéreo), mas fica o aviso.
 
 === 25)instalar GSL (trocar car01 pelo usuário da mãquina)
  wget ftp://ftp.gnu.org/gnu/gsl/gsl-2.4.tar.gz
