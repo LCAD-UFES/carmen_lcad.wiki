@@ -238,7 +238,7 @@ Em seguida, acesse https://www.kvaser.com/downloads-kvaser, no item "Kvaser LINU
  # OPENCV
  export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
 
-=== 13) - Edit o .bashrc (gedit ~/.bashrc) e coloque no final
+=== 13) Edite o .bashrc (gedit ~/.bashrc) e coloque no final
 
  #CARMEN
  export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
@@ -246,8 +246,7 @@ Em seguida, acesse https://www.kvaser.com/downloads-kvaser, no item "Kvaser LINU
  export CARMEN_HOME=~/carmen_lcad
 
  #OpenJaus
- export 
- LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$CARMEN_HOME/sharedlib/OpenJAUS/libopenJaus/lib:$CARMEN_HOME/sharedlib/OpenJAUS/libjaus/ lib:$CARMEN_HOME/sharedlib/OpenJAUS/ojTorc/lib:$CARMEN_HOME/sharedlib/OpenJAUS/ojIARASim/lib
+ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$CARMEN_HOME/sharedlib/OpenJAUS/libopenJaus/lib:$CARMEN_HOME/sharedlib/OpenJAUS/libjaus/lib:$CARMEN_HOME/sharedlib/OpenJAUS/ojTorc/lib:$CARMEN_HOME/sharedlib/OpenJAUS/ojIARASim/lib
 
  #MAE
  export MAEHOME=~/MAE
