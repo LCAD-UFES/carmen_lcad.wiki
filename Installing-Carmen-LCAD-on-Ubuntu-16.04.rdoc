@@ -295,6 +295,8 @@ criar os link:
 === 16.1)  instalar dependências PCL
  sudo apt-get install g++ cmake cmake-gui doxygen mpi-default-dev openmpi-bin openmpi-common libusb-1.0-0-dev libqhull* libusb-dev libgtest-dev git-core freeglut3-dev pkg-config build-essential libxmu-dev libxi-dev  libflann1.8 libboost1.58-all-dev libeigen3-dev libboost-all-dev libflann-dev libvtk5-dev cmake-qt-gui
 
+ sudo apt install libproj-dev
+
  wget http://www.vtk.org/files/release/7.1/VTK-7.1.0.tar.gz
  tar -xf VTK-7.1.0.tar.gz
  cd VTK-7.1.0 
@@ -303,6 +305,11 @@ criar os link:
  cmake ..
  make 
  sudo make install
+
+Se acorrer o erro *** No rule to make target '/usr/lib/x86_64-linux-gnu/libGL.so', needed by 'lib/libvtkglew-7.1.so.1'. Tente reinstalar a libl1
+  sudo apt-get install --reinstall libgl1-mesa-glx
+
+
 
 === 16.2 – Baixar e instalar a PCL1.8
  wget https://github.com/PointCloudLibrary/pcl/archive/pcl-1.8.0.tar.gz
