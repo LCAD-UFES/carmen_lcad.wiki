@@ -181,6 +181,7 @@ Coloque o seguinte conteúdo:
   git clone https://github.com/opencv/opencv.git
 
 === 11.3 instalar o pacote 
+ cd opencv
  sudo mkdir build
  cd build
  sudo cmake -D -DWITH_IPP=ON -D WITH_CUDA=OFF -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local \
