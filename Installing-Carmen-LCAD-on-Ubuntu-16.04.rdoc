@@ -175,17 +175,17 @@ Coloque o seguinte conteúdo:
   Categories=Development;IDE
   Name[en]=Eclipse
 
-=== 11) Install OpenCV 3.2: 
+=== 11) Install OpenCV 3: 
 
 === 11.2) criar uma pasta e baixar o clone da open cv
- wget https://github.com/opencv/opencv/archive/3.4.2.tar.gz opencv_3.4.2.tar.gz -O opencv_3.4.2.tar.gz
- tar -zxvf opencv_3.4.2.tar.gz
- cd opencv_3.4.2
+ wget https://github.com/opencv/opencv/archive/3.1.0.tar.gz opencv_3.1.0.tar.gz -O opencv_3.1.0.tar.gz
+ tar -zxvf opencv_3.1.0.tar.gz
+ cd opencv_3.1.0
  
 === 11.3 instalar o pacote 
  sudo mkdir build
  cd build
- cmake -D BUILD_TIFF=ON -D WITH_CUDA=OFF -D ENABLE_AVX=OFF -D WITH_OPENGL=OFF -D WITH_OPENCL=OFF -D WITH_IPP=OFF -D  WITH_TBB=ON -D BUILD_TBB=ON -D WITH_EIGEN=OFF -D WITH_V4L=OFF -D WITH_VTK=OFF -D BUILD_TESTS=OFF -D  BUILD_PERF_TESTS=OFF -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local -D OPENCV_EXTRA_MODULES_PATH=/opt/opencv_contrib/modules /opt/opencv/
+ cmake -D BUILD_TIFF=ON -D WITH_CUDA=OFF -D ENABLE_AVX=OFF -D WITH_OPENGL=OFF -D WITH_OPENCL=OFF -D WITH_IPP=OFF -D  WITH_TBB=ON -D BUILD_TBB=ON -D WITH_EIGEN=OFF -D WITH_V4L=OFF -D WITH_VTK=OFF -D BUILD_TESTS=OFF -D  BUILD_PERF_TESTS=OFF -D CMAKE_BUILD_TYPE=RELEASE ..
  sudo make -j8
  sudo make install
  Sudo ldconfig
