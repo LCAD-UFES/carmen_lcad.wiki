@@ -272,7 +272,7 @@ Em seguida, acesse https://www.kvaser.com/downloads-kvaser, no item "Kvaser LINU
  5) libusb-1.0-0 (version 1.0.17 ou maior)
 
 === 14.1 - Se necessário, instalar as dependências
- sudo apt-get install libraw1394-11 libgtkmm-2.4-dev \  libglademm-2.4-dev libgtkglextmm-x11-1.2-dev libusb-1.0-0
+ sudo apt-get install libraw1394-11 libgtkmm-2.4-dev libglademm-2.4-dev libgtkglextmm-x11-1.2-dev libusb-1.0-0
 
 === 14.2 Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/modules:
  raw1394 
@@ -293,12 +293,7 @@ criar os link:
 
 === 16) PCL 1.8 
 === 16.1)  instalar dependências PCL
- sudo apt -y install g++ cmake cmake-gui doxygen mpi-default-dev openmpi-bin openmpi-common libusb-1.0-0-dev libqhull* 
- libusb-dev libgtest-dev
- sudo apt -y install git-core freeglut3-dev pkg-config build-essential libxmu-dev libxi-dev 
- sudo apt -y install libflann1.8 libboost1.58-all-dev
- sudo apt-get install libeigen3-dev libboost-all-dev libflann-dev libvtk5-dev 
- make-qt-gui
+ sudo apt-get install g++ cmake cmake-gui doxygen mpi-default-dev openmpi-bin openmpi-common libusb-1.0-0-dev libqhull* libusb-dev libgtest-dev git-core freeglut3-dev pkg-config build-essential libxmu-dev libxi-dev  libflann1.8 libboost1.58-all-dev libeigen3-dev libboost-all-dev libflann-dev libvtk5-dev cmake-qt-gui
 
  wget http://www.vtk.org/files/release/7.1/VTK-7.1.0.tar.gz
  tar -xf VTK-7.1.0.tar.gz
@@ -319,12 +314,12 @@ criar os link:
  make
  sudo make install
 
-=== 17) KINET 1.0.20
+=== 17) KINECT 1.0.20
  sudo apt-get install libudev-dev
  sudo su
  cd /usr/local
  wget http://sourceforge.net/projects/libusb/files/libusb-1.0/libusb-1.0.19/libusb-1.0.19.tar.bz2
- tar xvf libusb-1.0.19.tar.bz2
+ tar -xvf libusb-1.0.19.tar.bz2
  cd libusb-1.0.19
  ./configure
  make
@@ -344,13 +339,9 @@ criar os link:
  cp ../fakenect/fakenect.sh.in fakenect/fakenect.sh
  make install
  ldconfig /usr/local/lib64/
- exit
-
+ 
 === 17.2) - Para testar Execute: 
  freenect-glview
-
-Se der erro execute: 
- sudo ldconfig /usr/local/lib64/
 
 === 18) Instalação da biblioteca G2O 14.04:
  sudo apt-get install cmake libsuitesparse-dev libqt4-dev qt4-qmake
