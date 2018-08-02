@@ -178,13 +178,11 @@ Coloque o seguinte conteúdo:
 === 11) Install OpenCV 3.2: 
 
 === 11.2) criar uma pasta e baixar o clone da open cv
- sudo mkdir /opt
- cd /opt
- sudo git clone https://github.com/Itseez/opencv.git
- sudo git clone https://github.com/Itseez/opencv_contrib.git7
+ wget https://github.com/opencv/opencv/archive/3.4.2.tar.gz opencv_3.4.2.tar.gz -O opencv_3.4.2.tar.gz
+ tar -zxvf opencv_3.4.2.tar.gz
+ cd opencv_3.4.2
  
 === 11.3 instalar o pacote 
- cd opencv
  sudo mkdir build
  cd build
  cmake -D BUILD_TIFF=ON -D WITH_CUDA=OFF -D ENABLE_AVX=OFF -D WITH_OPENGL=OFF -D WITH_OPENCL=OFF -D WITH_IPP=OFF -D  WITH_TBB=ON -D BUILD_TBB=ON -D WITH_EIGEN=OFF -D WITH_V4L=OFF -D WITH_VTK=OFF -D BUILD_TESTS=OFF -D  BUILD_PERF_TESTS=OFF -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local -D OPENCV_EXTRA_MODULES_PATH=/opt/opencv_contrib/modules /opt/opencv/
