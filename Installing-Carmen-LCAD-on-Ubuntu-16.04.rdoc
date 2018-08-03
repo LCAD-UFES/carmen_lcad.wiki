@@ -254,7 +254,7 @@ Verifique se a biblioteca da MAE libnet_conn.a foi gerado em MAEHOME/lib e se o 
 
 === Instalação do CARMEN 
 
-IMPORTANTE: Se o seu computador não possui placa de vídeo NVIDIA, use o parâmetro --nocuda no configure.
+IMPORTANTE: Se o seu computador não possui placa de vídeo NVIDIA, adicione o parâmetro "- - nocuda" no configure.
 
  cd $CARMEN_HOME/src
  ./configure --nojava  --nozlib
