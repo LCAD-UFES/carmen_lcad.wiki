@@ -35,7 +35,7 @@
  byacc \
  flex \
  doxygen \
- libespeak-dev libfftw3-dev build-essential cmake git libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev python-dev python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev libdc1394-22-dev libgstreamer-plugins-base1.0-dev gimp meld vim eclipse-cdt python-numpy python-dev python-pip python-wheel g++ cmake cmake-gui doxygen mpi-default-dev openmpi-bin openmpi-common libusb-1.0-0-dev libqhull* libusb-dev libgtest-dev git-core freeglut3-dev pkg-config build-essential libxmu-dev libxi-dev  libflann1.8 libboost1.58-all-dev libeigen3-dev libboost-all-dev libflann-dev libvtk5-dev cmake-qt-gui libproj-dev cmake libsuitesparse-dev libqt4-dev qt4-qmake make g++ freeglut3-dev byacc libforms-dev libtiff5-dev doxygen tcsh flex libdc1394-22-dev wget
+ libespeak-dev libfftw3-dev build-essential cmake git libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev libdc1394-22-dev libgstreamer-plugins-base1.0-dev gimp meld vim eclipse-cdt python-numpy python-dev python-pip python-wheel python3-numpy python3-dev python3-pip python3-wheel g++ cmake cmake-gui doxygen mpi-default-dev openmpi-bin openmpi-common libusb-1.0-0-dev libqhull* libusb-dev libgtest-dev git-core freeglut3-dev pkg-config build-essential libxmu-dev libxi-dev  libflann1.8 libboost1.58-all-dev libeigen3-dev libboost-all-dev libflann-dev libvtk5-dev cmake-qt-gui libproj-dev cmake libsuitesparse-dev libqt4-dev qt4-qmake make g++ freeglut3-dev byacc libforms-dev libtiff5-dev doxygen tcsh flex libdc1394-22-dev wget
 
 === 5) Baixar o driver adequado para a gpu da máquina (no caso da Tesla K40 é o 390.46) e siga os passos abaixo para instalar:
 
@@ -167,8 +167,7 @@ NA compilação pode aparecer o erro de "Hdf5 nÃo encontrado", para resolver, e
  tar -xvf linuxcan.tar.gz
  tar -xvf FANN-2.2.0-Source.tar.gz
 
- mv bullet-2.78 bullet 
- cd bullet
+ cd bullet-2.78
  ./configure
  make
  make install
@@ -233,7 +232,7 @@ Os passos abaixo são necessários?
  sudo ln -s /usr/src/linux-headers-3.8.0-30/ /usr/src/linux
 
 
-=== 16) Instação da PCL 1.8 (Demora bastante)
+=== 16) Instação da PCL 1.8 (Demora bastante. NÃO USE '-j' NO MAKE QUE PODE TRAVAR A MÁQUINA!)
 
  wget http://www.vtk.org/files/release/7.1/VTK-7.1.0.tar.gz
  tar -xf VTK-7.1.0.tar.gz
