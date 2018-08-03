@@ -247,6 +247,8 @@ Os passos abaixo são necessários?
 Se acorrer o erro *** No rule to make target '/usr/lib/x86_64-linux-gnu/libGL.so', needed by 'lib/libvtkglew-7.1.so.1'. Tente reinstalar a libl1-mesa-glx. NOTA: INSTALAR ESSE PACOTE PODE DAR PROBLEMA COM A INSTALAÇÃO DE CUDA. TALVEZ TENHA QUE REINSTALAR O DRIVER DEPOIS DE FAZER ISSO.
   sudo apt-get install --reinstall libgl1-mesa-glx
 
+Continuação:
+
  wget https://github.com/PointCloudLibrary/pcl/archive/pcl-1.8.0.tar.gz
  tar -xf pcl-1.8.0.tar.gz
  cd pcl-pcl-1.8.0
