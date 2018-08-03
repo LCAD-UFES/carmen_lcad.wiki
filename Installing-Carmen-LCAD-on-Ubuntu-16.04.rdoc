@@ -163,6 +163,8 @@ NA compilação pode aparecer o erro de "Hdf5 nÃo encontrado", para resolver, e
   wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz
   wget "https://www.kvaser.com/downloads-kvaser/?utm_source=software&utm_ean=7330130980754&utm_status=V5.22.392" -O linuxcan.tar.gz
 
+NOTA: O PROCEDIMENTO ANTERIOR PARA BAIXAR A LINUXCAN ERA IR NO SITE "https://www.kvaser.com/downloads-kvaser/", IR EM "Kvaser LINUX Driver and SDK" -> "older versions" -> V5.22.392. A INSTALAÇÃO DA LINUXCAN NÃO FUNCIONOU NO DOCKER. PODE SER QUE FOI PORQUE O LINK NÃO PRODUZ O MESMO ARQUIVO.
+
  tar -xvf bullet-2.78-r2387.tgz
  tar -xvf linuxcan.tar.gz
  tar -xvf FANN-2.2.0-Source.tar.gz
