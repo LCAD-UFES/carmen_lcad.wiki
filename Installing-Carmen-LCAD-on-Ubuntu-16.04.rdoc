@@ -213,7 +213,7 @@ NOTA: O PROCEDIMENTO ANTERIOR PARA BAIXAR A LINUXCAN ERA IR NO SITE "https://www
 
 === 14) Intalar a versao 2.11 do flycapture
 
- sudo git clone https://github.com/RhobanDeps/flycapture.git
+ git clone https://github.com/RhobanDeps/flycapture.git
  cd flycapture
  sudo sh install_flycapture.sh
 
