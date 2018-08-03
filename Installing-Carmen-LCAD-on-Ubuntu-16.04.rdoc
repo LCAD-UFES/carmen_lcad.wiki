@@ -266,7 +266,7 @@ IMPORTANTE: Se o seu computador não possui placa de vídeo NVIDIA, adicione o p
 
 IMPORTANTE 1: Se der erro na compilação por falta da biblioteca lippivc (modulos Road_finding, moving_objets..) localize a biblioteca libippicv (find /usr/local/ -name "libippicv*" ) e coloque a pasta onde ela está localizada no path, ou simplesmente copie a mesma para a pasta usr/local/lib
 
-IMPORTANTE 2: Em função da ordem de compilação do Carmen, podem aparecer erros do tipo "carmen/web_cam_interface.h: No such file or directory" durante a compilação de alguns módulos. Quando isso acontecer, entre na pasta do modulo (e.g., "web_cam") que apresentou erro, compile o mesmo, e tente novamente.
+IMPORTANTE 2: Em função da ordem de compilação do Carmen, podem aparecer erros do tipo "carmen/web_cam_interface.h: No such file or directory" durante a compilação de alguns módulos. Quando isso acontecer, entre na pasta do modulo (e.g., "web_cam") que apresentou erro, compile o mesmo, e tente novamente. Isso pode acontecer com bibliotecas também durante a fase de linking. Nesse caso, o erro vai ser algo como "cannot find -llane_detector_interface". A solução é a mesma do caso anterior, entre no diretório "lane_detector", compile o módulo, e tente novamente.
 
 === PASSOS ADICIONAIS PARA INSTALAÇÃO DO COMPUTADOR DA IARA (NÃO TESTADOS!)
 
