@@ -271,7 +271,7 @@ Continuação:
  mkdir build
  cd build
  cmake ..
- cp src/libfreenect.pc /usr/local/tplib/
+ cp src/libfreenect.pc ../../
 
  make
  cp ../src/libfreenect.pc.in src/libfreenect.pc 
