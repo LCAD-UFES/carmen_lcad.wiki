@@ -29,7 +29,7 @@ TODO: Checar se o --no-install-recommends é necessário.
  sudo make install
 
 
-=== 22.3) Compilar a Caffe
+=== Compilar a Caffe
 
 Obs: o parâmetro  DCUDA_ARCH_BIN="XX" informa a arquitetura utilizada pela GPU
 
@@ -37,7 +37,7 @@ Obs: o parâmetro  DCUDA_ARCH_BIN="XX" informa a arquitetura utilizada pela GPU
  mkdir build && cd build
  cmake -DBLAS=open -DCUDA_ARCH_NAME=Manual -DCUDA_ARCH_BIN="50" -DCUDA_ARCH_PTX="" .. $ make all -j 20 && make pycaffe
 
-=== 22.4) Inserir no .bashrc:
+=== Inserir no .bashrc:
 
  #Caffe ENet
  export CAFFE_ENET_HOME=$CARMEN_HOME/sharedlib/ENet/caffe-enet
@@ -45,7 +45,7 @@ Obs: o parâmetro  DCUDA_ARCH_BIN="XX" informa a arquitetura utilizada pela GPU
  export PYTHONPATH=$CAFFE_ENET_HOME/python
  export LD_LIBRARY_PATH=$CAFFE_ENET_HOME/build/lib:$LD_LIBRARY_PATH
 
-=== 22.5) - Verificar se existe a pasta/arquivo:
+=== Verificar se existe a pasta/arquivo:
   $CAFFE_ENET_HOME/include/caffe/proto/caffe.pb.h. 
 
 se nao existir, siga os passos abaixo.
