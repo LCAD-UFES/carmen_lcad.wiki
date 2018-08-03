@@ -1,5 +1,7 @@
 
-=== IMPORTANTE: O instalador da zed requer CUDA 9.1, enquanto o tensorflow requer CUDA 9.0. O tutorial assume que será instalado CUDA 9.1. Esses passos não foram testados por várias pessoas. 
+ IMPORTANTE 1: O instalador da zed requer CUDA 9.1, enquanto o tensorflow requer CUDA 9.0. O tutorial assume que será instalado CUDA 9.1. 
+
+ IMPORTANTE 2: Esses passos não foram testados por várias pessoas. 
 
 === Baixar o driver adequado para a gpu da máquina (no caso da Tesla K40 é o 390.46) e siga os passos abaixo para instalar:
 
