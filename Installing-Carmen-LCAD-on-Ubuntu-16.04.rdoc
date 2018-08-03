@@ -306,14 +306,32 @@ Faça o link da boost (PRECISA?):
  make
  sudo make install
 
-=== 20) Instalação da MAE
+=== 23) Instalação da libwnn: 
+ git clone http://github.com/filipemtz/libwnn
+ cd libwnn
+ mkdir build
+ cd build
+ cmake ..
+ make -j 8
+ sudo make install
+ 
+=== 24) Instalar a  ZED stereo CÃ¢mera: 2.3.3
+a)baixe o arquivo .run do endereco
+ https://www.stereolabs.com/developers/release/2.3/
+b) Mude o atributo do arquivo para que possa ser executado
+  chmod  +x ZED_SDK_Linux_Ubuntu16_v2.3.3.run
+c) execute o arquivo e siga a instalação padrão 
+ ./ZED_SDK_Linux_Ubuntu16_v2.3.3.run
 
-Tenha certeza que o bash foi atualizado de forma que as variáveis de ambiente sejam carregadas.
+IMPORTANTE: O SDK da ZED só funciona com CUDA 9.1 e não com CUDA 9.0. Tensorflow só funciona com CUDA 9.0. É possível continuar a instalação da ZED mesmo com a versão incompatível, mas eu imagino que algumas funcionalidades (por exemplo, o estéreo) devem ser prejudicadas, mas fica o aviso.
 
-  cd $MAEHOME"
-  make
-
-Verifique se a biblioteca da MAE libnet_conn.a foi gerado em MAEHOME/lib e se o compilador da MAE netcomp foi gerado em MAEHOME/bin.
+=== 25) instalar GSL 
+ wget ftp://ftp.gnu.org/gnu/gsl/gsl-2.4.tar.gz
+ tar -zxvf gsl-*.*.tar.gz
+ cd gsl-2.4
+ ./configure 
+ make
+ sudo make install
 
 === 21) Instalação da CAFFE (PRECISA POR PADRÃO?)
 === 21.1 - instalar bibliotec gflag
@@ -374,33 +392,14 @@ se nao existir, siga os passos abaixo.
  mkdir include/caffe/proto
  mv src/caffe/proto/caffe.pb.h include/caffe/proto/
 
-=== 23) Instalação da libwnn: 
- git clone http://github.com/filipemtz/libwnn
- cd libwnn
- mkdir build
- cd build
- cmake ..
- make -j 8
- sudo make install
+=== 20) Instalação da MAE
 
- 
-=== 24) Instalar a  ZED stereo CÃ¢mera: 2.3.3
-a)baixe o arquivo .run do endereco
- https://www.stereolabs.com/developers/release/2.3/
-b) Mude o atributo do arquivo para que possa ser executado
-  chmod  +x ZED_SDK_Linux_Ubuntu16_v2.3.3.run
-c) execute o arquivo e siga a instalação padrão 
- ./ZED_SDK_Linux_Ubuntu16_v2.3.3.run
+Tenha certeza que o bash foi atualizado de forma que as variáveis de ambiente sejam carregadas.
 
-IMPORTANTE: O SDK da ZED só funciona com CUDA 9.1 e não com CUDA 9.0. Tensorflow só funciona com CUDA 9.0. É possível continuar a instalação da ZED mesmo com a versão incompatível, mas eu imagino que algumas funcionalidades (por exemplo, o estéreo) devem ser prejudicadas, mas fica o aviso.
+  cd $MAEHOME"
+  make
 
-=== 25) instalar GSL (trocar car01 pelo usuário da mãquina)
- wget ftp://ftp.gnu.org/gnu/gsl/gsl-2.4.tar.gz
- tar -zxvf gsl-*.*.tar.gz
- cd gsl-2.4
- ./configure 
- make
- sudo make install
+Verifique se a biblioteca da MAE libnet_conn.a foi gerado em MAEHOME/lib e se o compilador da MAE netcomp foi gerado em MAEHOME/bin.
 
 === 26) instalar o Carmen 
 
