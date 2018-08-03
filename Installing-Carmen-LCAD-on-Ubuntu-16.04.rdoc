@@ -95,7 +95,7 @@ Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/mod
 
  raw1394 
 
-=== Instação da PCL 1.8 (Demora bastante. NÃO USE '-j' NO MAKE QUE PODE TRAVAR A MÁQUINA!)
+=== Instalação do VTK
 
  wget http://www.vtk.org/files/release/7.1/VTK-7.1.0.tar.gz
  tar -xf VTK-7.1.0.tar.gz
@@ -106,10 +106,13 @@ Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/mod
  make 
  sudo make install
 
-Se acorrer o erro *** No rule to make target '/usr/lib/x86_64-linux-gnu/libGL.so', needed by 'lib/libvtkglew-7.1.so.1'. Tente reinstalar a libl1-mesa-glx. NOTA: INSTALAR ESSE PACOTE PODE DAR PROBLEMA COM A INSTALAÇÃO DE CUDA. TALVEZ TENHA QUE REINSTALAR O DRIVER DEPOIS DE FAZER ISSO.
+Se acorrer o erro *** No rule to make target '/usr/lib/x86_64-linux-gnu/libGL.so', needed by 'lib/libvtkglew-7.1.so.1'. Tente reinstalar a libl1-mesa-glx. 
+
+NOTA: INSTALAR ESSE PACOTE PODE CAUSAR PROBLEMAS COM A INSTALAÇÃO DE CUDA. PROVAVELMENTE VAI SER NECESSÁRIO REINSTALAR O DRIVER DA NVIDIA DEPOIS DE FAZER ISSO.
+
   sudo apt-get install --reinstall libgl1-mesa-glx
 
-Continuação:
+=== Instação da PCL 1.8 (Demora bastante. NÃO USE '-j' NO MAKE QUE PODE TRAVAR A MÁQUINA!)
 
  wget https://github.com/PointCloudLibrary/pcl/archive/pcl-1.8.0.tar.gz
  tar -xf pcl-1.8.0.tar.gz
