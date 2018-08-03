@@ -211,7 +211,7 @@ NOTA: O PROCEDIMENTO ANTERIOR PARA BAIXAR A LINUXCAN ERA IR NO SITE "https://www
  export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda/lib64
  export CUDA_LIBS=$CUDA_LIBS:/usr/local/cuda/lib64/
 
-=== 14) Intalar a versao 2.11 do flycapture
+=== 14) Intalar a versao 2.11 do flycapture (FALHOU NO DOCKER)
 
  git clone https://github.com/RhobanDeps/flycapture.git
  cd flycapture
