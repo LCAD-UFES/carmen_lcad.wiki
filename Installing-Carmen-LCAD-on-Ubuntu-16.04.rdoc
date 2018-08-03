@@ -112,7 +112,7 @@ NOTA: INSTALAR ESSE PACOTE PODE CAUSAR PROBLEMAS COM A INSTALAÇÃO DE CUDA. PRO
 
   sudo apt-get install --reinstall libgl1-mesa-glx
 
-=== Instação da PCL 1.8 (Demora bastante. NÃO USE '-j' NO MAKE QUE PODE TRAVAR A MÁQUINA!)
+=== Instação da PCL 1.8 (Demora bastante. USAR '-j' PODE TRAVAR A MÁQUINA!)
 
  wget https://github.com/PointCloudLibrary/pcl/archive/pcl-1.8.0.tar.gz
  tar -xf pcl-1.8.0.tar.gz
