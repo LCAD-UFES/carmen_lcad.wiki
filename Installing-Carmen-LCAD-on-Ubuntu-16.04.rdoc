@@ -290,6 +290,7 @@ Para testar Execute:
  cd g2o_20170730
  mkdir build
  cd build
+ cmake ..
  make
  sudo make install
 
