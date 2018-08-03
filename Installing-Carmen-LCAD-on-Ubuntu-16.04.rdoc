@@ -38,7 +38,7 @@
 
 === Se o computador possui placa NVIDIA, siga os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA.
 
-=== Install OpenCV 3.1: 
+=== Instalação da OpenCV 3.1: 
 
  wget https://github.com/opencv/opencv/archive/3.1.0.tar.gz -O opencv_3.1.0.tar.gz
  tar -zxvf opencv_3.1.0.tar.gz
@@ -49,14 +49,13 @@
  make -j8
  sudo make install
 
-***********************
 NA compilação pode aparecer o erro de "Hdf5 nÃo encontrado", para resolver, edit o arquivo common.cmake (no diretório ../opencv/modules/python) e , (logo abaixo da linha set(PYTHON_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../"), insira as seguintes linhas:
-***********************
+
   find_package(HDF5)
   include_directories(${HDF5_INCLUDE_DIRS})
   recrie a pasta build e compile novamente
 
-=== 12) Instalação da bullet, da FANN, e do Kvaser SDK
+=== Instalação da bullet, da FANN, e do Kvaser SDK
 
   wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/bullet/bullet-2.78-r2387.tgz
   wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz
@@ -86,7 +85,7 @@ NOTA: O PROCEDIMENTO ANTERIOR PARA BAIXAR A LINUXCAN ERA IR NO SITE "https://www
  make
  sudo make install
 
-=== 14) Intalar a versao 2.11 do flycapture (FALHOU NO DOCKER)
+=== Intalar a versao 2.11 do flycapture (FALHOU NO DOCKER)
 
  git clone https://github.com/RhobanDeps/flycapture.git
  cd flycapture
@@ -107,8 +106,7 @@ Os passos abaixo são necessários?
  sudo ln -s /usr/lib64/libgdk_imlib.so.1.9.15 /usr/lib64/libgdk_imlib.a
  sudo ln -s /usr/src/linux-headers-3.8.0-30/ /usr/src/linux
 
-
-=== 16) Instação da PCL 1.8 (Demora bastante. NÃO USE '-j' NO MAKE QUE PODE TRAVAR A MÁQUINA!)
+=== Instação da PCL 1.8 (Demora bastante. NÃO USE '-j' NO MAKE QUE PODE TRAVAR A MÁQUINA!)
 
  wget http://www.vtk.org/files/release/7.1/VTK-7.1.0.tar.gz
  tar -xf VTK-7.1.0.tar.gz
@@ -133,7 +131,7 @@ Continuação:
  make
  sudo make install
 
-=== 17) KINECT 1.0.20
+=== Instalações para usar KINECT
  wget http://sourceforge.net/projects/libusb/files/libusb-1.0/libusb-1.0.19/libusb-1.0.19.tar.bz2
  tar -xvf libusb-1.0.19.tar.bz2
  cd libusb-1.0.19
@@ -158,7 +156,7 @@ Para testar Execute:
 
  freenect-glview
 
-=== 18) Instalação da biblioteca G2O:
+=== Instalação da biblioteca G2O:
 
  wget https://github.com/RainerKuemmerle/g2o/archive/20170730_git.tar.gz -O g2o_20170730.tar.gz
  tar -zxvf g2o_20170730.tar.gz
@@ -172,7 +170,8 @@ Para testar Execute:
 Faça o link da boost (PRECISA?): 
  sudo ln -s /usr/lib/x86_64-linux-gnu/libboost_thread.so /usr/lib/x86_64-linux-gnu/libboost_thread-mt.so
 
-=== 19 - Instalação da dlib: 
+=== Instalação da dlib: 
+
  git clone https://github.com/davisking/dlib.git
  cd dlib/
  mkdir build
@@ -181,7 +180,8 @@ Faça o link da boost (PRECISA?):
  make
  sudo make install
 
-=== 23) Instalação da libwnn: 
+=== Instalação da libwnn: 
+
  git clone http://github.com/filipemtz/libwnn
  cd libwnn
  mkdir build
@@ -190,7 +190,7 @@ Faça o link da boost (PRECISA?):
  make -j 8
  sudo make install
  
-=== 24) Instalar a  ZED stereo CÃ¢mera: 2.3.3
+=== Instalar a  ZED stereo CÃ¢mera: 2.3.3
 a)baixe o arquivo .run do endereco
  https://www.stereolabs.com/developers/release/2.3/
 b) Mude o atributo do arquivo para que possa ser executado
@@ -200,7 +200,7 @@ c) execute o arquivo e siga a instalação padrão
 
 IMPORTANTE: O SDK da ZED só funciona com CUDA 9.1 e não com CUDA 9.0. Tensorflow só funciona com CUDA 9.0. É possível continuar a instalação da ZED mesmo com a versão incompatível, mas eu imagino que algumas funcionalidades (por exemplo, o estéreo) devem ser prejudicadas, mas fica o aviso.
 
-=== 25) instalar GSL 
+=== Instalação da GSL 
  wget ftp://ftp.gnu.org/gnu/gsl/gsl-2.4.tar.gz
  tar -zxvf gsl-*.*.tar.gz
  cd gsl-2.4
@@ -208,7 +208,9 @@ IMPORTANTE: O SDK da ZED só funciona com CUDA 9.1 e não com CUDA 9.0. Tensorfl
  make
  sudo make install
 
-=== 13) Edite o .bashrc (gedit ~/.bashrc) e coloque no final
+=== Preparação para instalação da MAE e do CARMEN
+
+Edite o .bashrc (gedit ~/.bashrc) e coloque no final
 
  #CARMEN
  export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
@@ -236,7 +238,7 @@ Atualize as variáveis de ambiente em todos os terminais executando o comando "b
 
 === Se você usa Caffe, siga os passos de instalação listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Caffe.
 
-=== 20) Instalação da MAE
+=== Instalação da MAE
 
 Tenha certeza que o bash foi atualizado de forma que as variáveis de ambiente sejam carregadas.
 
@@ -245,9 +247,9 @@ Tenha certeza que o bash foi atualizado de forma que as variáveis de ambiente s
 
 Verifique se a biblioteca da MAE libnet_conn.a foi gerado em MAEHOME/lib e se o compilador da MAE netcomp foi gerado em MAEHOME/bin.
 
-=== 26) instalar o Carmen 
+=== Instalação do CARMEN 
 
-=== 26.3 – executar o .configure (Se não utilizar gpu use o parâmetro  --nocuda )
+=== 26.3 – execute ./configure (Se o seu computador não possui placa de vídeo NVIDIA, use o parâmetro --nocuda )
  cd $CARMEN_HOME/src
  ./configure --nojava  --nozlib
  Should the C++ tools be installed for CARMEN: [Y/n] Y
@@ -256,13 +258,7 @@ Verifique se a biblioteca da MAE libnet_conn.a foi gerado em MAEHOME/lib e se o 
  Install path [/usr/local/]: 
  Robot numbers [*]: 1,2
 
-Antes de compilar o CARMEN, compile o modulo tracker.
-
- cd $CARMEN_HOME/src/tracker
- make
-
- cd ..
- make
+IMPORTANTE: Existem diversas dependências cruzadas entre módulos. Durante a compilação vão acontecer erros do tipo "module_name_interface.h not found". Nesse caso, entre no módulo "module_name", a execute "make". Por exemplo, se acontecer o erro "mapper_interface.h not found", entre no módulo "mapper", e execute "make". A compilação pode falhar, mas os arquivos ".h" serão feitos públicos. Com isso, ao executar "make" novamente na pasta "src" do CARMEN, o erro inicial deixará de acontecer.
 
 Observações:
 a) Se der erro na compilação por falta da biblioteca lippivc (modulos Road_finding, moving_objets..) localize a biblioteca libippicv (find /usr/local/ -name "libippicv*" ) e coloque a pasta onde ela está localizada no path, ou simplesmente copie a mesma para a pasta usr/local/lib
