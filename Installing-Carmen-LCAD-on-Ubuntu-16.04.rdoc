@@ -160,7 +160,7 @@ Para testar Execute:
  make
  sudo make install
 
-Faça o link da boost (PRECISA?): 
+=== Faça o link abaixo da boost 
  sudo ln -s /usr/lib/x86_64-linux-gnu/libboost_thread.so /usr/lib/x86_64-linux-gnu/libboost_thread-mt.so
 
 === Instalação da dlib: 
