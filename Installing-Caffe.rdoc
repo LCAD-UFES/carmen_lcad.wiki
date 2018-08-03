@@ -1,5 +1,7 @@
 === Instalar dependências 
 
+IMPORTANTE: Essa instalação não foi testada por várias pessoas.
+
 TODO: Checar se o --no-install-recommends é necessário.
 
  sudo apt-get install --no-install-recommends \
