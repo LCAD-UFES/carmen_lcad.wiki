@@ -61,7 +61,7 @@ NA compilação pode aparecer o erro de "Hdf5 nÃo encontrado", para resolver, e
   wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz
   wget "https://www.kvaser.com/downloads-kvaser/?utm_source=software&utm_ean=7330130980754&utm_status=V5.22.392" -O linuxcan.tar.gz
 
-NOTA: O PROCEDIMENTO ANTERIOR PARA BAIXAR A LINUXCAN ERA IR NO SITE "https://www.kvaser.com/downloads-kvaser/", IR EM "Kvaser LINUX Driver and SDK" -> "older versions" -> V5.22.392. A INSTALAÇÃO DA LINUXCAN NÃO FUNCIONOU NO DOCKER. PODE SER QUE FOI PORQUE O LINK NÃO PRODUZ O MESMO ARQUIVO.
+NOTA: O PROCEDIMENTO ANTERIOR PARA BAIXAR A LINUXCAN.TAR.GZ ERA IR NO SITE "https://www.kvaser.com/downloads-kvaser/", IR NA OPÇÃO "Kvaser LINUX Driver and SDK", CLICAR EM "older versions", E FINALMENTE EM V5.22.392. O DOWNLOAD USANDO WGET ESTÁ EM TESTE. POR FAVOR, REPORTE SE A INSTALAÇÃO DA LINUXCAN NÃO FUNCIONAR NA SUA MÁQUINA.
 
  tar -xvf bullet-2.78-r2387.tgz
  tar -xvf linuxcan.tar.gz
@@ -95,17 +95,6 @@ Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/mod
 
  raw1394 
 
-=== Instalação da IMLIB
-
-Vá para a pasta carmen_lcad/ubuntu_packages e execute os comandos abaixo: 
-
- sudo dpkg -i imlib_1.9.15-20_amd64.deb 
- sudo dpkg -i imlib-devel_1.9.15-20_amd64.deb
-
-Os passos abaixo são necessários?
- sudo ln -s /usr/lib64/libgdk_imlib.so.1.9.15 /usr/lib64/libgdk_imlib.a
- sudo ln -s /usr/src/linux-headers-3.8.0-30/ /usr/src/linux
-
 === Instação da PCL 1.8 (Demora bastante. NÃO USE '-j' NO MAKE QUE PODE TRAVAR A MÁQUINA!)
 
  wget http://www.vtk.org/files/release/7.1/VTK-7.1.0.tar.gz
@@ -132,6 +121,7 @@ Continuação:
  sudo make install
 
 === Instalações para usar KINECT
+
  wget http://sourceforge.net/projects/libusb/files/libusb-1.0/libusb-1.0.19/libusb-1.0.19.tar.bz2
  tar -xvf libusb-1.0.19.tar.bz2
  cd libusb-1.0.19
@@ -207,6 +197,18 @@ IMPORTANTE: O SDK da ZED só funciona com CUDA 9.1 e não com CUDA 9.0. Tensorfl
  ./configure 
  make
  sudo make install
+
+=== Instalação da IMLIB
+
+Vá para a pasta carmen_lcad/ubuntu_packages e execute os comandos abaixo: 
+
+ sudo dpkg -i imlib_1.9.15-20_amd64.deb 
+ sudo dpkg -i imlib-devel_1.9.15-20_amd64.deb
+
+TODO: Checar se os passos abaixo são mesmo necessários.
+
+ sudo ln -s /usr/lib64/libgdk_imlib.so.1.9.15 /usr/lib64/libgdk_imlib.a
+ sudo ln -s /usr/src/linux-headers-3.8.0-30/ /usr/src/linux
 
 === Preparação para instalação da MAE e do CARMEN
 
