@@ -35,7 +35,7 @@
  byacc \
  flex \
  doxygen \
- libespeak-dev libfftw3-dev build-essential cmake git libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev python-dev python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev libdc1394-22-dev libgstreamer-plugins-base1.0-dev gimp meld vim eclipse-cdt python-numpy python-dev python-pip python-wheel g++ cmake cmake-gui doxygen mpi-default-dev openmpi-bin openmpi-common libusb-1.0-0-dev libqhull* libusb-dev libgtest-dev git-core freeglut3-dev pkg-config build-essential libxmu-dev libxi-dev  libflann1.8 libboost1.58-all-dev libeigen3-dev libboost-all-dev libflann-dev libvtk5-dev cmake-qt-gui libproj-dev cmake libsuitesparse-dev libqt4-dev qt4-qmake make g++ freeglut3-dev byacc libforms-dev libtiff5-dev doxygen tcsh flex libdc1394-22-dev
+ libespeak-dev libfftw3-dev build-essential cmake git libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev python-dev python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev libdc1394-22-dev libgstreamer-plugins-base1.0-dev gimp meld vim eclipse-cdt python-numpy python-dev python-pip python-wheel g++ cmake cmake-gui doxygen mpi-default-dev openmpi-bin openmpi-common libusb-1.0-0-dev libqhull* libusb-dev libgtest-dev git-core freeglut3-dev pkg-config build-essential libxmu-dev libxi-dev  libflann1.8 libboost1.58-all-dev libeigen3-dev libboost-all-dev libflann-dev libvtk5-dev cmake-qt-gui libproj-dev cmake libsuitesparse-dev libqt4-dev qt4-qmake make g++ freeglut3-dev byacc libforms-dev libtiff5-dev doxygen tcsh flex libdc1394-22-dev wget
 
 === 5) Baixar o driver adequado para a gpu da máquina (no caso da Tesla K40 é o 390.46) e siga os passos abaixo para instalar:
 
@@ -136,7 +136,7 @@ acesse https://developer.nvidia.com/cudnn , faça login e baixe os arquivos:
 
 === 11) Install OpenCV 3.1: 
 
- wget https://github.com/opencv/opencv/archive/3.1.0.tar.gz opencv_3.1.0.tar.gz -O opencv_3.1.0.tar.gz
+ wget https://github.com/opencv/opencv/archive/3.1.0.tar.gz -O opencv_3.1.0.tar.gz
  tar -zxvf opencv_3.1.0.tar.gz
  cd opencv_3.1.0
  mkdir build
