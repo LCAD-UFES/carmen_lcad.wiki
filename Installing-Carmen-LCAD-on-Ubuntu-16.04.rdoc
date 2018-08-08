@@ -275,7 +275,7 @@ Atualize as variáveis de ambiente em todos os terminais executando o comando "b
 
 Tenha certeza que o bash foi atualizado de forma que as variáveis de ambiente sejam carregadas.
 
-  cd $MAEHOME"
+  cd $MAEHOME
   make
 
 Verifique se a biblioteca da MAE libnet_conn.a foi gerado em MAEHOME/lib e se o compilador da MAE netcomp foi gerado em MAEHOME/bin.
@@ -291,6 +291,7 @@ IMPORTANTE: Se o seu computador não possui placa de vídeo NVIDIA, adicione o p
  Searching for Python2.4... Should the old laser server be used instead of the new one: [y/N] N
  Install path [/usr/local/]: 
  Robot numbers [*]: 1,2
+ make
 
 IMPORTANTE 1: Se der erro na compilação por falta da biblioteca lippivc (modulos Road_finding, moving_objets..) localize a biblioteca libippicv (find /usr/local/ -name "libippicv*" ) e coloque a pasta onde ela está localizada no path, ou simplesmente copie a mesma para a pasta usr/local/lib
 
