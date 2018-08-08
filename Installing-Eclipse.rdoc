@@ -1,0 +1,47 @@
+=== Install Java
+
+ sudo add-apt-repository ppa:webupd8team/java
+ sudo apt-get update && sudo apt-get install oracle-java8-installer
+ update-alternatives --display java
+
+Edit the file /etc/environment:
+
+ sudo gedit /etc/environment
+
+Add to the end of the file:
+
+ JAVA_HOME=/usr/lib/jvm/java-8-oracle
+
+=== Install Eclipse
+
+Download Eclipse from: 
+
+ https://www.eclipse.org/downloads/eclipse-packages/
+
+It's recommended to utilize the Eclipse IDE for C/C++ Developers. The current version of Eclipse is eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz
+
+Unzip eclipse:
+
+ cd Downloads/
+ sudo mv eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz  /opt
+ cd /opt/
+ sudo tar -xvf eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz 
+
+Create a desktop link e edit it in /usr/share/applications:
+
+ sudo gedit /usr/share/applications/eclipse.desktop
+
+Put the content below in file :
+
+ [Desktop Entry]
+ Name=Eclipse
+ Type=Application
+ Exec=/opt/eclipse/eclipse
+ Terminal=false
+ Icon=/opt/eclipse/icon.xpm
+ Comment=Integrated Development Environment
+ NoDisplay=false
+ Categories=Development;IDE
+ Name[en]=Eclipse
+
+Para instalar a extensão PyDev para permitir a edição de scripts Python no Eclipse, siga os passos da seção "Installing with the update site" em http://www.pydev.org/manual_101_install.html .
