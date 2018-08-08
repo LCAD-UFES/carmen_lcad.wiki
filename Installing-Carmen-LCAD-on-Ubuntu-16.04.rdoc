@@ -185,7 +185,32 @@ Para testar Execute:
  cmake ..
  make -j 8
  sudo make install
- 
+
+Observação: Caso o seguinte erro aconteça: 
+
+ CMake Warning at /home/mscdo/opencv-3.1.0/cmake/OpenCVConfig.cmake:166 (message):
+   Found OpenCV Windows Pack but it has no binaries compatible with your
+   configuration.
+
+   You should manually point CMake variable OpenCV_DIR to your build of OpenCV
+   library.
+ Call Stack (most recent call first):
+   example/mnist/CMakeLists.txt:2 (find_package)
+
+ CMake Error at example/mnist/CMakeLists.txt:2 (find_package):
+   Found package configuration file:
+
+     /home/mscdo/opencv-3.1.0/cmake/OpenCVConfig.cmake
+
+   but it set OpenCV_FOUND to FALSE so package "OpenCV" is considered to be
+   NOT FOUND.
+
+Apague o conteúdo da pasta build para remover os arquivos de configuração, e refaça o comando cmake adicionando o caminho para a pasta build da OpenCV: 
+
+ cd libwnn/build
+ rm -rf *
+ cmake -D OpenCV_DIR=~/opencv-3.1.0/build/ ..
+
 === Instalar a  ZED stereo CÃ¢mera: 2.3.3
 a)baixe o arquivo .run do endereco
  https://www.stereolabs.com/developers/release/2.3/
