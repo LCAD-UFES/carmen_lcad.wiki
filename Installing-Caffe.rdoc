@@ -62,8 +62,8 @@ Observação: Caso o seguinte erro aconteça:
 
 Apague o conteúdo da pasta build para remover os arquivos de configuração, e refaça o comando cmake adicionando o caminho para a pasta build da OpenCV: 
 
- rm -rf caffe/build/*
- cd caffe/build
+ rm -rf $CARMEN_HOME/sharedlib/ENet/caffe-enet/build/*
+ cd $CARMEN_HOME/sharedlib/ENet/caffe-enet/build
  cmake -DBLAS=open -DCUDA_ARCH_NAME=Manual -DCUDA_ARCH_BIN="50" -DCUDA_ARCH_PTX="" -D OpenCV_DIR=<PASTA ONDE VOCÊ BAIXOU A OPENCV>/opencv-3.1.0/build/ ..
 
 === Inserir no .bashrc:
