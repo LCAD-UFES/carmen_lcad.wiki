@@ -128,11 +128,11 @@ Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/mod
  ./configure
  make
  sudo make install
+ cd ..
 
  git clone git://github.com/OpenKinect/libfreenect.git
  cd libfreenect
- mkdir build
- cd build
+ mkdir build && cd build
  cmake ..
  cp src/libfreenect.pc ../../
 
@@ -141,6 +141,7 @@ Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/mod
  cp ../fakenect/fakenect.sh.in fakenect/fakenect.sh
  sudo make install
  sudo ldconfig /usr/local/lib64/
+ cd ../..
  
 Para testar Execute: 
 
@@ -151,11 +152,11 @@ Para testar Execute:
  wget https://github.com/RainerKuemmerle/g2o/archive/20170730_git.tar.gz -O g2o_20170730.tar.gz
  tar -zxvf g2o_20170730.tar.gz
  cd g2o_20170730
- mkdir build
- cd build
+ mkdir build && cd build
  cmake ..
  make
  sudo make install
+ cd ../..
 
 === Faça o link abaixo da boost 
  sudo ln -s /usr/lib/x86_64-linux-gnu/libboost_thread.so /usr/lib/x86_64-linux-gnu/libboost_thread-mt.so
@@ -164,21 +165,21 @@ Para testar Execute:
 
  git clone https://github.com/davisking/dlib.git
  cd dlib/
- mkdir build
- cd build/
+ mkdir build && cd build
  cmake ..
  make
  sudo make install
+ cd ../..
 
 === Instalação da libwnn: 
 
  git clone http://github.com/filipemtz/libwnn
  cd libwnn
- mkdir build
- cd build
+ mkdir build && cd build
  cmake ..
  make -j 8
  sudo make install
+ cd ../..
 
 Observação: Caso o seguinte erro aconteça: 
 
@@ -201,14 +202,17 @@ Observação: Caso o seguinte erro aconteça:
 
 Apague o conteúdo da pasta build para remover os arquivos de configuração, e refaça o comando cmake adicionando o caminho para a pasta build da OpenCV: 
 
+ rm -rf libwnn/build/*
  cd libwnn/build
- rm -rf *
  cmake -D OpenCV_DIR=~/opencv-3.1.0/build/ ..
+ make -j 8
+ sudo make install
+ cd ../..
 
-=== Instalar a  ZED stereo CÃ¢mera: 2.3.3
-a)baixe o arquivo .run do endereco
+=== Instalar a ZED stereo Camera: 2.3.3
+a) baixe o arquivo .run do endereco
  https://www.stereolabs.com/developers/release/2.3/
-b) Mude o atributo do arquivo para que possa ser executado
+b) mude o atributo do arquivo para que possa ser executado
   chmod  +x ZED_SDK_Linux_Ubuntu16_v2.3.3.run
 c) execute o arquivo e siga a instalação padrão 
  ./ZED_SDK_Linux_Ubuntu16_v2.3.3.run
@@ -222,6 +226,7 @@ IMPORTANTE: O SDK da ZED só funciona com CUDA 9.1 e não com CUDA 9.0. Tensorfl
  ./configure 
  make
  sudo make install
+ cd ..
 
 === Instalação da IMLIB
 
@@ -230,7 +235,7 @@ Vá para a pasta carmen_lcad/ubuntu_packages e execute os comandos abaixo:
  sudo dpkg -i imlib_1.9.15-20_amd64.deb 
  sudo dpkg -i imlib-devel_1.9.15-20_amd64.deb
 
-TODO: Checar se os passos abaixo são mesmo necessários.
+TO DO: Checar se os passos abaixo são mesmo necessários.
 
  sudo ln -s /usr/lib64/libgdk_imlib.so.1.9.15 /usr/lib64/libgdk_imlib.a
  sudo ln -s /usr/src/linux-headers-3.8.0-30/ /usr/src/linux
