@@ -53,7 +53,7 @@
 === Para instalação do Eclipse, siga os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Eclipse.
 
 
-=== Instalação da OpenCV 3.1: 
+=== Instalar OpenCV 3.1: 
 
  wget https://github.com/opencv/opencv/archive/3.1.0.tar.gz -O opencv_3.1.0.tar.gz
  tar -zxvf opencv_3.1.0.tar.gz
@@ -70,7 +70,7 @@ NA compilação pode aparecer o erro de "Hdf5 nÃo encontrado", para resolver, e
   include_directories(${HDF5_INCLUDE_DIRS})
   recrie a pasta build e compile novamente
 
-=== Instalação da bullet, da FANN, e do Kvaser SDK
+=== Instalar bullet, FANN e Kvaser SDK
 
   wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/bullet/bullet-2.78-r2387.tgz
   wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz
@@ -109,7 +109,7 @@ Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/mod
 
  raw1394 
 
-=== Instação da PCL 1.8 (Demora bastante. USAR '-j' PODE TRAVAR A MÁQUINA!)
+=== Instalar PCL 1.8 (Demora bastante. USAR '-j' PODE TRAVAR A MÁQUINA!)
 
  wget https://github.com/PointCloudLibrary/pcl/archive/pcl-1.8.0.tar.gz
  tar -xf pcl-1.8.0.tar.gz
@@ -120,7 +120,7 @@ Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/mod
  sudo make install
  cd ../..
 
-=== Instalações para usar KINECT
+=== Instalar bibliotecas para usar KINECT
 
  wget http://sourceforge.net/projects/libusb/files/libusb-1.0/libusb-1.0.19/libusb-1.0.19.tar.bz2
  tar -xvf libusb-1.0.19.tar.bz2
@@ -147,7 +147,7 @@ Para testar Execute:
 
  freenect-glview
 
-=== Instalação da biblioteca G2O:
+=== Instalar biblioteca G2O:
 
  wget https://github.com/RainerKuemmerle/g2o/archive/20170730_git.tar.gz -O g2o_20170730.tar.gz
  tar -zxvf g2o_20170730.tar.gz
@@ -161,7 +161,7 @@ Para testar Execute:
 === Faça o link abaixo da boost 
  sudo ln -s /usr/lib/x86_64-linux-gnu/libboost_thread.so /usr/lib/x86_64-linux-gnu/libboost_thread-mt.so
 
-=== Instalação da dlib: 
+=== Instalar dlib: 
 
  git clone https://github.com/davisking/dlib.git
  cd dlib/
@@ -171,7 +171,7 @@ Para testar Execute:
  sudo make install
  cd ../..
 
-=== Instalação da libwnn: 
+=== Instalar libwnn: 
 
  git clone http://github.com/filipemtz/libwnn
  cd libwnn
@@ -209,7 +209,7 @@ Apague o conteúdo da pasta build para remover os arquivos de configuração, e 
  sudo make install
  cd ../..
 
-=== Instalar a ZED stereo Camera: 2.3.3
+=== Instalar ZED stereo Camera 2.3.3
 a) baixe o arquivo .run do endereco
  https://www.stereolabs.com/developers/release/2.3/
 b) mude o atributo do arquivo para que possa ser executado
@@ -219,7 +219,7 @@ c) execute o arquivo e siga a instalação padrão
 
 IMPORTANTE: O SDK da ZED só funciona com CUDA 9.1 e não com CUDA 9.0. Tensorflow só funciona com CUDA 9.0. É possível continuar a instalação da ZED mesmo com a versão incompatível, mas eu imagino que algumas funcionalidades (por exemplo, o estéreo) devem ser prejudicadas, mas fica o aviso.
 
-=== Instalação da GSL 
+=== Instalar GSL 
  wget ftp://ftp.gnu.org/gnu/gsl/gsl-2.4.tar.gz
  tar -zxvf gsl-*.*.tar.gz
  cd gsl-2.4
@@ -228,7 +228,7 @@ IMPORTANTE: O SDK da ZED só funciona com CUDA 9.1 e não com CUDA 9.0. Tensorfl
  sudo make install
  cd ..
 
-=== Instalação da IMLIB
+=== Instalar IMLIB
 
 Vá para a pasta carmen_lcad/ubuntu_packages e execute os comandos abaixo: 
 
@@ -270,7 +270,7 @@ Atualize as variáveis de ambiente em todos os terminais executando o comando "b
 
 === Se você usa Caffe, siga os passos de instalação listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Caffe.
 
-=== Instalação da MAE
+=== Instalar a MAE
 
 Tenha certeza que o bash foi atualizado de forma que as variáveis de ambiente sejam carregadas.
 
@@ -279,7 +279,7 @@ Tenha certeza que o bash foi atualizado de forma que as variáveis de ambiente s
 
 Verifique se a biblioteca da MAE libnet_conn.a foi gerado em MAEHOME/lib e se o compilador da MAE netcomp foi gerado em MAEHOME/bin.
 
-=== Instalação do CARMEN 
+=== Instalar o CARMEN 
 
 IMPORTANTE: Se o seu computador não possui placa de vídeo NVIDIA, adicione o parâmetro "- - nocuda" no configure.
 
