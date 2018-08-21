@@ -151,7 +151,7 @@ Para testar Execute:
 
  wget https://github.com/RainerKuemmerle/g2o/archive/20170730_git.tar.gz -O g2o_20170730.tar.gz
  tar -zxvf g2o_20170730.tar.gz
- cd g2o_20170730
+ cd g2o-20170730_git
  mkdir build && cd build
  cmake ..
  make
