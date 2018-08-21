@@ -2,7 +2,7 @@
 
 IMPORTANTE: Essa instalação não foi testada por várias pessoas.
 
-TODO: Checar se o --no-install-recommends é necessário.
+TO DO: Checar se o --no-install-recommends é necessário.
 
  sudo apt-get install --no-install-recommends \
  build-essential \
