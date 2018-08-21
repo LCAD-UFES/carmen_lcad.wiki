@@ -87,18 +87,16 @@ NOTA: O PROCEDIMENTO ANTERIOR PARA BAIXAR A LINUXCAN.TAR.GZ ERA IR NO SITE "http
  make
  sudo make install
 
- cd .. 
- cd linuxcan
+ cd ../linuxcan
  make
  sudo make install 
 
- cd ..
- cd FANN-2.2.0-Source 
- mkdir build
- cd build
+ cd ../FANN-2.2.0-Source 
+ mkdir build && cd build
  cmake ..
  make
  sudo make install
+ cd ../..
 
 === Intalar a versao 2.11 do flycapture 
 
