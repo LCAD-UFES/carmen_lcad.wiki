@@ -71,7 +71,7 @@ Apague o conteúdo da pasta build para remover os arquivos de configuração, e 
  #Caffe ENet
  export CAFFE_ENET_HOME=$CARMEN_HOME/sharedlib/ENet/caffe-enet
  export CAFFE_HOME=$CAFFE_ENET_HOME
- export PYTHONPATH=$CAFFE_ENET_HOME/python
+ export PYTHONPATH=$CAFFE_ENET_HOME/python:$PYTHONPATH
  export LD_LIBRARY_PATH=$CAFFE_ENET_HOME/build/lib:$LD_LIBRARY_PATH
 
 === Verificar se existe a pasta/arquivo:
