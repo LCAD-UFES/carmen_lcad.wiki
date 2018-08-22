@@ -135,7 +135,6 @@ Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/mod
  mkdir build && cd build
  cmake ..
  cp src/libfreenect.pc ../../
-
  make
  cp ../src/libfreenect.pc.in src/libfreenect.pc 
  cp ../fakenect/fakenect.sh.in fakenect/fakenect.sh
