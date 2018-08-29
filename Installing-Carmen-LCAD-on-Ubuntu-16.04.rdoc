@@ -1,6 +1,6 @@
 === Atualizar o apt: 
   sudo apt-get update 
-
+////
 === Instalar o git: 
   sudo apt-get install git
 
