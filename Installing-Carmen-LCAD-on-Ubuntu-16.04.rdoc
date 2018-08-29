@@ -1,6 +1,6 @@
 === Atualizar o apt: 
   sudo apt-get update 
-////
+
 === Instalar o git: 
   sudo apt-get install git
 
@@ -52,9 +52,11 @@
 
 === Para instalação do Eclipse, siga os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Eclipse.
 
+=== IMPORTANTE: CRIE UMA PASTA NA SUA HOME COM NOME carmen_packages. OS PACOTES ABAIXO DEVEM SER SALVOS NESSA PASTA.
 
 === Instalar OpenCV 3.1: 
 
+ cd ~/carmen_packages
  wget https://github.com/opencv/opencv/archive/3.1.0.tar.gz -O opencv_3.1.0.tar.gz
  tar -zxvf opencv_3.1.0.tar.gz
  cd opencv_3.1.0
@@ -72,6 +74,7 @@ NA compilação pode aparecer o erro de "Hdf5 nÃo encontrado", para resolver, e
 
 === Instalar bullet, FANN e Kvaser SDK
 
+  cd ~/carmen_packages
   wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/bullet/bullet-2.78-r2387.tgz
   wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz
   wget "https://www.kvaser.com/downloads-kvaser/?utm_source=software&utm_ean=7330130980754&utm_status=V5.22.392" -O linuxcan.tar.gz
@@ -100,6 +103,7 @@ NOTA: O PROCEDIMENTO ANTERIOR PARA BAIXAR A LINUXCAN.TAR.GZ ERA IR NO SITE "http
 
 === Intalar a versao 2.11 do flycapture 
 
+ cd ~/carmen_packages
  git clone https://github.com/RhobanDeps/flycapture.git
  cd flycapture
  sudo sh install_flycapture.sh
@@ -111,6 +115,7 @@ Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/mod
 
 === Instalar PCL 1.8 (Demora bastante. USAR '-j' PODE TRAVAR A MÁQUINA!)
 
+ cd ~/carmen_packages
  wget https://github.com/PointCloudLibrary/pcl/archive/pcl-1.8.0.tar.gz
  tar -xf pcl-1.8.0.tar.gz
  cd pcl-pcl-1.8.0
@@ -122,6 +127,7 @@ Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/mod
 
 === Instalar bibliotecas para usar KINECT
 
+ cd ~/carmen_packages
  wget http://sourceforge.net/projects/libusb/files/libusb-1.0/libusb-1.0.19/libusb-1.0.19.tar.bz2
  tar -xvf libusb-1.0.19.tar.bz2
  cd libusb-1.0.19
@@ -130,6 +136,7 @@ Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/mod
  sudo make install
  cd ..
 
+ cd ~/carmen_packages
  git clone git://github.com/OpenKinect/libfreenect.git
  cd libfreenect
  mkdir build && cd build
@@ -148,6 +155,7 @@ Para testar Execute:
 
 === Instalar biblioteca G2O:
 
+ cd ~/carmen_packages
  wget https://github.com/RainerKuemmerle/g2o/archive/20170730_git.tar.gz -O g2o_20170730.tar.gz
  tar -zxvf g2o_20170730.tar.gz
  cd g2o-20170730_git
@@ -162,6 +170,7 @@ Para testar Execute:
 
 === Instalar dlib: 
 
+ cd ~/carmen_packages
  git clone https://github.com/davisking/dlib.git
  cd dlib/
  mkdir build && cd build
@@ -172,6 +181,7 @@ Para testar Execute:
 
 === Instalar libwnn: 
 
+ cd ~/carmen_packages
  git clone http://github.com/filipemtz/libwnn
  cd libwnn
  mkdir build && cd build
@@ -219,6 +229,8 @@ c) execute o arquivo e siga a instalação padrão
 IMPORTANTE: O SDK da ZED só funciona com CUDA 9.1 e não com CUDA 9.0. Tensorflow só funciona com CUDA 9.0. É possível continuar a instalação da ZED mesmo com a versão incompatível, mas eu imagino que algumas funcionalidades (por exemplo, o estéreo) devem ser prejudicadas, mas fica o aviso.
 
 === Instalar GSL 
+
+ cd ~/carmen_packages
  wget ftp://ftp.gnu.org/gnu/gsl/gsl-2.4.tar.gz
  tar -zxvf gsl-*.*.tar.gz
  cd gsl-2.4
