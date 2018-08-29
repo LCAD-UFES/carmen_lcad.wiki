@@ -213,7 +213,7 @@ Apague o conteúdo da pasta build para remover os arquivos de configuração, e 
 
  rm -rf libwnn/build/*
  cd libwnn/build
- cmake -D OpenCV_DIR=~/opencv-3.1.0/build/ ..
+ cmake -D OpenCV_DIR=~/carmen_packages/opencv-3.1.0/build/ ..
  make -j 8
  sudo make install
  cd ../..
