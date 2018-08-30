@@ -296,26 +296,25 @@ Verifique se a biblioteca da MAE libnet_conn.a foi gerado em MAEHOME/lib e se o 
 
 === Instalar o CARMEN 
 
-IMPORTANTE: Se o seu computador não possui placa de vídeo NVIDIA, adicione o parâmetro "- - nocuda" no configure.
+IMPORTANTE: (1) Se o seu computador não possui placa de vídeo NVIDIA, adicione o parâmetro "- - nocuda" no configure. (2) Editar o Makefile com 'gedit ../src/Makefile &' e comentar os pacotes 'tracker neural_object_detector' e 'traffic_light'. 
 
  cd $CARMEN_HOME/src
  ./configure --nojava  --nozlib
  Should the C++ tools be installed for CARMEN: [Y/n] Y
  Should Python Bindings be installed: [y/N] N
  Searching for Python2.4... Should the old laser server be used instead of the new one: [y/N] N
- enter nessa linha Install path [/usr/local/]: 
+ enter nessa linha -> Install path [/usr/local/]: 
  Robot numbers [*]: 1,2
- cd ..
- cd bin
- ./make_all
+ cd ../bin/./make_all        (leia a OBS!!!)
 
-OBS: O script bin/make_all entra nos diretórios que estão com erros e faz o make completo. Parabéns ao Rafael por ter escrito este script! =D Quem quiser, pode dar só o make direto da src, mas aí tem a probabilidade de dar alguns erros e ter que resolver eles "na mão" =D 
+IMPORTANTE 1: O script make_all, limpa os arquivos gerados no make anterior (make clean) e executa a instalação de todos os pacotes do Carmen. *Parabéns ao Rafael por ter escrito este script! =D* 
+Quem quiser, pode usar o comando 'make' na pasta carmen_lcad/src. 
 
-IMPORTANTE 1: Se der erro na compilação por falta da biblioteca lippicv (modulos Road_finding, moving_objets..) localize a biblioteca libippicv (find /usr/local/ -name "libippicv*" ) e coloque a pasta onde ela está localizada no path, ou simplesmente copie a mesma para a pasta usr/local/lib
+IMPORTANTE 2: Se der erro na compilação por falta da biblioteca lippicv (modulos Road_finding, moving_objets..) localize a biblioteca libippicv (find /usr/local/ -name "libippicv*" ) e coloque a pasta onde ela está localizada no path, ou simplesmente copie a mesma para a pasta usr/local/lib
 
-IMPORTANTE 2: Em função da ordem de compilação do Carmen, podem aparecer erros do tipo "carmen/web_cam_interface.h: No such file or directory" durante a compilação de alguns módulos. Quando isso acontecer, entre na pasta do modulo (e.g., "web_cam") que apresentou erro, compile o mesmo, e tente novamente. Isso pode acontecer com bibliotecas também durante a fase de linking. Nesse caso, o erro vai ser algo como "cannot find -llane_detector_interface". A solução é a mesma do caso anterior, entre no diretório "lane_detector", compile o módulo, e tente novamente.
+IMPORTANTE 3: Em função da ordem de compilação do Carmen, podem aparecer erros do tipo "carmen/web_cam_interface.h: No such file or directory" durante a compilação de alguns módulos. Quando isso acontecer, entre na pasta do modulo (e.g., "web_cam") que apresentou erro, compile o mesmo, e tente novamente. Isso pode acontecer com bibliotecas também durante a fase de linking. Nesse caso, o erro vai ser algo como "cannot find -llane_detector_interface". A solução é a mesma do caso anterior, entre no diretório "lane_detector", compile o módulo, e tente novamente.
 
-IMPORTANTE 3: Se der o erro "bash: ./configure: Permissão negada". Realize o comando chmod +x configure
+IMPORTANTE 4: Se der o erro "bash: ./configure: Permissão negada". Realize o comando chmod +x configure
 
 === Baixar mapas do carro atualizado (map_ida_guarapari-20170403-2)
 
