@@ -154,6 +154,7 @@ Para testar Execute:
  freenect-glview
 
 === Instalar biblioteca G2O:
+Dica: Reinicie a máquina antes, é uma instalação demorada e com chances de travar a máquina.
 
  cd ~/carmen_packages
  wget https://github.com/RainerKuemmerle/g2o/archive/20170730_git.tar.gz -O g2o_20170730.tar.gz
