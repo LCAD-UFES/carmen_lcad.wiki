@@ -8,6 +8,9 @@
   git clone https://github.com/LCAD-UFES/carmen_lcad 
   git clone https://github.com/LCAD-UFES/MAE.git
 
+OBS: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as instalações. 
+
+
 === Instalar as bibliotecas/pacotes abaixo abaixo
  sudo apt-get install swig \
  libgtk2.0-dev \
