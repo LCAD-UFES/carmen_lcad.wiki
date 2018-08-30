@@ -114,7 +114,7 @@ Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/mod
  raw1394 
 
 === Instalar PCL 1.8 (Demora bastante. USAR '-j' PODE TRAVAR A MÁQUINA!)
-
+**Dica: inicie a instalação a noite e vá dormir.
  cd ~/carmen_packages
  wget https://github.com/PointCloudLibrary/pcl/archive/pcl-1.8.0.tar.gz
  tar -xf pcl-1.8.0.tar.gz
