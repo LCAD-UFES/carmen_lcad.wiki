@@ -49,7 +49,7 @@ OBS: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as i
  libboost-all-dev libflann-dev libproj-dev libsuitesparse-dev libqt4-dev qt4-qmake \
  make libtiff5-dev tcsh wget \
  linux-headers-`uname -r` kmod libraw1394-11 libgtkmm-2.4-dev libglademm-2.4-dev \
- libgtkglextmm-x11-1.2-dev libudev-dev libvtk5-dev libpng++-dev
+ libgtkglextmm-x11-1.2-dev libudev-dev libvtk5-dev
 
 === Se o computador possui placa NVIDIA, siga os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA.
 
