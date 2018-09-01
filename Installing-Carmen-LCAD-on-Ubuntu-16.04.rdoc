@@ -305,7 +305,9 @@ IMPORTANTE: (1) Se o seu computador não possui placa de vídeo NVIDIA, adicione
  Searching for Python2.4... Should the old laser server be used instead of the new one: [y/N] N
  enter nessa linha -> Install path [/usr/local/]: 
  Robot numbers [*]: 1,2
- cd ../bin/./make_all        (veja abaixo antes de prosseguir) 
+ cd ..
+ cd bin
+ ./make_all        (veja abaixo antes de prosseguir) 
 
 IMPORTANTE 1: O script make_all, limpa os arquivos gerados no make anterior (make clean) e executa a instalação de todos os pacotes do Carmen. *Parabéns ao Rafael por ter escrito este script! =D* 
 Quem quiser, pode usar o comando 'make' na pasta carmen_lcad/src. 
