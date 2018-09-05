@@ -10,9 +10,9 @@ IMPORTANTE 2: Esses passos não foram testados por várias pessoas.
  iii) apt-get install cuda-drivers
  iv) reboot 
 
-=== Instalar o Cuda 9.1 
+=== Instalar o Cuda 9.1
 
-  https://developer.nvidia.com/cuda-91-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1604&target_type=deblocal
+https://developer.nvidia.com/cuda-91-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1604&target_type=deblocal
 
   sudo apt-key add /var/cuda-repo-ubuntu1604-9-1-local_9.1.85-1_amd64/7fa2af80.pub
   sudo dpkg -i ~/Downloads/cuda-repo-ubuntu1604-9-1-local_9.1.85-1_amd64.deb
