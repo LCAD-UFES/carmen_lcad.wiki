@@ -20,7 +20,7 @@ Now uninstall it:
 ```
 sudo make uninstall
 ```
-Now proceed to [install the newer version](Installing-Carmen-LCAD#install-opencv-31).
+Now proceed to [install the newer version](https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Carmen-LCAD-on-Ubuntu-16.04#instalar-opencv-31-).
 
 ### Keep old version (optional):
 In the case you want to keep multiple versions of OpenCV, there is a script called cvswitch that will do the job for you.
