@@ -32,8 +32,11 @@ Unzip eclipse:
  cd Downloads/
  sudo mv eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz  /opt
  cd /opt/
- sudo tar -xvf eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz 
+ sudo tar -xvf eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz
 
+To remove the install file 
+ sudo rm eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz
+ 
 Create a desktop link e edit it in /usr/share/applications:
 
  sudo gedit /usr/share/applications/eclipse.desktop
