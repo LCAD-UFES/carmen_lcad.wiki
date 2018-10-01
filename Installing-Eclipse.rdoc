@@ -3,7 +3,7 @@
 
 ((*Obs.2:*)) This process only installs and sets the Java Orcale as the main JAVA, the OpenJDK will not be removed. Use the command (({java -version})) to check your java.
 
-((*Obs.3: *))Check if this is the newer "Java stable" available, if it isn't, install the newer and update this tutorial. 
+((*Obs.3: *)) Check if this is the newer "Java stable" available, if it isn't, install the newer and update this tutorial. 
 
  sudo add-apt-repository ppa:webupd8team/java
  sudo apt-get update && sudo apt-get install oracle-java8-installer
