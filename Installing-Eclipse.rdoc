@@ -2,7 +2,8 @@
 ((*Obs.1:*)) This is the java-Oracle, normally, the Ubuntu SO already has the java OpenJDK installed, if you have some preference using the OpenJDK, check the process of eclipse installation with the OpenJDK.
 
 ((*Obs.2:*)) This process only installs and sets the Java Oracle as the main JAVA, the OpenJDK will not be removed. Use the command (({java -version})) to check your java.
-*BE CAREFUL!! Removing OpenJDK can remove dependencies!(eg.: Cuda).*
+
+((*BE CAREFUL!! Removing OpenJDK can remove dependencies!(eg.: Cuda).*))
 
 ((*Obs.3:*)) Check if this is the newer "Java stable" available, if it isn't, install the newer and update this tutorial. 
 
