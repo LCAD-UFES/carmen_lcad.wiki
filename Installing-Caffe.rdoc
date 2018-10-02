@@ -66,7 +66,7 @@ Apague o conteúdo da pasta build para remover os arquivos de configuração, e 
  cd $CARMEN_HOME/sharedlib/ENet/caffe-enet/build
  cmake -DBLAS=open -DCUDA_ARCH_NAME=Manual -DCUDA_ARCH_BIN="50" -DCUDA_ARCH_PTX="" -D OpenCV_DIR=<PASTA ONDE VOCÊ BAIXOU A OPENCV>/opencv-3.1.0/build/ ..
 
-=== Inserir no .bashrc:
+=== Inserir no .bashrc do seu usuário (gedit ~/.bashrc):
 
  #Caffe ENet
  export CAFFE_ENET_HOME=$CARMEN_HOME/sharedlib/ENet/caffe-enet
