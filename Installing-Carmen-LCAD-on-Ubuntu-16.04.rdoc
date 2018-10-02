@@ -322,7 +322,7 @@ IMPORTANTE 4: Se der o erro "bash: ./configure: Permissão negada". Realize o co
 
 === Baixar mapas do carro atualizado (map_ida_guarapari-20170403-3)
 
-[map_ida_guarapari-20170403-3](https://drive.google.com/open?id=1PCnMImaJ59EPBnjI2ZCGebtOOs8ku_f5)
+https://drive.google.com/open?id=1PCnMImaJ59EPBnjI2ZCGebtOOs8ku_f5
 
 === PASSOS ADICIONAIS PARA INSTALAÇÃO DO COMPUTADOR DA IARA (NÃO TESTADOS!)
 
