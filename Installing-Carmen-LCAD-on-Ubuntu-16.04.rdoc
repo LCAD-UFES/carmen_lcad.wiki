@@ -223,6 +223,8 @@ Apague o conteúdo da pasta build para remover os arquivos de configuração, e 
  cd ../..
 
 === Instalar ZED stereo Camera 2.3.3
+((*Obs.:*)) A instalação da ZED só é obrigatório na IARA, instale apenas se for usar a câmera ZED
+
 a) baixe o arquivo .run do endereco
  https://www.stereolabs.com/developers/release/2.3/
 b) mude o atributo do arquivo para que possa ser executado
@@ -250,7 +252,7 @@ Vá para a pasta carmen_lcad/ubuntu_packages e execute os comandos abaixo:
  sudo dpkg -i imlib_1.9.15-20_amd64.deb 
  sudo dpkg -i imlib-devel_1.9.15-20_amd64.deb
 
-TO DO: Checar se os passos abaixo são mesmo necessários.
+TO DO: Checar se os passos abaixo são mesmo necessários ((*(Vinicius esta testando)*)).
 
  sudo ln -s /usr/lib64/libgdk_imlib.so.1.9.15 /usr/lib64/libgdk_imlib.a
  sudo ln -s /usr/src/linux-headers-3.8.0-30/ /usr/src/linux
