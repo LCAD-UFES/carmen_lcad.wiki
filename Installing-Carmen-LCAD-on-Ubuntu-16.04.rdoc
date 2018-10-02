@@ -298,10 +298,10 @@ Verifique se a biblioteca da MAE libnet_conn.a foi gerado em MAEHOME/lib e se o 
 
 === Instalar o CARMEN 
 
-IMPORTANTE: (1) Se o seu computador não possui placa de vídeo NVIDIA, adicione o parâmetro "- - nocuda" no configure. (2) Editar o Makefile com 'gedit ../src/Makefile &' e comentar os pacotes 'tracker neural_object_detector' e 'traffic_light'. 
+IMPORTANTE: (1) Se o seu computador não possui placa de vídeo NVIDIA, Editar o Makefile com 'gedit ../src/Makefile &' e comentar os pacotes 'tracker', 'neural_object_detector' e 'traffic_light'. 
 
  cd $CARMEN_HOME/src
- ./configure --nojava  --nozlib
+ ./configure --nojava  --nozlib --nocuda
  Should the C++ tools be installed for CARMEN: [Y/n] Y
  Should Python Bindings be installed: [y/N] N
  Searching for Python2.4... Should the old laser server be used instead of the new one: [y/N] N
@@ -320,7 +320,7 @@ IMPORTANTE 3: Em função da ordem de compilação do Carmen, podem aparecer err
 
 IMPORTANTE 4: Se der o erro "bash: ./configure: Permissão negada". Realize o comando chmod +x configure
 
-=== Baixar mapas do carro atualizado (map_ida_guarapari-20170403-2)
+=== Baixar mapas do carro atualizado (map_ida_guarapari-20170403-3)
 
 https://drive.google.com/open?id=0B28GajqdPp8_Q29OUVFJS1k3bTg
 
