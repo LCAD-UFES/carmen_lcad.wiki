@@ -92,6 +92,10 @@ acesse https://developer.nvidia.com/cudnn , faça login e baixe os arquivos:
   make clean && make
   ./mnistCUDNN
 
+Caso o erro "error while loading shared libraries:libcudart.so.9.0" apare'ca, digite:
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda/lib64
+
+Reteste!
 
 === 7.5 - instalar outras dependencias
   sudo apt-get install libcupti-dev
