@@ -307,12 +307,14 @@ IMPORTANTE: (1) Se o seu computador não possui placa de vídeo NVIDIA, Editar o
  Searching for Python2.4... Should the old laser server be used instead of the new one: [y/N] N
  enter nessa linha -> Install path [/usr/local/]: 
  Robot numbers [*]: 1,2
+
+Para compilar, use o script make_all. Ele limpa os arquivos gerados no make anterior (make clean) e executa a instalação de todos os pacotes do Carmen. *Parabéns ao Rafael por ter escrito este script! =D* 
+O script do Rafael tem duas etapas. Na primeira, ele pode mostrar alguns erros na tela, mas não tem problema. Na segunda etapa, é onde a compilação acontece de verdade. Nessa fase, o script deveria ir até o final sem erros.
+Quem quiser, pode usar o comando 'make' na pasta carmen_lcad/src (veja observações abaixo). 
+
  cd ..
  cd bin
  ./make_all        (veja abaixo antes de prosseguir) 
-
-IMPORTANTE 1: O script make_all, limpa os arquivos gerados no make anterior (make clean) e executa a instalação de todos os pacotes do Carmen. *Parabéns ao Rafael por ter escrito este script! =D* 
-Quem quiser, pode usar o comando 'make' na pasta carmen_lcad/src. 
 
 IMPORTANTE 2: Se der erro na compilação por falta da biblioteca lippicv (modulos Road_finding, moving_objets..) localize a biblioteca libippicv (find /usr/local/ -name "libippicv*" ) e coloque a pasta onde ela está localizada no path, ou simplesmente copie a mesma para a pasta usr/local/lib
 
