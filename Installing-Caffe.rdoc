@@ -24,6 +24,7 @@ TO DO: Checar se o --no-install-recommends é necessário.
  python-pip libgflags-dev libgoogle-glog-dev liblmdb-dev
 
 === Instalar o OpenBLAS 
+ cd ~/carmen_packages
  wget "https://sourceforge.net/projects/openblas/files/v0.3.0/OpenBLAS%200.3.0%20version.tar.gz/download" -O openblas-0.3.0.tar.gz
  tar -vzxf openblas-0.3.0.tar.gz
  cd xianyi-OpenBLAS-939452e/
