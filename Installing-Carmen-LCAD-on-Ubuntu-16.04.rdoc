@@ -165,7 +165,7 @@ Dica: Reinicie a máquina antes, é uma instalação demorada e com chances de t
  cd g2o-20170730_git
  mkdir build && cd build
  cmake ..
- make
+ make -j 8
  sudo make install
  cd ../..
 
@@ -179,7 +179,7 @@ Dica: Reinicie a máquina antes, é uma instalação demorada e com chances de t
  cd dlib/
  mkdir build && cd build
  cmake ..
- make
+ make -j 8
  sudo make install
  cd ../..
 
