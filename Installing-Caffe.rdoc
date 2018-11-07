@@ -13,7 +13,6 @@ TO DO: Checar se o --no-install-recommends é necessário.
  libiomp-dev \
  libleveldb-dev \
  liblmdb-dev \
- libopencv-dev \
  libopenmpi-dev \
  libsnappy-dev \
  libprotobuf-dev \
