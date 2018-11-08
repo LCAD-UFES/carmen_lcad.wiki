@@ -1,5 +1,10 @@
 **(seções abaixo apenas para serem feitas na IARA)**
 
+Para funcionar o raid:
+```
+sudo apt-get install dmraid
+```
+
 Para configurar o OpenJAUS siga o tutorial em : 
 ```
  $CARMEN_HOME/sharedlib/OpenJAUS/README_ALBERTO.txt
