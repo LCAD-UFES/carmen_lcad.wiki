@@ -326,6 +326,8 @@ IMPORTANTE 4: Se der o erro "bash: ./configure: Permissão negada". Realize o co
 
 https://drive.google.com/open?id=1PCnMImaJ59EPBnjI2ZCGebtOOs8ku_f5
 
+Descompacte para a pasta carmen_lcad/data
+
 === PASSOS ADICIONAIS PARA INSTALAÇÃO DO COMPUTADOR DA IARA (NÃO TESTADOS!)
 
 a) Para configurar o OpenJAUS siga o tutorial em :
