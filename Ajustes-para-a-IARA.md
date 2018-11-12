@@ -42,6 +42,26 @@ Para tornar isso permanente, inclua as linhas abaixo em /etc/sysctl.conf:
 ```
 No Network Manager, tem que setar "Use this connection only for resources on its network" (Network Manager->IPv4 Settings->Routes) em todas as redes cabeadas exceto a do iPhone.
 
+### Ajustes acesso Raspberry
+
+Para permitir rodar comandos remotamente no Raspberry Pi siga os passos descritos:
+(substitua o IP sugerido pelo IP dos Raspberrys (fazer esse processo para cada um))
+- Se você ainda não tem uma chave pública no computador que vai acessar o Pi, execute os comando abaixo 
+  para gera-la em ~/.ssh/id_rsa.pub (verifique se você já tem o arquivo para não gera-lo de novo)
+```
+  cd
+  ssh-keygen -t rsa
+```
+- Copie a chave pública do computador que vai acessar o Pi para o Pi com os comando abaixo
+```
+ cd
+ ssh pi@192.168.0.14 mkdir -p .ssh
+ cat .ssh/id_rsa.pub | ssh pi@192.168.0.14 'cat >> .ssh/authorized_keys'
+```
+- Teste se funcionou com o comando abaixo
+```
+ ssh pi@192.168.0.14 'ls'
+```
 Pronto!
 
 ### Ajustes para o Raspberry do volante
