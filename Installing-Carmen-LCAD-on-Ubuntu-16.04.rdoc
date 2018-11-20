@@ -55,7 +55,10 @@ OBS: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as i
 
 === Para instalação do Eclipse, siga os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Eclipse.
 
-=== IMPORTANTE: CRIE UMA PASTA NA SUA HOME COM NOME carmen_packages. OS PACOTES ABAIXO DEVEM SER SALVOS NESSA PASTA.
+=== IMPORTANTE: A INSTALAÇÃO DOS PACOTES ABAIXO PODEM SEGUIR SEU CRITÉRIO DE ORGANIZAÇÃO DE DIRETÓRIOS NO SEU LINUX! POR EXEMPLO, O LOCAL MAIS COMUM É O /usr/local/ PARA PACOTES DE BIBLIOTECAS. JÁ PARA POROGRAMAS COMO O ECLIPSE O MAIS COMUM É o diretório /opt/ DE FORMA QUE ESSES PACOTES FICARÃO DISPONÍVEIS PARA TODOS OS USUÁRIOS DA MÁQUINA (PARA ACESSAR AS PASTAS DE INSTALAÇÃO, POIS QUANDO O PACOTE É INSTALADO A MAIORIA JÁ É INSTALADA PARA TODOS OS USÚARIOS) 
+=== SE VOCÊ PREFERIR UM OUTRO MODELO QUE SUGERIMOS É CRIAR UMA PASTA NA SUA HOME COM NOME carmen_packages PARA CENTRALIZAR E SEPARAR ESSES PACOTES.
+
+=== ESSA INSTALAÇÃO SEGUIRÁ O MODELO DE INSTALAÇÃO no ~/carmen_packages LEMBRE-SE DE APAGAR AS PASTAS COMPACTADAS (tar.gz etc) APÓS TERMINAR AS INSTALAÇÕES
 
 === Instalar OpenCV 3.1: 
 
@@ -156,8 +159,22 @@ Para testar Execute:
 
  freenect-glview
 
-=== Instalar biblioteca G2O:
+=== Instalar biblioteca G2O (LEIA ATENTAMENTE!):
 Dica: Reinicie a máquina antes, é uma instalação demorada e com chances de travar a máquina.
+
+Fica a seu critério usar o /usr/local ou o ~/carmen_packages para instalar essa lib
+ sudo apt-get install cmake libsuitesparse-dev libqt4-dev qt4-qmake
+ cd /usr/local/
+ sudo git clone https://github.com/LCAD-UFES/g2o.git
+ sudo mkdir /usr/local/g2o/trunk/build
+ cd /usr/local/g2o/trunk/build/
+ sudo cmake ../ -DBUILD_CSPARSE=ON -DG2O_BUILD_DEPRECATED_TYPES=ON -DG2O_BUILD_LINKED_APPS=ON -DG2O_BUILD_EXAMPLES=OFF
+ sudo make
+ sudo make install
+--------------------------------------------------------------------------------------------------------------
+----MODELO DE INSTALAÇÃO PARA VERSÃO NOVA do g2o (Ainda não funciona com o HyperGraphSclam (fazer mapa))------
+
+PULE esses passos ABAIXO - está em testes!
 
  cd ~/carmen_packages
  wget https://github.com/RainerKuemmerle/g2o/archive/20170730_git.tar.gz -O g2o_20170730.tar.gz
@@ -168,6 +185,8 @@ Dica: Reinicie a máquina antes, é uma instalação demorada e com chances de t
  make -j 8
  sudo make install
  cd ../..
+------------------------------------------------------------------------------------------------------
+----Continue Abaixo
 
 === Faça o link abaixo da boost 
  sudo ln -s /usr/lib/x86_64-linux-gnu/libboost_thread.so /usr/lib/x86_64-linux-gnu/libboost_thread-mt.so
