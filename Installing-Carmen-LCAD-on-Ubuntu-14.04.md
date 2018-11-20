@@ -289,7 +289,7 @@ sudo ldconfig /usr/local/lib
 ```
 sudo apt-get install cmake libsuitesparse-dev libqt4-dev qt4-qmake
 cd /usr/local/
-sudo svn co https://svn.openslam.org/data/svn/g2o
+sudo git clone https://github.com/LCAD-UFES/g2o.git
 cd /usr/local/g2o/trunk/build/
 sudo cmake ../ -DBUILD_CSPARSE=ON -DG2O_BUILD_DEPRECATED_TYPES=ON -DG2O_BUILD_LINKED_APPS=ON -DG2O_BUILD_EXAMPLES=OFF
 sudo make
