@@ -347,6 +347,10 @@ https://drive.google.com/open?id=1PCnMImaJ59EPBnjI2ZCGebtOOs8ku_f5
 
 Descompacte para a pasta carmen_lcad/data
 
+=== Para armazenar seu login e senha do git:
+  git config credential.helper store
+Git will store your credentials in clear text in a local file (.git-credentials) under your project directory (see below for the "home" directory)
+
 === PASSOS ADICIONAIS PARA INSTALAÇÃO DO COMPUTADOR DA IARA (NÃO TESTADOS!)
 
 a) Para configurar o OpenJAUS siga o tutorial em :
