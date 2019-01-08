@@ -328,7 +328,7 @@ Instale o RASA NLU:
  sudo python3 -m spacy link en_core_web_md en
  sudo pip3 install rasa_nlu[tensorflow]
 ```
-Para mais informações de uso do Voice Interface, veja em seu [README.md](https://github.com/LCAD-UFES/carmen_lcad/tree/master/src/voice_interface).
+Para mais informações de uso do Voice Interface, veja em seu [[README|https://github.com/LCAD-UFES/carmen_lcad/tree/master/src/voice_interface]].
 
 === Preparação para instalação da MAE e do CARMEN
 
