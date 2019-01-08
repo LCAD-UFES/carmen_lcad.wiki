@@ -49,7 +49,8 @@ OBS: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as i
  libboost-all-dev libflann-dev libproj-dev libsuitesparse-dev libqt4-dev qt4-qmake \
  make libtiff5-dev tcsh wget \
  linux-headers-`uname -r` kmod libraw1394-11 libgtkmm-2.4-dev libglademm-2.4-dev \
- libgtkglextmm-x11-1.2-dev libudev-dev libvtk5-dev qttools5-dev libasound2-dev
+ libgtkglextmm-x11-1.2-dev libudev-dev libvtk5-dev qttools5-dev libasound2-dev \
+ mpg123 portaudio19-dev libjsoncpp-dev
 
 === Se o computador possui placa NVIDIA, siga os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA.
 
@@ -276,6 +277,59 @@ TO DO: Checar se os passos abaixo são mesmo necessários ((*(Vinicius esta test
  sudo ln -s /usr/lib64/libgdk_imlib.so.1.9.15 /usr/lib64/libgdk_imlib.a
  sudo ln -s /usr/src/linux-headers-3.8.0-30/ /usr/src/linux
 
+=== Para uso do Voice Interface
+
+ - Python3 => 3.5.2 
+
+Crie sua conta Google Cloud e as chaves de serviços como manda [aqui](https://github.com/LCAD-UFES/carmen_lcad/blob/master/src/voice_interface/README.md#1-creating-an-account-at-google-cloud-console).
+
+Instale o Google Cloud Text-to-Speech e Cloud Speech:
+
+```sh
+ pip3 install --upgrade google-cloud-texttospeech
+ pip3 install --upgrade google-cloud-speech
+ pip3 install pyaudio
+```
+Instale o Porcupine:
+
+```sh
+ cd carmen_packages
+ git clone https://github.com/Picovoice/Porcupine.git
+ cd Porcupine
+ tools/optimizer/linux/x86_64/pv_porcupine_optimizer -r resources/ -p linux -o . -w "ok e ara"
+ export SYSTEM=linux
+ export MACHINE=x86_64
+ cd demo/alsa
+ g++ -O3 -o alsademo -I../../include -L../../lib/${SYSTEM}/$MACHINE -Wl,-rpath ../../lib/${SYSTEM}/$MACHINE main.cpp -lpv_porcupine -lasound
+ cp ../../ok\ e\ ara_linux.ppn ../../resources/keyword_files/pineapple_linux.ppn
+ ./alsademo
+```
+ - Teste dizendo a hotword/wake-word: "Ok, Iara!"
+
+"Hotword detected!"
+
+- Para uso no CARMEN:
+```sh
+ cp ~/carmen_packages/Porcupine/ok\ e\ ara_linux.ppn $CARMEN_HOME/data/voice_interface_hotword_data/hotword_oi_iara.ppn
+ cp ~/carmen_packages/Porcupine/lib/common/porcupine_params.pv $CARMEN_HOME/data/voice_interface_hotword_data/
+ cp ~/carmen_packages/Porcupine/include/picovoice.h $CARMEN_HOME/src/voice_interface/
+ cp ~/carmen_packages/Porcupine/lib/linux/x86_64/libpv_porcupine.a libpv_porcupine.a.copy
+ ln -s ~/carmen_packages/Porcupine/libpv_porcupine.a.copy $CARMEN_HOME/lib/libpv_porcupine.a
+```
+
+Instale o RASA NLU:
+ - Tensorflow == 1.5
+
+```sh
+ sudo pip3 install -U spacy
+ sudo pip3 install rasa_nlu
+ sudo pip3 install rasa_nlu[spacy]
+ sudo python3 -m spacy download en_core_web_md
+ sudo python3 -m spacy link en_core_web_md en
+ sudo pip3 install rasa_nlu[tensorflow]
+```
+Para mais informações de uso do Voice Interface, veja em seu [README.md](https://github.com/LCAD-UFES/carmen_lcad/tree/master/src/voice_interface).
+
 === Preparação para instalação da MAE e do CARMEN
 
 Edite o .bashrc (gedit ~/.bashrc) e coloque no final
@@ -301,6 +355,13 @@ Edite o .bashrc (gedit ~/.bashrc) e coloque no final
  export PATH=$PATH:/usr/local/cuda/bin
  export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda/lib64
  export CUDA_LIBS=/usr/local/cuda/lib64
+
+ #Voice Interface
+ export GOOGLE_APPLICATION_CREDENTIALS=~/credentials/voice_interface_credentials.json
+ export PYTHONPATH=:$CARMEN_HOME/src/voice_interface
+ export SYSTEM=linux
+ export MACHINE=x86_64
+ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$CARMEN_HOME/carmen_packages/Porcupine/lib/linux/x86_64
 
 Atualize as variáveis de ambiente em todos os terminais executando o comando "bash".
 
