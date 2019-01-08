@@ -289,12 +289,12 @@ Crie sua conta Google Cloud Console (necessário uma conta Google):
 * Enable the APIs. First, access the [[search page|https://console.cloud.google.com/apis/library?project=voice-iara&folder&organizationId]], select the project in the top bar, and search for "Cloud Text-to-Speech API". Click the banner and select activate in the next page. Repeat the process, but this time search for "Cloud Speech API" to activate the  Speech-to-Text API. 
 
 * Go to the [[Create Service Account Key|https://console.cloud.google.com/apis/credentials/serviceaccountkey?_ga=2.62067500.-1617484999.1535991245]] page in the GCP Console. (*Menu(≡) ->  API&Services -> Credentials*)
- - From the Service account drop-down list, select *New service account*.
- - Enter a name into the Service account name field: *voice_interface_account* (the Service account name will come with a number series, you'll rename it later).
- - From the Role drop-down list, set *Owner*.
- - Click *Create*.
- - A JSON file that contains your key will start to download with a default name: *project-name-number-series.json*
- - Rename it to our default name (*voice_interface_credentials.json*) and save it at *~/credentials/*
+ * From the Service account drop-down list, select *New service account*.
+ * Enter a name into the Service account name field: *voice_interface_account* (the Service account name will come with a number series, you'll rename it later).
+ * From the Role drop-down list, set *Owner*.
+ * Click *Create*.
+ * A JSON file that contains your key will start to download with a default name: *project-name-number-series.json*
+ * Rename it to our default name (*voice_interface_credentials.json*) and save it at *~/credentials/*
 
 ```sh
 cd ~
