@@ -281,8 +281,40 @@ TO DO: Checar se os passos abaixo são mesmo necessários ((*(Vinicius esta test
 
  - Python3 => 3.5.2 
 
-Crie sua conta Google Cloud e as chaves de serviços como manda [[aqui|https://github.com/LCAD-UFES/carmen_lcad/blob/master/src/voice_interface/README.md#1-creating-an-account-at-google-cloud-console]] .
+Crie sua conta Google Cloud Console (necessário uma conta Google):
 
+- Select or create a GCP project name: voice_interface. [[Go to the Manage Page Resources|https://console.cloud.google.com/cloud-resource-manager?_ga=2.159473469.-1617484999.1535991245]]
+
+- Make sure that billing is enabled for your project. [[Learn how to enable Billing|https://cloud.google.com/billing/docs/how-to/modify-project]].
+
+- Enable the APIs. First, access the [[search page|https://console.cloud.google.com/apis/library?project=voice-iara&folder&organizationId]], select the project in the top bar, and search for "Cloud Text-to-Speech API". Click the banner and select activate in the next page. Repeat the process, but this time search for "Cloud Speech API" to activate the  Speech-to-Text API. 
+
+- Set up authentication:
+	- Go to the [[Create Service Account Key|https://console.cloud.google.com/apis/credentials/serviceaccountkey?_ga=2.62067500.-1617484999.1535991245]] page in the GCP Console. (*Menu(≡) ->  API&Services -> Credentials*)
+	- From the Service account drop-down list, select *New service account*.
+	- Enter a name into the Service account name field: *voice_interface_account* (the Service account name will come with a number series, you'll rename it later).
+	- From the Role drop-down list, set *Owner*.
+	- Click *Create*.
+	- A JSON file that contains your key will start to download with a default name: *project-name-number-series.json*
+ 	- Rename it to our default name (*voice_interface_credentials.json*) and save it at *~/credentials/*
+```sh
+cd ~
+mkdir credentials
+mv ~/Downloads/voice_interface_number_series.json ~/credentials/voice_interface_credentials.json
+```
+Se você já tiver uma conta, mas trocou de máquina:
+
+- Create a new service account, but at the same service account and project: [Create NEW Service Account Key](https://console.cloud.google.com/apis/credentials/serviceaccountkey?_ga=2.62067500.-1617484999.1535991245)
+- Verify if the right project is set at the top of the page.
+- Select the service account: voice_interface_account.
+- Select 'JSON' as key type.
+	- A JSON file that contains your key will start to download with a default name: *project-name-number-series.json*
+	- Rename it to our default name (*voice_interface_credentials.json*) and save it at *~/credentials/*
+```sh
+cd ~
+mkdir credentials
+mv ~/Downloads/voice_interface_......json ~/credentials/voice_interface_credentials.json
+```
 Instale o Google Cloud Text-to-Speech e Cloud Speech:
 
 ```sh
@@ -328,7 +360,35 @@ Instale o RASA NLU:
  sudo python3 -m spacy link en_core_web_md en
  sudo pip3 install rasa_nlu[tensorflow]
 ```
-Para mais informações de uso do Voice Interface, veja em seu [[README|https://github.com/LCAD-UFES/carmen_lcad/tree/master/src/voice_interface]].
+
+Para testar:
+
+Em Python:
+
+Opção 1: Linha de Comando
+```sh
+ cd 
+ cd $CARMEN_HOME/src/voice_interface
+ python3 -m rasa_nlu.train -c nlu_config.yml --data iara_nlu.md -o models --fixed_model_name nlu --project current --verbose
+```
+
+Opção 2: Web Server
+ python3 -m rasa_nlu.server --path models --response_log logs
+
+e em outro terminal...
+```sh
+ curl -XPOST localhost:5000/parse -d '{"q":"Eu gostaria de conhecer um restaurante mexicano no norte", "project":"current", "model":"nlu"}'
+```
+
+Em C++:
+
+```sh
+ cd 
+ cd $CARMEN_HOME/src/voice_interface
+ g++ c_post_example.cpp -lcurl -ljsoncpp
+ python3 -m rasa_nlu.server --path models --response_log logs
+./a.out
+```
 
 === Preparação para instalação da MAE e do CARMEN
 
