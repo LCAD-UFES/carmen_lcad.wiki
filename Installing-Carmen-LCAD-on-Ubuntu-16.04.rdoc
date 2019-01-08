@@ -281,7 +281,7 @@ TO DO: Checar se os passos abaixo são mesmo necessários ((*(Vinicius esta test
 
  - Python3 => 3.5.2 
 
-Crie sua conta Google Cloud e as chaves de serviços como manda [aqui](https://github.com/LCAD-UFES/carmen_lcad/blob/master/src/voice_interface/README.md#1-creating-an-account-at-google-cloud-console).
+Crie sua conta Google Cloud e as chaves de serviços como manda [[aqui|https://github.com/LCAD-UFES/carmen_lcad/blob/master/src/voice_interface/README.md#1-creating-an-account-at-google-cloud-console]] .
 
 Instale o Google Cloud Text-to-Speech e Cloud Speech:
 
