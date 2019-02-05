@@ -144,8 +144,9 @@ Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/mod
  cd ..
 
  cd ~/carmen_packages
- git clone git://github.com/OpenKinect/libfreenect.git
- cd libfreenect
+ wget https://github.com/OpenKinect/libfreenect/archive/v0.5.7.tar.gz
+ tar -xzvf v0.5.7.tar.gz
+ cd libfreenect-0.5.7
  mkdir build && cd build
  cmake ..
  cp src/libfreenect.pc ../../
