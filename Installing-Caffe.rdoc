@@ -34,7 +34,11 @@ TO DO: Checar se o --no-install-recommends é necessário.
 === Compilar a Caffe
 
 Obs: o parâmetro  DCUDA_ARCH_BIN="XX" informa a arquitetura utilizada pela GPU.
-Para saber a arquitetura da GPU, executar o deviceQuery em seu computador e procure pela linha "CUDA Capability Major/Minor version number". Não considere o ponto, ou seja, caso apareça o valor 3.0, inclua como 30 no parâmetro do cmake.
+Para saber a arquitetura da GPU:
+ cd /usr/local/cuda-9.1/samples/1_Utilities/deviceQuery
+ sudo make 
+ ./deviceQuery
+Procure pela linha "CUDA Capability Major/Minor version number". Não considere o ponto, ou seja, caso apareça o valor 3.0, inclua como 30 no parâmetro do cmake.
 
  cd $CARMEN_HOME/sharedlib/ENet/caffe-enet
  mkdir build && cd build
