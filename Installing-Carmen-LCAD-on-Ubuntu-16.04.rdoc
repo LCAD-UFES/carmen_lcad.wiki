@@ -243,18 +243,6 @@ Apague o conteúdo da pasta build para remover os arquivos de configuração, e 
  sudo make install
  cd ../..
 
-=== Instalar ZED stereo Camera 2.3.3
-((*Obs.:*)) A instalação da ZED só é obrigatório na IARA, instale apenas se for usar a câmera ZED
-
-a) baixe o arquivo .run do endereco
- https://www.stereolabs.com/developers/release/2.3/
-b) mude o atributo do arquivo para que possa ser executado
-  chmod  +x ZED_SDK_Linux_Ubuntu16_v2.3.3.run
-c) execute o arquivo e siga a instalação padrão 
- ./ZED_SDK_Linux_Ubuntu16_v2.3.3.run
-
-IMPORTANTE: O SDK da ZED só funciona com CUDA 9.1 e não com CUDA 9.0. Tensorflow só funciona com CUDA 9.0. É possível continuar a instalação da ZED mesmo com a versão incompatível, mas eu imagino que algumas funcionalidades (por exemplo, o estéreo) devem ser prejudicadas, mas fica o aviso.
-
 === Instalar GSL 
 
  cd ~/carmen_packages
@@ -474,6 +462,18 @@ Descompacte para a pasta carmen_lcad/data
 Git will store your credentials in clear text in a local file (.git-credentials) under your project directory (see below for the "home" directory)
 
 === PASSOS ADICIONAIS PARA INSTALAÇÃO DO COMPUTADOR DA IARA (NÃO TESTADOS!)
+
+=== Instalar ZED stereo Camera 2.3.3
+((*Obs.:*)) A instalação da ZED só é obrigatório na IARA, instale apenas se for usar a câmera ZED
+
+a) baixe o arquivo .run do endereco
+ https://www.stereolabs.com/developers/release/2.3/
+b) mude o atributo do arquivo para que possa ser executado
+  chmod  +x ZED_SDK_Linux_Ubuntu16_v2.3.3.run
+c) execute o arquivo e siga a instalação padrão 
+ ./ZED_SDK_Linux_Ubuntu16_v2.3.3.run
+
+IMPORTANTE: O SDK da ZED só funciona com CUDA 9.1 e não com CUDA 9.0. Tensorflow só funciona com CUDA 9.0. É possível continuar a instalação da ZED mesmo com a versão incompatível, mas eu imagino que algumas funcionalidades (por exemplo, o estéreo) devem ser prejudicadas, mas fica o aviso.
 
 a) Para configurar o OpenJAUS siga o tutorial em :
 $CARMEN_HOME/sharedlib/OpenJAUS/README_ALBERTO.txt
