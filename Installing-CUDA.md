@@ -80,6 +80,16 @@ cd  $HOME/cudnn_samples_v7/mnistCUDNN
 make clean && make
 ./mnistCUDNN
 ```
+
+Caso o seguinte erro aconteça:
+
+```
+error while loading shared libraries: libcudart.so.9.0: cannot open shared object file: No such file or directory
+Faça:
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda/lib64
+```
+
+
 Instalar outras dependências:
 ```
 sudo apt-get install libcupti-dev
