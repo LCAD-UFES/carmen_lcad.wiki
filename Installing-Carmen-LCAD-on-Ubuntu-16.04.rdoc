@@ -385,8 +385,8 @@ Edite o .bashrc (gedit ~/.bashrc) e coloque no final
 
  #CARMEN
  export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
- export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib:/usr/lib/x86_64-linux-gnu:/usr/lib/i386-linux-gnu/:/usr/lib/libkml
  export CARMEN_HOME=~/carmen_lcad
+ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib:/usr/lib/x86_64-linux-gnu:/usr/lib/i386-linux-gnu/:/usr/lib/libkml:$CARMEN_HOME/lib
  export PATH=$PATH:$CARMEN_HOME/bin
 
  #OpenJaus
