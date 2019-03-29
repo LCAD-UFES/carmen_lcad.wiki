@@ -267,6 +267,8 @@ TO DO: Checar se os passos abaixo são mesmo necessários ((*(Vinicius esta test
  sudo ln -s /usr/src/linux-headers-3.8.0-30/ /usr/src/linux
 
 === Para uso do Voice Interface
+*IMPORTANTE:* Mesmo se não for utilizar o Voice Interface é nescesária a instalação do Porcupine para que o carmen_lcad compile
+
 
  - Python3 => 3.5.2 
 
