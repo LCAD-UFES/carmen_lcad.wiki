@@ -51,7 +51,10 @@ Instalar o header e o kernel:
  sudo dpkg -i linux-headers-4.4.32-origkernel_4.4.32-origkernel-3_amd64.deb
  sudo dpkg -i linux-image-4.4.32-origkernel_4.4.32-origkernel-3_amd64.deb
 
-Reiniciar o computador e acessar o novo kernel no grub. Terá um nome com "4.4.32-origkernel" nele.
+Reiniciar o computador e acessar o novo kernel no grub:
+
+ Advanced options for Ubuntu
+ Acessar o: Ubuntu, with Linux 4.4.32-origkernel
 
 === Parte 2:
 
