@@ -1,0 +1,64 @@
+=== Download dos pacotes e scripts:
+
+Baixe os pacotes e scripts no link:
+
+Extraia o conteúdo em ~/Downloads
+
+=== Parte 1:
+
+Neste ponto será realizado um downgrade do Kernel do Ubuntu para que os headers fiquem certos.
+
+Acesse:
+ sudo gedit /etc/default/grub
+
+Mude as linhas apropriadas para ficar como abaixo:
+ #GRUB_HIDDEN_TIMEOUT=0
+ #GRUB_HIDDEN_TIMEOUT_QUIET=true
+ GRUB_TIMEOUT=7
+
+Instale as dependências do kernel Apollo:
+
+ sudo apt-get update
+ sudo apt-get install chrpath gawk texinfo libsdl1.2-dev whiptail diffstat cpio libssl-dev
+ sudo apt-get install git build-essential kernel-package fakeroot libncurses5-dev libssl-dev ccache
+
+Ao aparecer a mensagem:
+
+ A new version (/etc/kernel-img.conf.ucf-new) of configuration file /etc/kernel-img.conf is available, but the version installed currently has been locally modified. What do you want to do about modified configuration file kernel-img.conf?
+
+Selecione:
+
+ keep the local version currently installed
+
+Clone do kernel Apollo:
+
+ cd ~/Downloads && git clone https://github.com/ApolloAuto/apollo-kernel.git && cd apollo-kernel/linux
+
+Copiar o script baixado do google drive:
+
+ cp ../packsAndScripts/lcad_apollo_build.sh .
+
+Compilar o kernel original:
+
+ chmod 775 lcad_apollo_build.sh
+ sudo ./lcad_apollo_build.sh origkernel
+
+Ao aparecer uma tela de configuracao do kernel, basta apertar "esc" duas vezes.
+
+Instalar o header e o kernel:
+
+ cd .. (os .deb sao gerados na pasta apollo-kernel, e nao na apollo-kernel/linux)
+ sudo dpkg -i linux-headers-4.4.32-origkernel_4.4.32-origkernel-3_amd64.deb
+ sudo dpkg -i linux-image-4.4.32-origkernel_4.4.32-origkernel-3_amd64.deb
+
+Reiniciar o computador e acessar o novo kernel no grub. Terá um nome com "4.4.32-origkernel" nele.
+
+=== Parte 2:
+
+Agora será realizado a instalação do RT.
+
+Compilar o kernel Apollo (4.4.32). ESSE PASSO VAI GERAR NOVOS .deb:
+
+ cd ~/Downloads/apollo-kernel/linux && sudo ./lcad_apollo_build.sh lcadrt
+
+Ao aparecer uma tela de configuracao do kernel, fazer alteração no kernel conforme "To configure the IP_TABLES NAT support:" em http://www.lcad.inf.ufes.br/wiki/index.php/Criando_Kernel_RT_Ubuntu_14.04. OBS: As vezes já está pronto, basta checar se está igual.
