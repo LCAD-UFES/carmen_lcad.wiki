@@ -65,3 +65,45 @@ Compilar o kernel Apollo (4.4.32). ESSE PASSO VAI GERAR NOVOS .deb:
  cd ~/Downloads/apollo-kernel/linux && sudo ./lcad_apollo_build.sh lcadrt
 
 Ao aparecer uma tela de configuracao do kernel, fazer alteração no kernel conforme "To configure the IP_TABLES NAT support:" em http://www.lcad.inf.ufes.br/wiki/index.php/Criando_Kernel_RT_Ubuntu_14.04. OBS: As vezes já está pronto, basta checar se está igual.
+
+Instalar o header e o kernel:
+
+ cd .. (os .deb sao gerados na pasta apollo-kernel, e nao na apollo-kernel/linux)
+ sudo dpkg -i linux-image-4.4.32-apollo-1-iara-lcad_4.4.32-apollo-1-iara-lcad-5_amd64.deb
+ sudo dpkg -i linux-headers-4.4.32-apollo-1-iara-lcad_4.4.32-apollo-1-iara-lcad-5_amd64.deb
+
+Reiniciar o computador e acessar o novo kernel no grub:
+
+ Advanced options for Ubuntu
+ Acessar o: Ubuntu, with Linux 4.4.32-apollo-1-iara-lcad
+
+No terminal, digite:
+
+ sudo gedit /etc/modprobe.d/blacklist-nouveau.conf
+
+Adicione ao final do arquivo as linhas:
+
+ blacklist nouveau
+ options nouveau modeset=0
+
+Instalar o driver da NVidia pelo script do apollo:
+
+ctrl + alt + f4 no terminal
+
+ cd ~/Downloads/apollo-kernel/linux && sudo ./install-nvidia.sh
+ sudo update-initramfs -u -k 4.4.32-apollo-1-iara-lcad
+ sudo reboot
+
+Instalar o Cuda:
+ 
+ cd ~/Downloads/packsAndScripts
+ sudo sh cuda_8.0.61_375.26_linux.run (nao instalar o driver!)
+ sudo sh cuda_8.0.61.2_linux.run (isso eh um patch oficial)
+
+Testar se o Cuda funciona:
+
+ cd /usr/local/cuda-8.0/samples/1_Utilities/deviceQuery
+ sudo make
+ ./deviceQuery
+
+Caso o Cuda tenha funcionado, todo o procedimento foi feito com sucesso e o kernel deve funcionar.
