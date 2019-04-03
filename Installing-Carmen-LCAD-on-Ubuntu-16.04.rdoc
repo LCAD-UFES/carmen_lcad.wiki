@@ -59,11 +59,13 @@ OBS: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as i
 === IMPORTANTE: A INSTALAÇÃO DOS PACOTES ABAIXO PODEM SEGUIR SEU CRITÉRIO DE ORGANIZAÇÃO DE DIRETÓRIOS NO SEU LINUX! POR EXEMPLO, O LOCAL MAIS COMUM É O /usr/local/ PARA PACOTES DE BIBLIOTECAS. JÁ PARA POROGRAMAS COMO O ECLIPSE O MAIS COMUM É o diretório /opt/ DE FORMA QUE ESSES PACOTES FICARÃO DISPONÍVEIS PARA TODOS OS USUÁRIOS DA MÁQUINA (PARA ACESSAR AS PASTAS DE INSTALAÇÃO, POIS QUANDO O PACOTE É INSTALADO A MAIORIA JÁ É INSTALADA PARA TODOS OS USÚARIOS) 
 === SE VOCÊ PREFERIR UM OUTRO MODELO QUE SUGERIMOS É CRIAR UMA PASTA NA SUA HOME COM NOME carmen_packages PARA CENTRALIZAR E SEPARAR ESSES PACOTES.
 
-=== ESSA INSTALAÇÃO SEGUIRÁ O MODELO DE INSTALAÇÃO no ~/carmen_packages LEMBRE-SE DE APAGAR AS PASTAS COMPACTADAS (tar.gz etc) APÓS TERMINAR AS INSTALAÇÕES
+=== ABAIXO DE CADA PASSO DE INSTALACAO HAVERA UMA BLOCO DE "Comandos acima em uma linha". ESSA OPCAO JUNTA TODOS OS COMANDOS DO PASSO EM UMA UNICA LINHA DE CODIGO. SE VOCE AINDA NAO INSTALOU O CARMEN MAIS DE 5 VEZES, NAO USE ESSA OPCAO
+
+=== ESSA INSTALAÇÃO SEGUIRÁ O MODELO DE INSTALAÇÃO no ~/packages_carmen LEMBRE-SE DE APAGAR AS PASTAS COMPACTADAS (tar.gz etc) APÓS TERMINAR AS INSTALAÇÕES
 
 === Instalar OpenCV 3.1: 
 
- cd ~/carmen_packages
+ cd ~/packages_carmen
  wget https://github.com/opencv/opencv/archive/3.1.0.tar.gz -O opencv_3.1.0.tar.gz
  tar -zxvf opencv_3.1.0.tar.gz
  cd opencv_3.1.0/
@@ -72,6 +74,7 @@ OBS: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as i
  cmake -D BUILD_TIFF=ON -D WITH_CUDA=OFF -D ENABLE_AVX=OFF -D WITH_OPENGL=OFF -D WITH_OPENCL=OFF -D WITH_IPP=OFF -D  WITH_TBB=ON -D WITH_EIGEN=OFF -D WITH_V4L=OFF -D WITH_VTK=OFF -D BUILD_TESTS=OFF -D  BUILD_PERF_TESTS=OFF -D CMAKE_BUILD_TYPE=RELEASE ..
  make -j8
  sudo make install
+ cd ../..
 
 Comandos acima em uma linha:
 
@@ -86,7 +89,6 @@ NA compilação pode aparecer o erro de "Hdf5 nÃo encontrado", para resolver, e
 
 === Instalar bullet, FANN e Kvaser SDK
 
-  cd ~/carmen_packages
   wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/bullet/bullet-2.78-r2387.tgz
   wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz
   wget "https://www.kvaser.com/downloads-kvaser/?utm_source=software&utm_ean=7330130980754&utm_status=V5.22.392" -O linuxcan.tar.gz
