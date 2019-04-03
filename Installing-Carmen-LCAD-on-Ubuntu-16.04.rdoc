@@ -301,10 +301,6 @@ Vá para a pasta carmen_lcad/ubuntu_packages e execute os comandos abaixo:
  sudo dpkg -i imlib_1.9.15-20_amd64.deb 
  sudo dpkg -i imlib-devel_1.9.15-20_amd64.deb
 
-Comandos acima em uma linha:
-
- cd ~/carmen_lcad/ubuntu_packages sudo dpkg -i imlib_1.9.15-20_amd64.deb && sudo dpkg -i imlib-devel_1.9.15-20_amd64.deb
-
 TO DO: Checar se os passos abaixo são mesmo necessários ((*(Vinicius esta testando)*)).
 
  sudo ln -s /usr/lib64/libgdk_imlib.so.1.9.15 /usr/lib64/libgdk_imlib.a
