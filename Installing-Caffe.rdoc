@@ -23,12 +23,16 @@ TO DO: Checar se o --no-install-recommends é necessário.
  python-pip libgflags-dev libgoogle-glog-dev liblmdb-dev
 
 === Instalar o OpenBLAS 
- cd ~/carmen_packages
+ cd ~/packages_carmen
  wget "https://sourceforge.net/projects/openblas/files/v0.3.0/OpenBLAS%200.3.0%20version.tar.gz/download" -O openblas-0.3.0.tar.gz
  tar -vzxf openblas-0.3.0.tar.gz
  cd xianyi-OpenBLAS-939452e/
  make
  sudo make install
+
+Comandos em uma linha:
+
+ cd ~/packages_carmen &&  wget "https://sourceforge.net/projects/openblas/files/v0.3.0/OpenBLAS%200.3.0%20version.tar.gz/download" -O openblas-0.3.0.tar.gz && tar -vzxf openblas-0.3.0.tar.gz && cd xianyi-OpenBLAS-939452e/ && make && sudo make install
 
 
 === Compilar a Caffe
@@ -38,13 +42,17 @@ Para saber a arquitetura da GPU:
  cd /usr/local/cuda-9.1/samples/1_Utilities/deviceQuery
  sudo make 
  ./deviceQuery
-Procure pela linha "CUDA Capability Major/Minor version number". Não considere o ponto, ou seja, caso apareça o valor 3.0, inclua como 30 no parâmetro do cmake.
+Procure pela linha "CUDA Capability Major/Minor version number". Não considere o ponto, ou seja, caso apareça o valor 3.0, inclua como 30 no parâmetro do "-DCUDA_ARCH_BIN" cmake.
 
  cd $CARMEN_HOME/sharedlib/ENet/caffe-enet
  mkdir build && cd build
  cmake -DBLAS=open -DCUDA_ARCH_NAME=Manual -DCUDA_ARCH_BIN="50" -DCUDA_ARCH_PTX="" .. 
  make all -j 20 
  make pycaffe
+
+Comandos em uma linha:
+
+ cd $CARMEN_HOME/sharedlib/ENet/caffe-enet && mkdir build && cd build && cmake -DBLAS=open -DCUDA_ARCH_NAME=Manual -DCUDA_ARCH_BIN="61" -DCUDA_ARCH_PTX="" .. && make all -j 20 && make pycaffe
 
 Observação: Caso o seguinte erro aconteça: 
 
@@ -83,7 +91,7 @@ Apague o conteúdo da pasta build para remover os arquivos de configuração, e 
  export GLOG_minloglevel=1
 
 === Verificar se existe a pasta/arquivo:
-  $CAFFE_ENET_HOME/include/caffe/proto/caffe.pb.h 
+ ls $CAFFE_ENET_HOME/include/caffe/proto/caffe.pb.h 
 
 se nao existir, siga os passos abaixo.
 
@@ -91,3 +99,7 @@ se nao existir, siga os passos abaixo.
  protoc src/caffe/proto/caffe.proto --cpp_out=.
  mkdir include/caffe/proto
  mv src/caffe/proto/caffe.pb.h include/caffe/proto/
+
+Comandos em uma linha:
+
+ cd $CAFFE_ENET_HOME && protoc src/caffe/proto/caffe.proto --cpp_out=. && mkdir include/caffe/proto && mv src/caffe/proto/caffe.pb.h include/caffe/proto/
