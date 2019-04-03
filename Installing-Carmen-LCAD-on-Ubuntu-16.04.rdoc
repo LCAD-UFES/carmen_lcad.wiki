@@ -282,7 +282,6 @@ Apague o conteúdo da pasta build para remover os arquivos de configuração, e 
 
 === Instalar GSL 
 
- cd ~/carmen_packages
  wget ftp://ftp.gnu.org/gnu/gsl/gsl-2.4.tar.gz
  tar -zxvf gsl-*.*.tar.gz
  cd gsl-2.4
@@ -293,7 +292,7 @@ Apague o conteúdo da pasta build para remover os arquivos de configuração, e 
 
 Comandos acima em uma linha:
 
- cd ~/carmen_packages && wget ftp://ftp.gnu.org/gnu/gsl/gsl-2.4.tar.gz && tar -zxvf gsl-*.*.tar.gz && cd gsl-2.4 && ./configure && make && sudo make install && cd ..
+ wget ftp://ftp.gnu.org/gnu/gsl/gsl-2.4.tar.gz && tar -zxvf gsl-*.*.tar.gz && cd gsl-2.4 && ./configure && make && sudo make install && cd ..
 
 === Instalar IMLIB
 
