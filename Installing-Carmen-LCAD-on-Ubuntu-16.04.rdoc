@@ -198,6 +198,10 @@ Fica a seu critério usar o /usr/local ou o ~/carmen_packages para instalar essa
  sudo cmake ../ -DBUILD_CSPARSE=ON -DG2O_BUILD_DEPRECATED_TYPES=ON -DG2O_BUILD_LINKED_APPS=ON -DG2O_BUILD_EXAMPLES=OFF
  sudo make
  sudo make install
+
+Comandos acima em uma linha:
+
+ sudo apt-get install cmake libsuitesparse-dev libqt4-dev qt4-qmake && cd /usr/local/ &&  sudo git clone https://github.com/LCAD-UFES/g2o.git && sudo mkdir /usr/local/g2o/trunk/build && cd /usr/local/g2o/trunk/build/ && sudo cmake ../ -DBUILD_CSPARSE=ON -DG2O_BUILD_DEPRECATED_TYPES=ON -DG2O_BUILD_LINKED_APPS=ON -DG2O_BUILD_EXAMPLES=OFF && sudo make && sudo make install
 --------------------------------------------------------------------------------------------------------------
 ----MODELO DE INSTALAÇÃO PARA VERSÃO NOVA do g2o (Ainda não funciona com o HyperGraphSclam (fazer mapa))------
 
@@ -220,7 +224,7 @@ PULE esses passos ABAIXO - está em testes!
 
 === Instalar dlib: 
 
- cd ~/carmen_packages
+ cd ~/packages_carmen
  git clone https://github.com/davisking/dlib.git
  cd dlib/
  mkdir build && cd build
@@ -229,9 +233,12 @@ PULE esses passos ABAIXO - está em testes!
  sudo make install
  cd ../..
 
+Comandos acima em uma linha:
+
+ cd ~/packages_carmen && git clone https://github.com/davisking/dlib.git && cd dlib/ && mkdir build && cd build && cmake .. && make -j 8 && sudo make install && cd ../..
+
 === Instalar libwnn: 
 
- cd ~/carmen_packages
  git clone http://github.com/filipemtz/libwnn
  cd libwnn
  mkdir build && cd build
@@ -239,6 +246,11 @@ PULE esses passos ABAIXO - está em testes!
  make -j 8
  sudo make install
  cd ../..
+
+Comandos acima em uma linha:
+
+ git clone http://github.com/filipemtz/libwnn && cd libwnn && mkdir build && cd build && cmake .. && make -j 8 && sudo make install && cd ../..
+
 
 Observação: Caso o seguinte erro aconteça: 
 
@@ -279,12 +291,20 @@ Apague o conteúdo da pasta build para remover os arquivos de configuração, e 
  sudo make install
  cd ..
 
+Comandos acima em uma linha:
+
+ cd ~/carmen_packages && wget ftp://ftp.gnu.org/gnu/gsl/gsl-2.4.tar.gz && tar -zxvf gsl-*.*.tar.gz && cd gsl-2.4 && ./configure && make && sudo make install && cd ..
+
 === Instalar IMLIB
 
 Vá para a pasta carmen_lcad/ubuntu_packages e execute os comandos abaixo: 
 
  sudo dpkg -i imlib_1.9.15-20_amd64.deb 
  sudo dpkg -i imlib-devel_1.9.15-20_amd64.deb
+
+Comandos acima em uma linha:
+
+ cd ~/carmen_lcad/ubuntu_packages sudo dpkg -i imlib_1.9.15-20_amd64.deb && sudo dpkg -i imlib-devel_1.9.15-20_amd64.deb
 
 TO DO: Checar se os passos abaixo são mesmo necessários ((*(Vinicius esta testando)*)).
 
