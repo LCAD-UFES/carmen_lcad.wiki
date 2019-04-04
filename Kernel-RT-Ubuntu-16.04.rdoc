@@ -106,4 +106,4 @@ Testar se o Cuda funciona:
  sudo make
  ./deviceQuery
 
-Caso o Cuda tenha funcionado, todo o procedimento foi feito com sucesso e o kernel deve funcionar.
+Caso o Cuda tenha funcionado, todo o procedimento foi feito com sucesso e o kernel deve funcionar. Lembre-se de instalar o CuDNN: https://github.com/LCAD-UFES/carmen_lcad/wiki/Kernel-RT-Ubuntu-16.04
