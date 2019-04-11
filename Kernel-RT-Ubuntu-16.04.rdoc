@@ -2,6 +2,8 @@
 
 Baixe os pacotes e scripts no link:
 
+https://drive.google.com/open?id=1ZS71toIMvlwRZzu3vCm1tblSJBqScPwp
+
 Extraia o conteúdo em ~/Downloads
 
 === Parte 1:
