@@ -38,7 +38,7 @@ Clone do kernel Apollo:
 
 Copiar o script baixado do google drive:
 
- cp ../packsAndScripts/lcad_apollo_build.sh .
+ cp ../KernelRT_Ubuntu_16/lcad_apollo_build.sh .
 
 Compilar o kernel original:
 
