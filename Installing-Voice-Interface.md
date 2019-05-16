@@ -1,3 +1,4 @@
+
 === Para uso do Voice Interface
 *IMPORTANTE:* Mesmo se não for utilizar o Voice Interface é nescesária a instalação do Porcupine para que o carmen_lcad compile
 
