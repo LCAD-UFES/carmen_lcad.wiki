@@ -1,7 +1,9 @@
-=== Para uso do Voice Interface
+## Para uso do Voice Interface
 *IMPORTANTE:* Mesmo se não for utilizar o Voice Interface é nescesária a instalação do Porcupine para que o carmen_lcad compile
 
- - Python3 => 3.5.2 
+```sh
+ - Python3 => 3.5.2
+```
 
 Crie sua conta Google Cloud Console (necessário uma conta Google):
 * Select or create a GCP project name: voice_interface. [[Go to the Manage Page Resources|https://console.cloud.google.com/cloud-resource-manager?_ga=2.159473469.-1617484999.1535991245]]
