@@ -325,6 +325,8 @@ TO DO: Checar se os passos abaixo são mesmo necessários ((*(Vinicius esta test
 * Caso deseje utilizar a interface de voz, siga o link de instalação em:
 https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Voice-Interface
 
+** Será necessário uma conta Google Cloud Console com a opção de crédito habilitada.
+
 === Preparação para instalação da MAE e do CARMEN
 
 Edite o .bashrc (gedit ~/.bashrc) e coloque no final
