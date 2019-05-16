@@ -44,7 +44,7 @@ Instale o Google Cloud Text-to-Speech e Cloud Speech:
  pip3 install --upgrade google-cloud-speech
  pip3 install pyaudio
 ```
-Instale o Porcupine:
+Caso ainda não tenha instalado, Instale o Porcupine:
 
 ```sh
  cd carmen_packages
