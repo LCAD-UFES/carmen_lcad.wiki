@@ -349,6 +349,10 @@ Edite o .bashrc (gedit ~/.bashrc) e coloque no final
  export DARKNET_HOME=$CARMEN_HOME/sharedlib/darknet
  export LD_LIBRARY_PATH=$DARKNET_HOME/lib:$LD_LIBRARY_PATH
 
+ #Darknet2
+ export DARKNET2_HOME=$CARMEN_HOME/sharedlib/darknet2
+ export LD_LIBRARY_PATH=$DARKNET2_HOME/lib:$LD_LIBRARY_PATH
+
  #CUDA
  export PATH=$PATH:/usr/local/cuda/bin
  export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda/lib64
