@@ -57,7 +57,7 @@ OBS: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as i
 === Para instalação do Eclipse, siga os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Eclipse.
 
 === IMPORTANTE: A INSTALAÇÃO DOS PACOTES ABAIXO PODEM SEGUIR SEU CRITÉRIO DE ORGANIZAÇÃO DE DIRETÓRIOS NO SEU LINUX! POR EXEMPLO, O LOCAL MAIS COMUM É O /usr/local/ PARA PACOTES DE BIBLIOTECAS. JÁ PARA POROGRAMAS COMO O ECLIPSE O MAIS COMUM É o diretório /opt/ DE FORMA QUE ESSES PACOTES FICARÃO DISPONÍVEIS PARA TODOS OS USUÁRIOS DA MÁQUINA (PARA ACESSAR AS PASTAS DE INSTALAÇÃO, POIS QUANDO O PACOTE É INSTALADO A MAIORIA JÁ É INSTALADA PARA TODOS OS USÚARIOS) 
-=== SE VOCÊ PREFERIR UM OUTRO MODELO QUE SUGERIMOS É CRIAR UMA PASTA NA SUA HOME COM NOME carmen_packages PARA CENTRALIZAR E SEPARAR ESSES PACOTES.
+=== SE VOCÊ PREFERIR UM OUTRO MODELO QUE SUGERIMOS É CRIAR UMA PASTA NA SUA HOME COM NOME packages_carmen PARA CENTRALIZAR E SEPARAR ESSES PACOTES.
 
 === ABAIXO DE CADA PASSO DE INSTALACAO HAVERA UMA BLOCO DE "Comandos acima em uma linha". ESSA OPCAO JUNTA TODOS OS COMANDOS DO PASSO EM UMA UNICA LINHA DE CODIGO. SE VOCE AINDA NAO INSTALOU O CARMEN MAIS DE 5 VEZES, NAO USE ESSA OPCAO
 
@@ -189,7 +189,7 @@ Para testar Execute:
 === Instalar biblioteca G2O (LEIA ATENTAMENTE!):
 Dica: Reinicie a máquina antes, é uma instalação demorada e com chances de travar a máquina.
 
-Fica a seu critério usar o /usr/local ou o ~/carmen_packages para instalar essa lib
+Fica a seu critério usar o /usr/local ou o ~/packages_carmen para instalar essa lib
  sudo apt-get install cmake libsuitesparse-dev libqt4-dev qt4-qmake
  cd /usr/local/
  sudo git clone https://github.com/LCAD-UFES/g2o.git
@@ -207,7 +207,7 @@ Comandos acima em uma linha:
 
 PULE esses passos ABAIXO - está em testes!
 
- cd ~/carmen_packages
+ cd ~/packages_carmen
  wget https://github.com/RainerKuemmerle/g2o/archive/20170730_git.tar.gz -O g2o_20170730.tar.gz
  tar -zxvf g2o_20170730.tar.gz
  cd g2o-20170730_git
@@ -275,7 +275,7 @@ Apague o conteúdo da pasta build para remover os arquivos de configuração, e 
 
  rm -rf libwnn/build/*
  cd libwnn/build
- cmake -D OpenCV_DIR=~/carmen_packages/opencv-3.1.0/build/ ..
+ cmake -D OpenCV_DIR=~/packages_carmen/opencv-3.1.0/build/ ..
  make -j 8
  sudo make install
  cd ../..
@@ -309,7 +309,7 @@ TO DO: Checar se os passos abaixo são mesmo necessários ((*(Vinicius esta test
 === Instalar Porcupine:
 
 ```sh
- cd carmen_packages
+ cd packages_carmen
  git clone https://github.com/Picovoice/Porcupine.git
  cd Porcupine
  tools/optimizer/linux/x86_64/pv_porcupine_optimizer -r resources/ -p linux -o . -w "ok e ara"
@@ -363,7 +363,7 @@ Edite o .bashrc (gedit ~/.bashrc) e coloque no final
  export PYTHONPATH=:$CARMEN_HOME/src/voice_interface
  export SYSTEM=linux
  export MACHINE=x86_64
- export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$CARMEN_HOME/carmen_packages/Porcupine/lib/linux/x86_64
+ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$CARMEN_HOME/packages_carmen/Porcupine/lib/linux/x86_64
 
 Atualize as variáveis de ambiente em todos os terminais executando o comando "bash".
 
@@ -414,8 +414,8 @@ Descompacte para a pasta carmen_lcad/data
   git config credential.helper store
 Git will store your credentials in clear text in a local file (.git-credentials) under your project directory (see below for the "home" directory)
 
-=== Somente para instalação na IARA
-Caso a instalação do Carmen esteja sendo feita no computador da IARA, acesse {Passos adicionais para instalação no computador da IARA}[https://github.com/LCAD-UFES/carmen_lcad/wiki/Passos-adicionais-para-instala%C3%A7%C3%A3o-no-computador-da-IARA].
-
 === Teste a instalação
 Para testar se a instalação foi bem sucedida, execute o Carmen seguindo os passos no vídeo {First execution of Carmen software}[https://youtu.be/n9A-i4MZfXo].
+
+=== Somente para instalação na IARA
+Caso a instalação do Carmen esteja sendo feita no computador da IARA, acesse {Passos adicionais para instalação no computador da IARA}[https://github.com/LCAD-UFES/carmen_lcad/wiki/Passos-adicionais-para-instala%C3%A7%C3%A3o-no-computador-da-IARA].
