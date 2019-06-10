@@ -415,4 +415,7 @@ Descompacte para a pasta carmen_lcad/data
 Git will store your credentials in clear text in a local file (.git-credentials) under your project directory (see below for the "home" directory)
 
 === Somente para instalação na IARA
-Caso a instalação do Carmen esteja sendo feita no computador da IARA, acesse {Passos adicionais para instalação no computador da IARA}[https://github.com/LCAD-UFES/carmen_lcad/wiki/Passos-adicionais-para-instala%C3%A7%C3%A3o-no-computador-da-IARA]
+Caso a instalação do Carmen esteja sendo feita no computador da IARA, acesse {Passos adicionais para instalação no computador da IARA}[https://github.com/LCAD-UFES/carmen_lcad/wiki/Passos-adicionais-para-instala%C3%A7%C3%A3o-no-computador-da-IARA].
+
+=== Teste a instalação
+Para testar se a instalação foi bem sucedida, execute o Carmen seguindo os passos no vídeo {First execution of Carmen software}[https://youtu.be/n9A-i4MZfXo]
