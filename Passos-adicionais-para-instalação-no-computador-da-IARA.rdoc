@@ -17,6 +17,21 @@ b) Para que o GPS e o XSENS sejam configurados automaticamente ao serem conectad
  cd $CARMEN_HOME/data
  sudo cp 99-usb-serial.rules /etc/udev/rules.d/
 
+Para que a porta serial nao enfileire mensagens do Xsens, siga os passos abaixo:
+```bash
+ $ sudo apt-get update
+ $ sudo apt install setserial
+```
+
+Com o xsens conectado, execute:
+```bash
+ $ sudo usermod -a -G dialout pi
+ $ setserial /dev/ttyUSB0 low_latency 
+```
+Para tornar o comando setserial permanente, adicione ele ao /etc/rc.local .
+Para isso, inclua a linha "setserial /dev/ttyUSB0 low_latency" no fim do arquivo /etc/rc.local uma linha antes do "exit 0".
+Após um sudo reboot, tudo estará pronto para uso.
+
 c) Ajustes na rede para o GPS Trimble
 Para conectar o novo GPS Trimble é necessário uma conexão com a Internet dentro da IARA. Optamos por usar um iPhone com conexão 3G.
 Para o iPhone funcionar no Ubuntu 12.04 é necessário um tanto de coisas... Perdemos o histórico mas dá para achar na Internet (Google iPhone 4S ubuntu 12.04 mount). Precisa instalar uns pacotes (apt-get install ...). Se você tiver sucesso, vai ser possível usar o iPhone como Personal Hotspot, ou seja, usar a Internet de dentro da IARA.
