@@ -64,7 +64,7 @@ Para permitir rodar comandos remotamente no Raspberry Pi siga os passos descrito
 ```
 Pronto!
 
-### Ajustes para o Raspberry do volante
+### Ajustes para o Raspberry do volante (apenas se estiver reinstalando o RaspBerry do volante. Nao eh necessario ao reinstalar o HD da IARA)
 
 **Prevenir que entre em modo de espera, proteção de tela ou desabilite o monitor**
  
