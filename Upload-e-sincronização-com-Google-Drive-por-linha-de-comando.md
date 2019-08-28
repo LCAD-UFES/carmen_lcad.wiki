@@ -1,18 +1,23 @@
 Esse procedimento é voltado para casos em que se queira fazer upload ou sincronização de pastas muito grandes para o Google Drive do LCAD, especialmente a partir de máquinas sem interface gráfica, como foi feito por exemplo com os logs existentes na máquina LCAD10.
 
-### Habilitação da API do Google Drive
+### Obtenção de client_id da API do Google Drive
 
 Obs: Esse procedimento já foi efetuado para a conta logs@lcad.inf.ufes.br. Se você tem acesso a essa conta, pule para a seção seguinte.
 
-Para ter acesso a taxas de transferência para o drive com limites elevados, foi necessário ativar a API do Google Drive associada diretamente à conta do LCAD. 
+Se não tiver acesso à conta citada, crie sua própria client_id seguindo estes passos:
 
-### Obtenção das credenciais
+- Acesse [console.developers.google.com](https://console.developers.google.com) e faça login com alguma conta do Google sob seu controle (não precisa ser a mesma do Drive ao qual será feito o upload).
+- No canto superior esquerdo, clique em "Selecione um projeto" e em seguida "Novo Projeto". Crie um projeto com o nome que preferir.
+- Na parte superior da tela que surgirá, clique em Ativar APIs e Serviços. Desça um pouco a tela para encontrar Google Drive API e clique nela. Em seguida clique em Ativar.
+- No menu que estará à esquerda clique em Credenciais, e em seguida na opção "Configurar Tela de Consentimento". Em seguida preencha somente o campo "Nome do aplicativo", com um nome qualquer, desça até o fim e clique em Salvar.
+- Na nova tela clique em "Criar credenciais" e selecione "ID do cliente OAuth". Marque a opção "Outro" e dê um nome qualquer (pode ser o mesmo do aplicativo). Clique em Criar.
+- Serão exibidos o ID de cliente (client ID) e a chave secreta (client secret). Salve essas informações, pois serão necessárias na configuração do RClone. (Pule a seção abaixo e vá para **Instalação do RClone**)
 
-Caso tenha acesso à conta logs@lcad.inf.ufes.br, siga esses passos para obter as credenciais do projeto já criado.
+### Obtenção das credenciais (caso tenha acesso à conta logs@lcad.inf.ufes.br)
 
-Acesse [console.developers.google.com](https://console.developers.google.com) e faça login com a conta.  Clique em "Selecione um projeto" no canto superior esquerdo e escolha "Drive Uploader". Em seguida, no menu que estará à esquerda, clique em Credenciais. Clique no ícone mais à direita na tela seguinte, que diz "Fazer o download do JSON". Esse arquivo será necessário mais à frente.
+Acesse [console.developers.google.com](https://console.developers.google.com) e faça login com a conta.  Clique em "Selecione um projeto" no canto superior esquerdo e escolha "Drive Uploader". Em seguida, no menu que estará à esquerda, clique em Credenciais. Clique no ícone mais à direita na tela seguinte, que diz "Fazer o download do JSON". Nesse arquivo se encontram os valores de "client_id" e "client_secret" necessários na etapa seguinte.
 
-### Instalação do Rclone
+### Instalação do RClone
 
 Caso ainda não esteja instalado, instalar na máquina o Rclone com o seguinte comando:
 ```
