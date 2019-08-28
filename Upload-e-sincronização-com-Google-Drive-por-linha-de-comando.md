@@ -1,4 +1,4 @@
-Esse procedimento é voltado para casos em que se queira fazer upload ou sincronização de pastas muito grandes para o Google Drive do LCAD, especialmente a partir de máquinas sem interface gráfica, como foi feito por exemplo com os logs existentes na máquina LCAD10.
+Esse procedimento é voltado para casos em que se queira fazer upload ou sincronização de pastas muito grandes para o Google Drive do LCAD, especialmente a partir de máquinas sem interface gráfica, como foi feito com os logs existentes na máquina LCAD 10.
 
 ### Obtenção de client_id da API do Google Drive
 
@@ -15,7 +15,10 @@ Se não tiver acesso à conta citada, crie sua própria client_id seguindo estes
 
 ### Obtenção das credenciais (caso tenha acesso à conta logs@lcad.inf.ufes.br)
 
-Acesse [console.developers.google.com](https://console.developers.google.com) e faça login com a conta.  Clique em "Selecione um projeto" no canto superior esquerdo e escolha "Drive Uploader". Em seguida, no menu que estará à esquerda, clique em Credenciais. Clique no ícone mais à direita na tela seguinte, que diz "Fazer o download do JSON". Nesse arquivo se encontram os valores de "client_id" e "client_secret" necessários na etapa seguinte.
+- Acesse [console.developers.google.com](https://console.developers.google.com) e faça login com a conta
+- Clique em "Selecione um projeto" no canto superior esquerdo e escolha "Drive Uploader".
+- No menu que estará à esquerda, clique em Credenciais.
+- Clique em "Drive Uploader". Na tela seguinte se encontram os valores de ID do cliente (client ID) e chave secreta do cliente (client secret), que serão necessários na etapa seguinte.
 
 ### Instalação do RClone
 
@@ -27,7 +30,7 @@ Em seguida, para a configuração inicial:
 ```
 rclone config
 ```
-Preencha as opções seguintes como abaixo:
+Preencha as opções seguintes como abaixo (substitua o que estiver entre asteriscos pelos valores corretos):
 ```
 No remotes found - make a new one
 n) New remote
@@ -36,8 +39,8 @@ q) Quit config
 n/s/q> n
 name> *escolha o nome que quiser (exemplo "logs-drive")*
 Storage> drive
-client_id> *obtido do arquivo JSON*
-client_secret> *obtido do arquivo JSON*
+client_id> *obtido na seção anterior*
+client_secret> *obtido na seção anterior*
 scope> 1
 root_folder_id>
 service_account_file>
