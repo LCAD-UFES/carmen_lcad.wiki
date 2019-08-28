@@ -10,7 +10,7 @@ Para ter acesso a taxas de transferência para o drive com limites elevados, foi
 
 Caso tenha acesso à conta logs@lcad.inf.ufes.br, siga esses passos para obter as credenciais do projeto já criado.
 
-Acesse {essa página}[console.developers.google.com] e faça login com a conta.  Clique em "Selecione um projeto" no canto superior esquerdo e escolha "Drive Uploader". Em seguida, no menu que estará à esquerda, clique em Credenciais. Clique no ícone mais à direita na tela seguinte, que diz "Fazer o download do JSON". Esse arquivo será necessário mais à frente.
+Acesse [console.developers.google.com](https://console.developers.google.com) e faça login com a conta.  Clique em "Selecione um projeto" no canto superior esquerdo e escolha "Drive Uploader". Em seguida, no menu que estará à esquerda, clique em Credenciais. Clique no ícone mais à direita na tela seguinte, que diz "Fazer o download do JSON". Esse arquivo será necessário mais à frente.
 
 ### Instalação do Rclone
 
@@ -22,7 +22,7 @@ Em seguida, para a configuração inicial:
 ```
 rclone config
 ```
-Preencha as opções seguintes da seguinte forma:
+Preencha as opções seguintes como abaixo:
 ```
 No remotes found - make a new one
 n) New remote
@@ -65,3 +65,17 @@ s) Set configuration password
 q) Quit config
 e/n/d/r/c/s/q> q
 ```
+
+### Utilização
+
+A função que se pretende dar a essa ferramenta se resume em boa parte a um só comando. 
+```
+rclone sync source:path dest:path [flags]
+```
+"dest" se refere ao nome dado ao remote na configuração inicial. Caso o caminho "dest:path" fornecido seja uma pasta que não existe no drive, será criada uma pasta com aquele nome. Se for uma pasta já existente, ela será sincronizada com a local (útil caso tenham ocorrido modificações ou se o upload inicial tiver sido interrompido).
+
+Exemplo de uso:
+```
+rclone sync /dados/all_logs logs-drive:all_logs --progress
+```
+
