@@ -153,7 +153,7 @@ Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/mod
 
 Comandos acima em uma linha:
 
- wget https://github.com/PointCloudLibrary/pcl/archive/pcl-1.8.0.tar.gz && tar -xf pcl-1.8.0.tar.gz && cd pcl-pcl-1.8.0 && mkdir build && cd build cmake .. && make && sudo make install && cd ../..
+ wget https://github.com/PointCloudLibrary/pcl/archive/pcl-1.8.0.tar.gz && tar -xf pcl-1.8.0.tar.gz && cd pcl-pcl-1.8.0 && mkdir build && cd build && cmake .. && make && sudo make install && cd ../..
 
 === Instalar bibliotecas para usar KINECT
 
