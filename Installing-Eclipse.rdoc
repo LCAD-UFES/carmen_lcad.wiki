@@ -7,17 +7,21 @@
 
 ((*Obs.3:*)) Check if this is the newer "Java stable" available, if it isn't, install the newer and update this tutorial. 
 
- sudo add-apt-repository ppa:webupd8team/java
- sudo apt-get update && sudo apt-get install oracle-java8-installer
- update-alternatives --display java
+ sudo add-apt-repository ppa:linuxuprising/java
+ sudo apt update && sudo apt install oracle-java11-installer
+
+To set the JAVA_HOME environment variable, first, you need to find out the Java installation paths using the update-alternatives command:
+ sudo update-alternatives --config java
+In our case, the installation path is:
+ /usr/lib/jvm/java-11-openjdk-amd64/bin/java
 
 Edit the file /etc/environment:
 
  sudo gedit /etc/environment
 
-Add to the end of the file:
+Add to the end of the file (according to the path returned by the update-alternatives command above):
 
- JAVA_HOME=/usr/lib/jvm/java-8-oracle
+ JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
 
 === Install Eclipse
 
