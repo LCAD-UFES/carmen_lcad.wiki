@@ -308,8 +308,8 @@ TO DO: Checar se os passos abaixo são mesmo necessários ((*(Vinicius esta test
  sudo ln -s /usr/lib64/libgdk_imlib.so.1.9.15 /usr/lib64/libgdk_imlib.a
  sudo ln -s /usr/src/linux-headers-3.8.0-30/ /usr/src/linux
 
-=== Instalar Porcupine:
-
+=== Instalar Porcupine -(pular)
+Este passo esta desativado. O github do Porcupine foi atualizado e não consta mais o modo de instalação descrito
 ```sh
  cd packages_carmen
  git clone https://github.com/Picovoice/Porcupine.git
