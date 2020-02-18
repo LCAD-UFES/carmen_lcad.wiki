@@ -362,10 +362,13 @@ Edite o .bashrc (gedit ~/.bashrc) e coloque no final
 
  #Voice Interface
  export GOOGLE_APPLICATION_CREDENTIALS=~/credentials/voice_interface_credentials.json
- export PYTHONPATH=:$CARMEN_HOME/src/voice_interface
+ export PYTHONPATH=$PYTHONPATH:$CARMEN_HOME/src/voice_interface
  export SYSTEM=linux
  export MACHINE=x86_64
  export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$CARMEN_HOME/packages_carmen/Porcupine/lib/linux/x86_64
+
+ #NOD_Tracker - sempre por ultimo
+ export PYTHONPATH=$CARMEN_HOME/src/neural_object_detector3/pedestrian_tracker:$PYTHONPATH
 
 Atualize as variáveis de ambiente em todos os terminais executando o comando "bash".
 
