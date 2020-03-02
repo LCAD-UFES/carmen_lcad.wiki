@@ -50,7 +50,7 @@ The install process may take some time. Please wait until it is complete.
 
 # Using the Scanner
 
-* Install gscan2pdf
+* Install gscan2pdf or use Simple Scanner
 
 `sudo apt install gscan2pdf`
 
