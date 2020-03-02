@@ -51,5 +51,7 @@ The install process may take some time. Please wait until it is complete.
 # Using the Scanner
 
 * Install gscan2pdf
+
 `sudo apt install gscan2pdf`
 
+* Open gscan2pdf and use the Scanner
