@@ -25,7 +25,7 @@ e.g. cd Downloads
 
 Command: gunzip linux-brprinter-installer-*.*.*-*.gz
 
-e.g. gunzip linux-brprinter-installer-2.2.1-1.gz
+e.g. `gunzip linux-brprinter-installer-2.2.1-1.gz`
 
 * Step5. Get superuser authorization with the "su" command or "sudo su" command.
 
@@ -33,7 +33,7 @@ e.g. gunzip linux-brprinter-installer-2.2.1-1.gz
 
 Command: bash linux-brprinter-installer-*.*.*-* Brother machine name
 
-e.g. bash linux-brprinter-installer-2.2.1-1 MFCL2700DW
+e.g. `bash linux-brprinter-installer-2.2.1-1 MFCL2700DW`
 
 * Step7. The driver installation will start. Follow the installation screen directions.
  
@@ -47,3 +47,9 @@ e.g. bash linux-brprinter-installer-2.2.1-1 MFCL2700DW
 The install process may take some time. Please wait until it is complete.
 
 * The IP Address for this printer is: **10.9.8.189**
+
+# Using the Scanner
+
+* Install gscan2pdf
+`sudo apt install gscan2pdf`
+
