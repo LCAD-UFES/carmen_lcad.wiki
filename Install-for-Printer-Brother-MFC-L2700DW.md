@@ -39,11 +39,11 @@ e.g. `bash linux-brprinter-installer-2.2.1-1 MFCL2700DW`
  
  When you see the message "Will you specify the DeviceURI ?",
 
-Choose Y (Yes)
+**Choose Y (Yes)**
 
-* Select the number of destination Device URI. -> 
+* Select the number of destination Device URI. -> 12 (I) - Specify IP Address.
 
-Inform the printer ip address: 10.9.8.189
+Inform the Printer Ip Address: 10.9.8.189
 
 # Using the Scanner
 
