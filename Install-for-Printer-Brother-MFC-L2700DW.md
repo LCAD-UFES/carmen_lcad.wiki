@@ -50,7 +50,13 @@ The install process may take some time. Please wait until it is complete.
 
 # Using the Scanner
 
-* Install gscan2pdf or use Simple Scanner
+* Use Simple Scan (Native Ubuntu scanning tool)
+
+* Search in software center for simple scanner or go to Applications->Graphics->Simple Scan
+
+Alternativelly
+
+* Install gscan2pdf
 
 `sudo apt install gscan2pdf`
 
