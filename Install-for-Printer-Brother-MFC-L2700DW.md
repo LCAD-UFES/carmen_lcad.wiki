@@ -37,16 +37,13 @@ e.g. `bash linux-brprinter-installer-2.2.1-1 MFCL2700DW`
 
 * Step7. The driver installation will start. Follow the installation screen directions.
  
-
  When you see the message "Will you specify the DeviceURI ?",
 
- For USB Users: Choose N(No)
+Chose Y (Yes)
 
-### For Network Users: Choose Y(Yes) and DeviceURI number.
+* Select the number of destination Device URI. -> 
 
-The install process may take some time. Please wait until it is complete.
-
-* The IP Address for this printer is: **10.9.8.189**
+* Inform the printer ip address: 10.9.8.189
 
 # Using the Scanner
 
