@@ -54,7 +54,7 @@ The install process may take some time. Please wait until it is complete.
 
 * Search in software center for simple scanner or go to Applications->Graphics->Simple Scan
 
-* Click Scan
+* Click Scan (Will scan if you installed the printer driver correctly)
 
 Alternativelly
 
