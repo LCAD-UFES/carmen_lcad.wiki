@@ -196,7 +196,8 @@ remova a pasta do g2o em /usr/local/g2o ou ~/packages_carmen e as seguintes past
 Se houver alguma forma mais eficiente, por favor contribua! =D
 
 Fica a seu critério usar o /usr/local ou o ~/packages_carmen para instalar essa lib
-----MODELO DE INSTALAÇÃO PARA VERSÃO NOVA do g2o ------
+
+MODELO DE INSTALAÇÃO PARA VERSÃO NOVA do g2o
 
  cd ~/packages_carmen
  sudo git clone https://github.com/RainerKuemmerle/g2o.git
