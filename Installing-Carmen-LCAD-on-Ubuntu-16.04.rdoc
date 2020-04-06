@@ -189,35 +189,25 @@ Para testar Execute:
 === Instalar biblioteca G2O (LEIA ATENTAMENTE!):
 Dica: Reinicie a máquina antes, é uma instalação demorada e com chances de travar a máquina.
 
+Se estiver com o g2o antigo, remova-o:
+remova a pasta do g2o em /usr/local/g2o ou ~/packages_carmen e as seguintes pastas se existirem
+  /usr/local/include/g2o
+  /usr/local/lib/libg2o*
+Se houver alguma forma mais eficiente, por favor contribua! =D
+
 Fica a seu critério usar o /usr/local ou o ~/packages_carmen para instalar essa lib
- sudo apt-get install cmake libsuitesparse-dev libqt4-dev qt4-qmake
- cd /usr/local/
- sudo git clone https://github.com/LCAD-UFES/g2o.git
- sudo mkdir /usr/local/g2o/trunk/build
- cd /usr/local/g2o/trunk/build/
- sudo cmake ../ -DBUILD_CSPARSE=ON -DG2O_BUILD_DEPRECATED_TYPES=ON -DG2O_BUILD_LINKED_APPS=ON -DG2O_BUILD_EXAMPLES=OFF
- sudo make
- sudo make install
-
-Comandos acima em uma linha:
-
- sudo apt-get install cmake libsuitesparse-dev libqt4-dev qt4-qmake && cd /usr/local/ &&  sudo git clone https://github.com/LCAD-UFES/g2o.git && sudo mkdir /usr/local/g2o/trunk/build && cd /usr/local/g2o/trunk/build/ && sudo cmake ../ -DBUILD_CSPARSE=ON -DG2O_BUILD_DEPRECATED_TYPES=ON -DG2O_BUILD_LINKED_APPS=ON -DG2O_BUILD_EXAMPLES=OFF && sudo make && sudo make install
---------------------------------------------------------------------------------------------------------------
-----MODELO DE INSTALAÇÃO PARA VERSÃO NOVA do g2o (Ainda não funciona com o HyperGraphSclam (fazer mapa))------
-
-PULE esses passos ABAIXO - está em testes!
+----MODELO DE INSTALAÇÃO PARA VERSÃO NOVA do g2o ------
 
  cd ~/packages_carmen
- wget https://github.com/RainerKuemmerle/g2o/archive/20170730_git.tar.gz -O g2o_20170730.tar.gz
- tar -zxvf g2o_20170730.tar.gz
- cd g2o-20170730_git
+ sudo git clone https://github.com/RainerKuemmerle/g2o.git
+ cd g2o
  mkdir build && cd build
  cmake ..
  make -j 8
  sudo make install
  cd ../..
-------------------------------------------------------------------------------------------------------
-----Continue Abaixo
+
+Caso no futuro haja alguma problema de compatibilidade com essa LIB, um fork na ultima versão funcionando está no git do lcad (aqui)[https://github.com/LCAD-UFES/g2o-1.git]
 
 === Faça o link abaixo da boost 
  sudo ln -s /usr/lib/x86_64-linux-gnu/libboost_thread.so /usr/lib/x86_64-linux-gnu/libboost_thread-mt.so
