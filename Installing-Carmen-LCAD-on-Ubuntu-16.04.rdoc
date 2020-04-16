@@ -207,7 +207,7 @@ MODELO DE INSTALAÇÃO PARA VERSÃO NOVA do g2o
  
  Tenha certeza de ter lido atentamente o texto anterior até aqui!
  cd ~/packages_carmen
- sudo git clone https://github.com/RainerKuemmerle/g2o.git
+ git clone https://github.com/RainerKuemmerle/g2o.git
  cd g2o
  mkdir build && cd build
  cmake ..
