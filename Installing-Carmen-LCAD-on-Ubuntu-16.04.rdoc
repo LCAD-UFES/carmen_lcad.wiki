@@ -189,11 +189,16 @@ Para testar Execute:
 === Instalar biblioteca G2O (LEIA ATENTAMENTE!):
 Dica: Reinicie a máquina antes, é uma instalação demorada e com chances de travar a máquina.
 
-Se estiver com o g2o antigo, remova-o:
-remova a pasta do g2o em /usr/local/g2o ou ~/packages_carmen e as seguintes pastas se existirem
+Se estiver com o g2o antigo, remova-o do local onde foi baixado
+Ex:
+  /usr/local/g2o ou ~/packages_carmen/g2o 
+
+e as seguintes pastas se existirem:
+
   /usr/local/include/g2o
   /usr/local/lib/libg2o*
   Você leu atentamente?!
+
 Se houver alguma forma mais eficiente, por favor contribua! =D
 
 Fica a seu critério usar o /usr/local ou o ~/packages_carmen para instalar essa lib, se usar o /usr/local todos os comandos tem que ser sudo.
