@@ -43,13 +43,13 @@ Novamente na página de download do CUDA 10.0, baixe e instale os Patches existe
 
 Como forma de testar se a instalação foi bem sucedida, compile e rode dois exemplos disponibilizados:
 ```
-cd /usr/local/cuda-9.0/samples/1_Utilities/deviceQuery
-sudo make
+cd ~/NVIDIA_CUDA-10.0_Samples/1_Utilities/deviceQuery
+make
 ./deviceQuery
 ```
 ```
-cd /usr/local/cuda-9.0/samples/5_Simulations/particles
-sudo make
+cd ~/NVIDIA_CUDA-10.0_Samples/5_Simulations/particles
+make
 ./particles
 ```
 
