@@ -1,12 +1,7 @@
 ### Instalar o driver de placa de vídeo do fabricante
-Em System Settings, acesse Software & Updates.
-
-<img src="https://github.com/LCAD-UFES/carmen_lcad/blob/master/doc/cuda_installation/settings_screenshot.png" width="800" title="Imagem de System Settings">
+Execute o programa Software Updater.
 
 Acesse a aba Additional drivers, selecione a primeira opção de driver NVIDIA, clique em Apply Changes. Aguarde o fim do processo, quando aparecerá a opção de reiniciar o computador, e o reinicie.
-
-![Imagem de Software & Updates](https://github.com/LCAD-UFES/carmen_lcad/blob/master/doc/cuda_installation/additional_drivers_screenshot.png)
-
 
 ### Instalação de CUDA 10.0 (Ubuntu 18.04)
 
