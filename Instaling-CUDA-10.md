@@ -11,11 +11,11 @@ Acesse a aba Additional drivers, selecione a primeira opção de driver NVIDIA, 
 ### Instalação de CUDA 10.0 (Ubuntu 18.04)
 
 Acesse o link abaixo:\
-[CUDA 9.0 download runfile](https://developer.nvidia.com/cuda-10.0-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804)
+[CUDA 10.0 download runfile](https://developer.nvidia.com/cuda-10.0-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804)
 
 Faça download do Base Installer e, com o terminal aberto na pasta de Downloads, digite o comando:
 ```
-sudo sh cuda_9.0.176_384.81_linux.run
+sudo sh cuda_10.0.130_410.48_linux.run
 ```
 Aperte a espaço para descer pelos termos e compromissos e responda as perguntas seguintes da maneira abaixo:
 ```
@@ -25,7 +25,7 @@ accept/decline/quit: accept
 Install NVIDIA Accelerated Graphics Driver for Linux-x86_64 384.81?
 (y)es/(n)o/(q)uit: n
 
-Install the CUDA 9.0 Toolkit?
+Install the CUDA 10.0 Toolkit?
 (y)es/(n)o/(q)uit: y
 
 Enter Toolkit Location
@@ -34,11 +34,11 @@ Enter Toolkit Location
 Do you want to install a symbolic link at /usr/local/cuda?
 (y)es/(n)o/(q)uit: y
 
-Install the CUDA 9.0 Samples?
-(y)es/(n)o/(q)uit: n
+Install the CUDA 10.0 Samples?
+(y)es/(n)o/(q)uit: y
 ```
 
-Novamente na página de download do CUDA 9.0, baixe e instale os Patches existentes um por um, de forma semelhante à instalação base:
+Novamente na página de download do CUDA 10.0, baixe e instale os Patches existentes um por um, de forma semelhante à instalação base:
 - comando `sudo sh <nome do arquivo>`
 - Desça pelos termos pressionando espaço
 - escreva accept ao fim
