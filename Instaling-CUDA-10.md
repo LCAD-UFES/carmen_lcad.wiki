@@ -31,6 +31,9 @@ Do you want to install a symbolic link at /usr/local/cuda?
 
 Install the CUDA 10.0 Samples?
 (y)es/(n)o/(q)uit: y
+
+Enter CUDA Samples Location
+ [ default is /home/<user> ]: 
 ```
 
 Novamente na página de download do CUDA 10.0, baixe e instale os Patches existentes um por um, de forma semelhante à instalação base:
