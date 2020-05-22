@@ -56,17 +56,17 @@ make
 ### Instalar o CuDNN
 Acesse [NVIDIA CuDNN](https://developer.nvidia.com/cudnn), e clique em **Download CuDNN**. Na página seguinte, crie uma conta ou acesse a sua, caso já tenha criado.
 
-Na página CuDNN Download, marque a caixa  **I Agree To the Terms of the cuDNN Software License Agreement** e no fim da página clique em **Archived cuDNN releases**. Clique em **Download cuDNN v7.4.1 (Nov 8, 2018), for CUDA 9.0** e baixe os seguintes arquivos:
-- cuDNN Runtime Library for Ubuntu16.04 (Deb)
-- cuDNN Developer Library for Ubuntu16.04 (Deb)
-- cuDNN Code Samples and User Guide for Ubuntu16.04 (Deb)
+Na página CuDNN Download, marque a caixa  **I Agree To the Terms of the cuDNN Software License Agreement** e no fim da página clique em **Archived cuDNN releases**. Clique em **Download cuDNN v7.6.5 (November 5th, 2019), for CUDA 10.0** e baixe os seguintes arquivos:
+- cuDNN Runtime Library for Ubuntu18.04 (Deb)
+- cuDNN Developer Library for Ubuntu18.04 (Deb)
+- cuDNN Code Samples and User Guide for Ubuntu18.04 (Deb)
 
 Abra o terminal na pasta dos downloads e instale os três pacotes:
 ```
 cd ~/Downloads
-sudo dpkg -i libcudnn7_7.4.2.24-1+cuda9.0_amd64.deb
-sudo dpkg -i libcudnn7-dev_7.4.2.24-1+cuda9.0_amd64.deb
-sudo dpkg -i libcudnn7-doc_7.4.2.24-1+cuda9.0_amd64.deb
+sudo dpkg -i libcudnn7_7.6.5.32-1+cuda10.0_amd64.deb
+sudo dpkg -i libcudnn7-dev_7.6.5.32-1+cuda10.0_amd64.deb
+sudo dpkg -i libcudnn7-doc_7.6.5.32-1+cuda10.0_amd64.deb
 ```
 Para testar:
 ```
@@ -89,7 +89,9 @@ Instalar outras dependências:
 ```
 sudo apt-get install libcupti-dev
 echo 'export LD_LIBRARY_PATH=/usr/local/cuda/extras/CUPTI/lib64:$LD_LIBRARY_PATH' >> ~/.bashrc
-sudo apt-get install openjdk-8-jdk
-wget https://github.com/bazelbuild/bazel/releases/download/0.11.1/bazel_0.11.1-linux-x86_64.deb
-sudo dpkg -i bazel_0.11.1-linux-x86_64.deb
+sudo apt-get install openjdk-11-jdk
+sudo apt install curl gnupg
+curl https://bazel.build/bazel-release.pub.gpg | sudo apt-key add -
+echo "deb [arch=amd64] https://storage.googleapis.com/bazel-apt stable jdk1.8" | sudo tee /etc/apt/sources.list.d/bazel.list
+sudo apt update && sudo apt install bazel
 ```
