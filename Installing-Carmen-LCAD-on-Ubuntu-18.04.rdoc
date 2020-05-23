@@ -45,7 +45,7 @@ OBS: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as i
  make libtiff5-dev tcsh wget \
  linux-headers-`uname -r` kmod libraw1394-11 libgtkmm-2.4-dev libglademm-2.4-dev \
  libgtkglextmm-x11-1.2-dev libudev-dev \
- libvtk6-dev \
+ libvtk6* \
  qttools5-dev libasound2-dev \
  mpg123 portaudio19-dev libjsoncpp-dev \
  libglew2.0 libglew-dev libglewmx-dev \
