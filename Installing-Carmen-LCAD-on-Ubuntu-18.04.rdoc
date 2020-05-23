@@ -94,26 +94,23 @@ NA compilação pode aparecer o erro de "Hdf5 nÃo encontrado", para resolver, e
 
 === Instalar bullet, FANN e Kvaser SDK
 
-  wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/bullet/bullet-2.78-r2387.tgz
-  wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz
-  wget "https://www.kvaser.com/downloads-kvaser/?utm_source=software&utm_ean=7330130980754&utm_status=V5.22.392" -O linuxcan.tar.gz
+ sudo apt-get update 
+ sudo apt-get install libbullet-dev
 
-NOTA: O PROCEDIMENTO ANTERIOR PARA BAIXAR A LINUXCAN.TAR.GZ ERA IR NO SITE "https://www.kvaser.com/downloads-kvaser/", IR NA OPÇÃO "Kvaser LINUX Driver and SDK", CLICAR EM "older versions", E FINALMENTE EM V5.22.392. O DOWNLOAD USANDO WGET ESTÁ EM TESTE. POR FAVOR, REPORTE SE A INSTALAÇÃO DA LINUXCAN NÃO FUNCIONAR NA SUA MÁQUINA.
+ wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz
+ wget "https://www.kvaser.com/download/?utm_source=software&utm_ean=7330130980754&utm_status=latest" -O linuxcan.tar.gz
 
- tar -xvf bullet-2.78-r2387.tgz
+NOTA: O PROCEDIMENTO ANTERIOR PARA BAIXAR A LINUXCAN.TAR.GZ ERA IR NO SITE "https://www.kvaser.com/downloads-kvaser/", IR NA OPÇÃO "Kvaser LINUX Driver and SDK".
+
  tar -xvf linuxcan.tar.gz
  tar -xvf FANN-2.2.0-Source.tar.gz
 
 Comandos acima em uma linha:
 
- wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/bullet/bullet-2.78-r2387.tgz && wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz && wget "https://www.kvaser.com/downloads-kvaser/?utm_source=software&utm_ean=7330130980754&utm_status=V5.22.392" -O linuxcan.tar.gz && tar -xvf bullet-2.78-r2387.tgz && tar -xvf linuxcan.tar.gz && tar -xvf FANN-2.2.0-Source.tar.gz
+ wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/bullet/bullet-2.78-r2387.tgz && wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz && wget "https://www.kvaser.com/download/?utm_source=software&utm_ean=7330130980754&utm_status=latest" -O linuxcan.tar.gz
+ && tar -xvf linuxcan.tar.gz && tar -xvf FANN-2.2.0-Source.tar.gz
 
 Continuando a instala'c~ao:
-
- cd bullet-2.78
- ./configure
- make
- sudo make install
 
  cd ../linuxcan
  make
@@ -128,7 +125,7 @@ Continuando a instala'c~ao:
 
 Comandos acima em uma linha:
 
- cd bullet-2.78 && ./configure && make && sudo make install && cd ../linuxcan && make && sudo make install && cd ../FANN-2.2.0-Source && mkdir build && cd build && cmake .. && make && sudo make install && cd ../..
+ cd ../linuxcan && make && sudo make install && cd ../FANN-2.2.0-Source && mkdir build && cd build && cmake .. && make && sudo make install && cd ../..
 
 === Intalar a versao 2.11 do flycapture 
 
@@ -146,6 +143,9 @@ Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/mod
  raw1394 
 
 === Instalar PCL 1.8 (Demora bastante. USAR '-j' PODE TRAVAR A MÁQUINA!)
+ sudo apt install libpcl-dev
+
+Se não funcionar o carmen_lcad, ...
 **Dica: inicie a instalação a noite e vá dormir.
  wget https://github.com/PointCloudLibrary/pcl/archive/pcl-1.8.0.tar.gz
  tar -xf pcl-1.8.0.tar.gz
@@ -161,7 +161,11 @@ Comandos acima em uma linha:
  wget https://github.com/PointCloudLibrary/pcl/archive/pcl-1.8.0.tar.gz && tar -xf pcl-1.8.0.tar.gz && cd pcl-pcl-1.8.0 && mkdir build && cd build && cmake .. && make && sudo make install && cd ../..
 
 === Instalar bibliotecas para usar KINECT
+ sudo apt install libusb-1.0-0
+ sudo apt-get install -y libfreenect-dev 
+ sudo apt install libfreenect-bin
 
+Se não funcionar...
  wget http://sourceforge.net/projects/libusb/files/libusb-1.0/libusb-1.0.19/libusb-1.0.19.tar.bz2
  tar -xvf libusb-1.0.19.tar.bz2
  cd libusb-1.0.19
@@ -216,7 +220,7 @@ MODELO DE INSTALAÇÃO PARA VERSÃO NOVA do g2o
  cd g2o
  mkdir build && cd build
  cmake ..
- make -j 8
+ make -j 12
  sudo make install
  cd ../..
 
@@ -234,7 +238,7 @@ Caso no futuro haja alguma problema de compatibilidade com essa LIB, um fork na 
  git pull origin v19.17
  mkdir build && cd build
  cmake ..
- make -j 8
+ make -j 12
  sudo make install
  cd ../..
 
@@ -248,7 +252,7 @@ Comandos acima em uma linha:
  cd libwnn
  mkdir build && cd build
  cmake ..
- make -j 8
+ make -j 12
  sudo make install
  cd ../..
 
@@ -286,7 +290,9 @@ Apague o conteúdo da pasta build para remover os arquivos de configuração, e 
  cd ../..
 
 === Instalar GSL 
+ sudo apt-get install libgsl0-dev 
 
+Se não funcionar...
  wget ftp://ftp.gnu.org/gnu/gsl/gsl-2.4.tar.gz
  tar -zxvf gsl-*.*.tar.gz
  cd gsl-2.4
@@ -300,8 +306,9 @@ Comandos acima em uma linha:
  wget ftp://ftp.gnu.org/gnu/gsl/gsl-2.4.tar.gz && tar -zxvf gsl-*.*.tar.gz && cd gsl-2.4 && ./configure && make && sudo make install && cd ..
 
 === Instalar IMLIB
+ sudo apt-get install libimlib2-dev
 
-Vá para a pasta carmen_lcad/ubuntu_packages e execute os comandos abaixo: 
+Se não funcionar... Vá para a pasta carmen_lcad/ubuntu_packages e execute os comandos abaixo: 
 
  sudo dpkg -i imlib_1.9.15-20_amd64.deb 
  sudo dpkg -i imlib-devel_1.9.15-20_amd64.deb
@@ -381,8 +388,8 @@ Atualize as variáveis de ambiente em todos os terminais executando o comando "b
 
 Tenha certeza que o bash foi atualizado de forma que as variáveis de ambiente sejam carregadas.
 
-  cd $MAEHOME
-  make
+ cd $MAEHOME
+ make
 
 Verifique se a biblioteca da MAE libnet_conn.a foi gerado em MAEHOME/lib e se o compilador da MAE netcomp foi gerado em MAEHOME/bin.
 
