@@ -1,9 +1,12 @@
 ### Instalar o driver de placa de vídeo do fabricante
-Se for instalar o Ubuntu 18.04, no inicio da instalação do Ubuntu, marque a opção "Install third-party software..."
+Se for instalar o Ubuntu 18.04, no inicio da instalação do Ubuntu, marque a opção "Install third-party software...".
 
-<img src="https://www.linuxtechi.com/wp-content/uploads/2018/04/Update-other-Software-Ubuntu18-04.jpg" width="800" title="Imagem de System Settings">
+<img src="https://www.linuxtechi.com/wp-content/uploads/2018/04/Update-other-Software-Ubuntu18-04.jpg" width="800" title="Instalação Ubuntu">
 
-Execute o programa Software Updater.
+Uma novidade que você pode encontrar na instalação é MOK (https://wiki.ubuntu.com/UEFI/SecureBoot/DKMS). Para tudo dar certo use uma senha para o MOK e, no reboot após a instalação, escolha, na tela azul, "Enroll key..." e NÃO reboot.
+
+
+Após instalado o Ubuntu 18.04, execute o programa Software Updater.
 
 Acesse a aba Additional drivers, selecione a primeira opção de driver NVIDIA, clique em Apply Changes. Aguarde o fim do processo, quando aparecerá a opção de reiniciar o computador, e o reinicie.
 
