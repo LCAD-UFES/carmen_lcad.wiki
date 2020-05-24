@@ -6,7 +6,7 @@ Se for instalar o Ubuntu 18.04, no inicio da instalação do Ubuntu, marque a op
 Uma novidade que você pode encontrar na instalação é MOK (https://wiki.ubuntu.com/UEFI/SecureBoot/DKMS). Para tudo dar certo use uma senha para o MOK e, no reboot após a instalação, escolha, na tela azul, "Enroll key..." e NÃO reboot.
 
 
-Após instalado o Ubuntu 18.04, execute o programa Software Updater.
+Após a instalação do Ubuntu 18.04, execute o programa Software Updater.
 
 Acesse a aba Additional drivers, selecione a primeira opção de driver NVIDIA, clique em Apply Changes. Aguarde o fim do processo, quando aparecerá a opção de reiniciar o computador, e o reinicie.
 
