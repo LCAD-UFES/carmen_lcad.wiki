@@ -34,7 +34,7 @@ Download Eclipse from:
 
  https://www.eclipse.org/downloads/eclipse-packages/
 
-It's recommended to utilize the Eclipse IDE for C/C++ Developers. The current version of Eclipse is eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz
+It's recommended to utilize the Eclipse IDE for C/C++ Developers. At the time of writing, the newest version of Eclipse was eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz. You can use the latest version.
 
 Unzip eclipse:
 
