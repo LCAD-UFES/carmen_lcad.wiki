@@ -1,4 +1,6 @@
 ### Instalar o driver de placa de vídeo do fabricante
+Se for instalar o Ubuntu 18.04, no inicio da instalação
+
 Execute o programa Software Updater.
 
 Acesse a aba Additional drivers, selecione a primeira opção de driver NVIDIA, clique em Apply Changes. Aguarde o fim do processo, quando aparecerá a opção de reiniciar o computador, e o reinicie.
