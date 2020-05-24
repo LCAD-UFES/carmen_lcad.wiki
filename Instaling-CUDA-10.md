@@ -1,5 +1,7 @@
 ### Instalar o driver de placa de vídeo do fabricante
-Se for instalar o Ubuntu 18.04, no inicio da instalação
+Se for instalar o Ubuntu 18.04, no inicio da instalação do Ubuntu, marque a opção "Install third-party software..."
+
+<img src="https://www.linuxtechi.com/wp-content/uploads/2018/04/Update-other-Software-Ubuntu18-04.jpg" width="800" title="Imagem de System Settings">
 
 Execute o programa Software Updater.
 
