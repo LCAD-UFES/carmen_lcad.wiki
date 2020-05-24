@@ -7,8 +7,13 @@
 
 ((*Obs.3:*)) Check if this is the newer "Java stable" available, if it isn't, install the newer and update this tutorial. 
 
+= Ubuntu 16.04
  sudo add-apt-repository ppa:linuxuprising/java
  sudo apt update && sudo apt install oracle-java13-set-default
+
+= Ubuntu 18.04
+ sudo add-apt-repository ppa:linuxuprising/java
+ sudo apt update && sudo apt install oracle-java14-set-default
 
 To set the JAVA_HOME environment variable, first, you need to find out the Java installation paths using the update-alternatives command:
  sudo update-alternatives --config java
