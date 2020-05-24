@@ -1,5 +1,5 @@
 
-IMPORTANTE: O instalador da zed requer CUDA 9.1, enquanto o tensorflow requer CUDA 9.0. O tutorial assume que será instalado CUDA 9.0.
+IMPORTANTE: O instalador da zed requer CUDA 9.1, enquanto o tensorflow requer CUDA 9.0. O tutorial assume que será instalado CUDA 9.0. No Ubuntu 18.04, instale CUDA 10.0.
 
 ### Instalar o driver de placa de vídeo do fabricante
 Em System Settings, acesse Software & Updates.
