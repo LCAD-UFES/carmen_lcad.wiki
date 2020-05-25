@@ -58,7 +58,7 @@ Em seguida:
  sudo apt install libjasper1 libjasper-dev
  sudo updatedb
 
-=== Se o computador possui placa NVIDIA, siga os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Instaling-CUDA-10.
+=== Se o computador possui placa NVIDIA, siga os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA-10.
 
 === Para instalação do Eclipse, siga os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Eclipse.
 
