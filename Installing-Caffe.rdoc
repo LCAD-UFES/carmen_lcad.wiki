@@ -81,7 +81,8 @@ Apague o conteúdo da pasta build para remover os arquivos de configuração, e 
  make all -j 20 
  make pycaffe
 
-((*Caso outros erros ocorram, cheque nosso *))[FAQ](https://github.com/LCAD-UFES/carmen_lcad/wiki/_new#erros-instala%C3%A7%C3%A3o-da-caffe-enet) 
+===== Caso outros erros ocorram nessa etapa, cheque nosso [FAQ]*:
+https://github.com/LCAD-UFES/carmen_lcad/wiki/_new#erros-instala%C3%A7%C3%A3o-da-caffe-enet 
 
 === Inserir no .bashrc do seu usuário (gedit ~/.bashrc):
 
