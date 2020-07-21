@@ -210,7 +210,7 @@ MODELO DE INSTALAÇÃO PARA VERSÃO NOVA do g2o
  git clone https://github.com/RainerKuemmerle/g2o.git
  cd g2o
  mkdir build && cd build
- cmake ..
+ sudo cmake ../ -DG2O_BUILD_EXAMPLES=OFF
  make -j 8
  sudo make install
  cd ../..
