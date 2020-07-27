@@ -1,5 +1,31 @@
 
-IMPORTANTE: O instalador da zed requer CUDA 9.1, enquanto o tensorflow requer CUDA 9.0. O tutorial assume que será instalado CUDA 9.0. No Ubuntu 18.04, instale CUDA 10.0: https://github.com/LCAD-UFES/carmen_lcad/wiki/Instaling-CUDA-10.
+**IMPORTANTE:** O instalador da zed requer CUDA 9.1, enquanto o tensorflow requer CUDA 9.0. O tutorial assume que será instalado CUDA 9.0. No Ubuntu 18.04, instale CUDA 10.0: https://github.com/LCAD-UFES/carmen_lcad/wiki/Instaling-CUDA-10.
+
+**Existem várias formas de instalar o CUDA Toolkit**.
+**Infelizmente não existe uma definitiva, se uma não funcionar, tenta-se outra forma.**
+
+## Modo de instalação 1
+
+A forma mais simples de instalar o CUDA é usando o .deb ele já irá instalar o Driver e o CUDA Toolkit.
+Esta forma deve funcionar na maioria das situações e principalmente em computadores mais antigos. Se esse método falhar, 
+siga o procedimento
+baixe o .deb do CUDA 9.0 adequado para seu sistema e execute os passos de instalação do site:
+
+[CUDA TOOLKIT 9.0 Ubuntu 16.04 64bits](https://developer.nvidia.com/cuda-90-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1604&target_type=deblocal)
+
+```
+Installation Instructions:
+`sudo dpkg -i cuda-repo-ubuntu1604-9-0-local_9.0.176-1_amd64.deb`
+`sudo apt-key add /var/cuda-repo-<version>/7fa2af80.pub`
+`sudo apt-get update`
+`sudo apt-get install cuda`
+```
+
+Instale também os patchs indicados na página
+
+**Pule para a Etapa [Testar instalação]( https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA/_edit#testar-instala%C3%A7%C3%A3o) e siga até o final.**
+
+## Modo de instalação 2
 
 ### Instalar o driver de placa de vídeo do fabricante
 Em System Settings, acesse Software & Updates.
@@ -45,6 +71,8 @@ Novamente na página de download do CUDA 9.0, baixe e instale os Patches existen
 - comando `sudo sh <nome do arquivo>`
 - Desça pelos termos pressionando espaço
 - escreva accept ao fim
+
+#### Testar instalação
 
 Como forma de testar se a instalação foi bem sucedida, compile e rode dois exemplos disponibilizados:
 ```
@@ -94,7 +122,10 @@ Instalar outras dependências:
 ```
 sudo apt-get install libcupti-dev
 echo 'export LD_LIBRARY_PATH=/usr/local/cuda/extras/CUPTI/lib64:$LD_LIBRARY_PATH' >> ~/.bashrc
+
+Se já não tiver instalado o java jdk da oracle:
 sudo apt-get install openjdk-8-jdk
+
 wget https://github.com/bazelbuild/bazel/releases/download/0.11.1/bazel_0.11.1-linux-x86_64.deb
 sudo dpkg -i bazel_0.11.1-linux-x86_64.deb
 ```
