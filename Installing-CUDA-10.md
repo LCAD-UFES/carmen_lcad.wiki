@@ -3,7 +3,7 @@ Se for instalar o Ubuntu 18.04, no inicio da instalação do Ubuntu, marque a op
 
 <img src="https://www.linuxtechi.com/wp-content/uploads/2018/04/Update-other-Software-Ubuntu18-04.jpg" width="800" title="Instalação Ubuntu">
 
-Uma novidade que você pode encontrar na instalação é MOK (https://wiki.ubuntu.com/UEFI/SecureBoot/DKMS). Para tudo dar certo use uma senha para o MOK e, no reboot após a instalação, escolha, na tela azul, "Enroll key..." e NÃO reboot.
+Uma novidade que você pode encontrar na instalação é MOK (https://wiki.ubuntu.com/UEFI/SecureBoot/DKMS). Para tudo dar certo use uma senha para o MOK e, no reboot após a instalação, escolha, na tela azul, "Enroll MOK" e NÃO reboot; depois "Continue" e então reboot.
 
 
 Após a instalação do Ubuntu 18.04, execute o programa Software Updater.
