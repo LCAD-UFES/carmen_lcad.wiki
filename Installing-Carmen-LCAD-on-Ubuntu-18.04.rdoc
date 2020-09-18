@@ -1,3 +1,7 @@
+=== Se o computador possui placa NVIDIA
+
+Examine os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA-10 antes de prosseguir.
+
 === Atualizar o apt: 
   sudo apt-get update  
 
