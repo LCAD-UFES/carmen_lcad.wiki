@@ -135,7 +135,7 @@ Continuando a instala'c~ao:
 
 Comandos acima em uma linha:
 
- cd ../linuxcan && make && sudo make install && cd ../FANN-2.2.0-Source && mkdir build && cd build && cmake .. && make && sudo make install && cd ../..
+ cd linuxcan && make && sudo make install && cd ../FANN-2.2.0-Source && mkdir build && cd build && cmake .. && make && sudo make install && cd ~/packages_carmen
 
 === Intalar a versao 2.11 do flycapture 
 
