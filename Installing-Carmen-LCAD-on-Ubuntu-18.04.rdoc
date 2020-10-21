@@ -12,6 +12,15 @@ Examine os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Inst
   git clone https://github.com/LCAD-UFES/carmen_lcad 
   git clone https://github.com/LCAD-UFES/MAE.git
 
+=== Alternativamente pode-se usar o gh:
+  sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-key C99B11DEB97541F0
+  sudo apt-add-repository https://cli.github.com/packages
+  sudo apt update
+  sudo apt install gh
+  gh repo clone LCAD-UFES/carmen_lcad
+  gh repo clone LCAD-UFES/MAE
+
+
 OBS: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as instalações. 
 
 
