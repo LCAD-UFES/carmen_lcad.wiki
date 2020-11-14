@@ -445,6 +445,10 @@ Descompacte para a pasta carmen_lcad/data
   git config credential.helper store
 Git will store your credentials in clear text in a local file (.git-credentials) under your project directory (see below for the "home" directory)
 
+=== Criar pasta dados com permissão:
+  sudo mkdir /dados
+  sudo chmod -R 777 /dados
+
 === Teste a instalação
 Para testar se a instalação foi bem sucedida, execute o Carmen seguindo os passos no vídeo {First execution of Carmen software}[https://youtu.be/n9A-i4MZfXo].
 
