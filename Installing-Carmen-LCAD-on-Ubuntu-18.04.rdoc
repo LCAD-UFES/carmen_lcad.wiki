@@ -234,8 +234,8 @@ MODELO DE INSTALAÇÃO PARA VERSÃO NOVA do g2o
  
  Tenha certeza de ter lido atentamente o texto anterior até aqui!
  cd ~/packages_carmen
- <strike>git clone https://github.com/RainerKuemmerle/g2o.git</strike> (O REPOSITÓRIO FOI ATUALIZADO PARA O g++14 e atualmente estamos no 
- 11. Use o comando da linha abaixo!)
+ (((*OBS!*))O REPOSITÓRIO FOI ATUALIZADO PARA O g++14 e atualmente estamos no 
+ 11. Use o comando da linha abaixo!) git clone https://github.com/RainerKuemmerle/g2o.git 
  git clone https://github.com/LCAD-UFES/g2o-1.git
  cd g2o
  mkdir build && cd build
