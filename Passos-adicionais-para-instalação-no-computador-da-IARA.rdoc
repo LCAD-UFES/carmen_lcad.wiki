@@ -19,14 +19,14 @@ b) Para que o GPS e o XSENS sejam configurados automaticamente ao serem conectad
 
 Para que a porta serial nao enfileire mensagens do Xsens, siga os passos abaixo:
 ```bash
- $ sudo apt-get update
- $ sudo apt install setserial
+ sudo apt-get update
+ sudo apt install setserial
 ```
 
 Com o xsens conectado, execute:
 ```bash
- $ sudo usermod -a -G dialout pi
- $ setserial /dev/ttyUSB0 low_latency 
+ sudo usermod -a -G dialout pi
+ setserial /dev/ttyUSB0 low_latency 
 ```
 Para tornar o comando setserial permanente, adicione ele ao /etc/rc.local .
 Para isso, inclua a linha "setserial /dev/ttyUSB0 low_latency" no fim do arquivo /etc/rc.local uma linha antes do "exit 0".
