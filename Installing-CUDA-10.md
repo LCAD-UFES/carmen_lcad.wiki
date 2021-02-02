@@ -60,6 +60,16 @@ make
 ./particles
 ```
 
+Caso o particles não compile e aparecer que estão faltando bibliotecas como a libGLU
+
+instale as bibliotecas recomendadas e tente compilar novamente:  
+
+```
+sudo apt-get install g++ freeglut3-dev build-essential libx11-dev libxmu-dev libxi-dev libglu1-mesa libglu1-mesa-dev
+```
+
+[CUDA_Installation_Guide_Linux](https://developer.download.nvidia.com/compute/cuda/10.0/Prod/docs/sidebar/CUDA_Installation_Guide_Linux.pdf)
+
 ### Instalar o CuDNN
 Acesse [NVIDIA CuDNN](https://developer.nvidia.com/cudnn), e clique em **Download CuDNN**. Na página seguinte, crie uma conta ou acesse a sua, caso já tenha criado.
 
