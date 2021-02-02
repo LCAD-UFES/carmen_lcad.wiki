@@ -4,15 +4,16 @@ This tutorial will create a Connection Profile, so you can choose the pppoe conn
 
 Using Terminal commands
 Open up your terminal and type the following command to set your PPPoE connection.
-
+```
   nmcli con edit type pppoe con-name “YOUR_CONNECTION_NAME”
-
+```
 Now enter your DSL account and password provided by your ISP and save your settings in the following command.
-
+```
   set pppoe.username YOUR_DSL_ACCOUNT_USERNAME
   set pppoe.password YOUR_DSL_ACCOUNT_PASSWORD
   set connectin.autoconnect no
   save
+```
 
 Then it will prompt asking Saving the connection with ‘autoconnect=yes’. That might result in immediate activation of the connection.
 
