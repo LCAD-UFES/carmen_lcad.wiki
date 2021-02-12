@@ -25,10 +25,32 @@ Feito isso, é necessário criar um Gateway da máquina que tem acesso a Interne
   sudo iptables-save | sudo tee /etc/iptables.sav
 ```
 
-Os comandos acima criam um NAT do iPhone para a subrede da IARA. Em seguida, é necessário editar o /etc/rc.local e adicionar a linha abaixo antes de "exit 0":
+Os comandos acima criam um NAT do iPhone para a subrede da IARA. 
+* Em seguida, é necessário para manter permanente no caso do **No Ubuntu 16.04 (o Ubuntu 18.04 não trabalha mais com o rc.local) :**
+
+editar o /etc/rc.local e adicionar a linha abaixo antes de "exit 0":
+
 ```
   iptables-restore < /etc/iptables.sav
 ```
+
+* **No caso Ubuntu 18.04** em vez de usar o rc.local é necessário criar um service no systemd:
+(Creditos: Raphael)
+Certifique-se de que os arquivos "restore-iptable.sh" e "restore-iptables-connection.service" estão em $CARMEN_HOME/src/utilities/scripts e faça:
+```
+Certifique que o script esteja executável: 
+  chmod +x  restore-iptable.sh
+
+Instale o serviço systemd e habilite-o para início automático no boot:
+  sudo  cp  $CARMEN_HOME/src/utilities/scripts/restore-iptables-connection.service /etc/systemd/system/ 
+  sudo  chmod  664   /etc/systemd/system/restore-iptables-connection.service
+  sudo  systemctl  daemon-reload
+  sudo  systemctl  enable  restore-iptables-connection.service
+  sudo  systemctl  start  restore-iptables-connection.service
+```
+A configuração está concluída. Faça um reboot para testar se a internet para todos os dispositivos na rede fica acessível (raspbery, GPS com conexão NTRIP).
+
+Caso queira conhecer outras opções válidas no systemd: man  systemd.service
 
 É necessário ainda:
 ```
