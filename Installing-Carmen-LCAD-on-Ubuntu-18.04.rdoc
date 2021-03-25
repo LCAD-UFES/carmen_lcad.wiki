@@ -8,7 +8,8 @@ Examine os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Inst
 === Instalar o git: 
   sudo apt-get install git
 
-=== Baixar o Carmen e a MAE pelo git (faça o download enquanto segue os próximos passos): 
+=== Baixar o Carmen e a MAE pelo git (faça o download enquanto segue os próximos passos) (Para evitar conflitos com o sistema, efetue o cd ~ antes de dar o git clone, NÃO modifique o local das pastas):
+  cd ~
   git clone https://github.com/LCAD-UFES/carmen_lcad 
   git clone https://github.com/LCAD-UFES/MAE.git
 
