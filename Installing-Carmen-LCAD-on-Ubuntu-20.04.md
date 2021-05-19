@@ -1,34 +1,34 @@
-=== Update package information from configured apt sources
+### Update package information from configured `apt` sources
 
 ```shell
   sudo apt-get update  
 ```
 
-=== Install CUDA Toolkit
+### Install `CUDA Toolkit`
 
-Run the following command to install the version 10.1 of the CUDA Toolkit:
+Run the following command to install the version 10.1 of the `CUDA Toolkit`:
 
 ```shell
 sudo apt install nvidia-cuda-toolkit
 ```
 
-Alternatively, we can install the latest version (11.3) of the CUDA Toolkit as following:
+Alternatively, we can install the latest version (11.3) of the `CUDA Toolkit` as following:
 
 ```shell
 wget https://developer.download.nvidia.com/compute/cuda/11.3.0/local_installers/cuda_11.3.0_465.19.01_linux.run
 sudo sh cuda_11.3.0_465.19.01_linux.run
 ```
 
-=== Install git source code management tool:
+### Install `git` source code management tool
 
 ```shell
   sudo apt-get install git
 ```
 
-=== Clone Carmen and MAE git repositories
+### Clone Carmen and MAE git repositories
 
-Tip: open another terminal session to perform the subsequent steps while git is cloning the repositories
-Warn: do not change directories paths, execute the command `cd ~` to make sure the git cloning is being performed at the home directory
+Tip #1: open another terminal session to perform the subsequent steps while git is cloning the repositories  
+Tip #2: do not change directories paths, execute the command `cd ~` to make sure the git cloning is being performed at the home directory
 
 ```shell
   cd ~
@@ -36,17 +36,18 @@ Warn: do not change directories paths, execute the command `cd ~` to make sure t
   git clone https://github.com/LCAD-UFES/MAE.git
 ```
 
+Alternatively, we pode-se usar o gh:
 
-=== Alternativamente pode-se usar o gh:
+```shell
   sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-key C99B11DEB97541F0
   sudo apt-add-repository https://cli.github.com/packages
   sudo apt update
   sudo apt install gh
   gh repo clone LCAD-UFES/carmen_lcad
   gh repo clone LCAD-UFES/MAE
+```
 
-
-OBS: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as instalações. 
+Tip: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as instalações. 
 
 
 === Instalar as bibliotecas/pacotes abaixo:
