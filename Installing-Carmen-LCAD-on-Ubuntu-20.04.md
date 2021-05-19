@@ -81,11 +81,10 @@ Tip #3: upon copying `Carmen` from a pendrive, perform `git pull` before proceed
 Run the following command to install required libraries and tools:
 
 ```shell
- sudo apt-get install swig \
- libgtk2.0-dev \
+ sudo apt install libgtk2.0-dev \
  libimlib2 libimlib2-dev \
- imagemagick libmagick++-dev \
- libwrap0 libwrap0-dev tcpd \
+ libmagick++-dev \
+ libwrap0 libwrap0-dev \
  libncurses5 libncurses5-dev libgsl23 \
  libdc1394-22 libdc1394-22-dev libdc1394-utils \
  libgtkglext1 libgtkglext1-dev \
@@ -99,28 +98,25 @@ Run the following command to install required libraries and tools:
  libxi-dev libxi6 \
  libxmu-dev libxmu6 \
  build-essential libforms-dev \
- byacc flex doxygen \
  libgflags-dev \
  libespeak-dev libfftw3-dev pkg-config \
  libavcodec-dev libavformat-dev libswscale-dev libtbb2 libtbb-dev \
  libjpeg-dev libpng-dev libpng++-dev libtiff-dev \
- libgstreamer-plugins-base1.0-dev gimp meld vim \
- python-numpy python-dev python-pip python-wheel python3-numpy python3-dev \
- python3-pip python3-wheel \
- g++ mpi-default-dev openmpi-bin openmpi-common \ libgflags-dev \
+ libgstreamer-plugins-base1.0-dev \
+ python3-numpy python3-dev python3-pip python3-wheel \
+ mpi-default-dev openmpi-bin openmpi-common \
+ libgflags-dev \
  libqhull* libgtest-dev git-core \
- libflann1.9 libboost1.65-all-dev \
- libeigen3-dev \
- libboost-all-dev libflann-dev libproj-dev libsuitesparse-dev libqt4-dev qt4-qmake \
- make libtiff5-dev tcsh wget \
+ libflann1.9 libeigen3-dev \
+ libboost-all-dev libflann-dev libproj-dev libsuitesparse-dev qt5-default \
+ libtiff5-dev \
  linux-headers-`uname -r` kmod libraw1394-11 libgtkmm-2.4-dev libglademm-2.4-dev \
  libgtkglextmm-x11-1.2-dev libudev-dev \
  libvtk6* \
  qttools5-dev libasound2-dev \
  mpg123 portaudio19-dev libjsoncpp-dev \
- libglew2.0 libglew-dev \
- libgtk-3-dev \
- cmake cmake-curses-gui cmake-qt-gui
+ libglew2.1 libglew-dev \
+ libgtk-3-dev
 ```
 
 Finally, install `jasper` from a new `apt` source:
