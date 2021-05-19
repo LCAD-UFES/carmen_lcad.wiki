@@ -1,7 +1,7 @@
 ### Step 1. Update `apt` package information from configured sources
 
 ```shell
-  sudo apt-get update  
+  sudo apt update  
 ```
 
 ***
