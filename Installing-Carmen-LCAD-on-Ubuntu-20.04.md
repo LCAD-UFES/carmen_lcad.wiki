@@ -105,9 +105,9 @@ Run the following command to install required libraries and tools:
  cmake cmake-curses-gui cmake-qt-gui
 ```
 
-Finally, install `jasper` from a new source:
+Finally, install `jasper` from a new `apt` source:
 
-```console
+```shell
  sudo add-apt-repository "deb http://security.ubuntu.com/ubuntu xenial-security main"
  sudo apt update
  sudo apt install libjasper1 libjasper-dev
