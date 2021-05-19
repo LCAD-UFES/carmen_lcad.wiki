@@ -25,10 +25,28 @@ sudo sh cuda_11.3.0_465.19.01_linux.run
 
 ***
 
-### Step 3. Install `git` source code management tool
+### Step 3. Install essentials
 
+Install `git` source code management tool:
 ```shell
-  sudo apt-get install git
+  sudo apt install git
+```
+
+Install essential tools:
+```shell
+ sudo apt install wget \
+ gimp imagemagick \
+ meld vim \
+ tcsh tcpd
+```
+
+Install essential building tools:
+```shell
+ sudo apt install swig \
+ cmake cmake-curses-gui cmake-qt-gui \
+ g++ make \
+ byacc flex \
+ doxygen
 ```
 
 ***
