@@ -1,4 +1,4 @@
-### Update package information from configured `apt` sources
+### Update `apt` package information from configured sources
 
 ```shell
   sudo apt-get update  
@@ -25,18 +25,19 @@ sudo sh cuda_11.3.0_465.19.01_linux.run
   sudo apt-get install git
 ```
 
-### Clone Carmen and MAE git repositories
+### Clone `Carmen` and `MAE` repositories
 
-Tip #1: open another terminal session to perform the subsequent steps while git is cloning the repositories  
-Tip #2: do not change directories paths, execute the command `cd ~` to make sure the git cloning is being performed at the home directory
+Use `git` to clone the repositories:
 
 ```shell
   cd ~
   git clone https://github.com/LCAD-UFES/carmen_lcad 
   git clone https://github.com/LCAD-UFES/MAE.git
 ```
+Tip #1: open another terminal session to perform the subsequent steps while git is cloning the repositories  
+Tip #2: do not change directories paths, execute the command `cd ~` to make sure the git cloning is being performed at the home directory
 
-Alternatively, we pode-se usar o gh:
+Alternatively, we can use `gh` to clone the repositories:
 
 ```shell
   sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-key C99B11DEB97541F0
@@ -47,7 +48,7 @@ Alternatively, we pode-se usar o gh:
   gh repo clone LCAD-UFES/MAE
 ```
 
-Tip: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as instalações. 
+Tip #3: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as instalações. 
 
 
 === Instalar as bibliotecas/pacotes abaixo:
