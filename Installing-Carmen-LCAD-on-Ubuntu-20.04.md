@@ -1,31 +1,39 @@
-### Update `apt` package information from configured sources
+### Step 1. Update `apt` package information from configured sources
 
 ```shell
   sudo apt-get update  
 ```
 
-### Install `CUDA Toolkit`
+***
 
-Run the following command to install the version 10.1 of the `CUDA Toolkit`:
+### Step 2. Install `CUDA` Toolkit
+
+This optional step is indicated for machines with `CUDA`-enabled GPUs.
+
+Run the following command to install the version 10.1 of the `CUDA` Toolkit:
 
 ```shell
 sudo apt install nvidia-cuda-toolkit
 ```
 
-Alternatively, we can install the latest version (11.3) of the `CUDA Toolkit` as following:
+Alternatively, we can install the latest version (11.3) of the `CUDA` Toolkit as following:
 
 ```shell
 wget https://developer.download.nvidia.com/compute/cuda/11.3.0/local_installers/cuda_11.3.0_465.19.01_linux.run
 sudo sh cuda_11.3.0_465.19.01_linux.run
 ```
 
-### Install `git` source code management tool
+***
+
+### Step 3. Install `git` source code management tool
 
 ```shell
   sudo apt-get install git
 ```
 
-### Clone `Carmen` and `MAE` repositories
+***
+
+### Step 4. Clone `Carmen` and `MAE` repositories
 
 Use `git` to clone the repositories:
 
@@ -34,9 +42,6 @@ Use `git` to clone the repositories:
   git clone https://github.com/LCAD-UFES/carmen_lcad 
   git clone https://github.com/LCAD-UFES/MAE.git
 ```
-Tip #1: open another terminal session to perform the subsequent steps while git is cloning the repositories  
-Tip #2: do not change directories paths, execute the command `cd ~` to make sure the git cloning is being performed at the home directory
-
 Alternatively, we can use `gh` to clone the repositories:
 
 ```shell
@@ -47,11 +52,17 @@ Alternatively, we can use `gh` to clone the repositories:
   gh repo clone LCAD-UFES/carmen_lcad
   gh repo clone LCAD-UFES/MAE
 ```
+Tip #1: open another terminal session to perform the subsequent steps while cloning the repositories  
+Tip #2: do not change directories paths, execute the command `cd ~` to make sure the cloning is being performed at the home directory  
+Tip #3: upon copying `Carmen` from a pendrive, perform `git pull` before proceeding with the installation 
 
-Tip #3: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as instalações. 
+***
 
+### Step 5. Install dependencies
 
-=== Instalar as bibliotecas/pacotes abaixo:
+Run the following command to install required libraries and tools:
+
+```shell
  sudo apt-get install swig \
  libgtk2.0-dev \
  libimlib2 libimlib2-dev \
@@ -92,14 +103,18 @@ Tip #3: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar a
  libglew2.0 libglew-dev \
  libgtk-3-dev \
  cmake cmake-curses-gui cmake-qt-gui
+```
 
-Obs: Retirei a libglewmx-dev da lista pois estava dando conflito no Ubuntu 18.04. Se alguem verificar que é necessária verificar a versão correta que não dê conflito.
+Finally, install `jasper` from a new source:
 
-Em seguida:
+```console
  sudo add-apt-repository "deb http://security.ubuntu.com/ubuntu xenial-security main"
  sudo apt update
  sudo apt install libjasper1 libjasper-dev
  sudo updatedb
+```
+
+***
 
 === Se o computador possui placa NVIDIA, siga os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA-10.
 
