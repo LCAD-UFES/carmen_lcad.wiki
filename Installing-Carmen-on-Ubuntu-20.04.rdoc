@@ -24,6 +24,9 @@ Examine os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Inst
 
 OBS: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as instalações. 
 
+=== Adicionar repositório do Qt:
+ sudo add-apt-repository ppa:rock-core/qt4
+ sudo apt update
 
 === Instalar as bibliotecas/pacotes abaixo:
  sudo apt-get install swig \
@@ -67,6 +70,13 @@ OBS: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as i
  libglew2.1 libglew-dev \
  libgtk-3-dev \
  cmake cmake-curses-gui cmake-qt-gui
+
+Em seguida:
+ sudo add-apt-repository "deb http://security.ubuntu.com/ubuntu xenial-security main"
+ sudo apt update
+ sudo apt install libjasper1 libjasper-dev
+ sudo updatedb
+
 
 Em seguida:
  sudo add-apt-repository "deb http://security.ubuntu.com/ubuntu xenial-security main"
