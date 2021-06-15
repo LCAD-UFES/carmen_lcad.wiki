@@ -1,6 +1,6 @@
 === Se o computador possui placa NVIDIA
 
-Examine os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA-10 antes de prosseguir.
+Examine os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA-11 antes de prosseguir.
 
 === Atualizar o apt: 
   sudo apt-get update  
@@ -81,7 +81,7 @@ Em seguida:
 Em seguida:
  curl https://bootstrap.pypa.io/pip/2.7/get-pip.py --output get-pip.py
 
-=== Se o computador possui placa NVIDIA, siga os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA-10.
+=== Se o computador possui placa NVIDIA, siga os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA-11.
 
 === Para instalação do Eclipse, siga os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Eclipse.
 
