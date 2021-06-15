@@ -70,25 +70,36 @@ Na página CuDNN Download, marque a caixa  **I Agree To the Terms of the cuDNN S
 Abra o terminal na pasta dos downloads e instale os três pacotes:
 ```
 cd ~/Downloads
-sudo dpkg -i libcudnn7_7.6.5.32-1+cuda10.0_amd64.deb
-sudo dpkg -i libcudnn7-dev_7.6.5.32-1+cuda10.0_amd64.deb
-sudo dpkg -i libcudnn7-doc_7.6.5.32-1+cuda10.0_amd64.deb
+sudo dpkg -i libcudnn8_8.2.1.32-1+cuda11.3_amd64.deb
+sudo dpkg -i libcudnn8-dev_8.2.1.32-1+cuda11.3_amd64.deb
+sudo dpkg -i libcudnn8-samples_8.2.1.32-1+cuda11.3_amd64.deb
 ```
 Para testar:
 ```
-cp -r /usr/src/cudnn_samples_v7/ $HOME
-cd  $HOME/cudnn_samples_v7/mnistCUDNN
+cp -r /usr/src/cudnn_samples_v8/ $HOME
+cd ~/cudnn_samples_v8/mnistCUDNN/
 make clean && make
 ./mnistCUDNN
 ```
 
-Caso o seguinte erro aconteça:
+Caso um dos seguintes erros aconteçam:
+
+```
+test.c:1:10: fatal error: FreeImage.h: No such file or directory
+    1 | #include "FreeImage.h"
+      |          ^~~~~~~~~~~~~
+compilation terminated.
+Faça:
+sudo apt-get install -y libfreeimage-dev
+```
 
 ```
 error while loading shared libraries: libcudart.so.9.0: cannot open shared object file: No such file or directory
 Faça:
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda/lib64
 ```
+
+
 
 
 Instalar outras dependências:
