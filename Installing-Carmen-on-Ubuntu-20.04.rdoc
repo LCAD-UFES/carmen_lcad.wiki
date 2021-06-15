@@ -64,7 +64,7 @@ OBS: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as i
  make libtiff5-dev tcsh wget \
  linux-headers-`uname -r` kmod libraw1394-11 libgtkmm-2.4-dev libglademm-2.4-dev \
  libgtkglextmm-x11-1.2-dev libudev-dev \
- libvtk6* \
+ libvtk6* curl\
  qttools5-dev libasound2-dev \
  mpg123 portaudio19-dev libjsoncpp-dev \
  libglew2.1 libglew-dev \
@@ -79,10 +79,7 @@ Em seguida:
 
 
 Em seguida:
- sudo add-apt-repository "deb http://security.ubuntu.com/ubuntu xenial-security main"
- sudo apt update
- sudo apt install libjasper1 libjasper-dev
- sudo updatedb
+ curl https://bootstrap.pypa.io/pip/2.7/get-pip.py --output get-pip.py
 
 === Se o computador possui placa NVIDIA, siga os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA-10.
 
