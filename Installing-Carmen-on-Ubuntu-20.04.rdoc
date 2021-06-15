@@ -108,6 +108,16 @@ Em seguida:
  sudo updatedb
  cd ../..
 
+Caso no make -j12 apresente algum erro relacionado ao ffmpeg, faça:
+
+ gedit ~/packages_carmen/opencv-3.2.0/modules/videoio/src/cap_ffmpeg_impl.hpp
+
+Copie e cole no arquivo as três linhas abaixo:
+
+ #define AV_CODEC_FLAG_GLOBAL_HEADER (1 << 22)
+ #define CODEC_FLAG_GLOBAL_HEADER AV_CODEC_FLAG_GLOBAL_HEADER
+ #define AVFMT_RAWPICTURE 0x0020
+
 Comandos acima em uma linha:
 
  wget https://github.com/opencv/opencv/archive/3.2.0.tar.gz -O opencv_3.2.0.tar.gz && wget https://github.com/opencv/opencv_contrib/archive/3.2.0.tar.gz -O opencv_contrib-3.2.0_.tar.gz && tar xvzf opencv_3.2.0.tar.gz && tar xzvf opencv_contrib-3.2.0_.tar.gz && cd opencv-3.2.0/ && mkdir build && cd build/ && cmake -D BUILD_TIFF=ON -D WITH_CUDA=OFF -D ENABLE_AVX=OFF -D WITH_OPENGL=OFF -D WITH_OPENCL=OFF -D WITH_IPP=OFF -D  WITH_TBB=ON -D WITH_EIGEN=OFF -D WITH_V4L=OFF -D WITH_VTK=OFF -D BUILD_TESTS=OFF -D  BUILD_PERF_TESTS=OFF -D INSTALL_C_EXAMPLES=ON -D BUILD_EXAMPLES=ON -D OPENCV_EXTRA_MODULES_PATH=../../opencv_contrib-3.2.0/modules -D CMAKE_BUILD_TYPE=RELEASE .. && make -j12 && sudo make install && sudo ldconfig && sudo updatedb
