@@ -31,7 +31,7 @@ CUDA Installer                                                               │
 │   [X] CUDA Documentation 11.0                                                │
 │   Options                                                                    │
 │   Install 
-
+```
 Novamente na página de download do CUDA 10.0, baixe e instale os Patches existentes um por um, de forma semelhante à instalação base:
 - comando `sudo sh <nome do arquivo>`
 - Desça pelos termos pressionando espaço
