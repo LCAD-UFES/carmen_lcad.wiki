@@ -178,11 +178,11 @@ Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/mod
 
  raw1394 
 
-=== Instalar PCL 1.8 (Demora bastante. USAR '-j' PODE TRAVAR A MÁQUINA!)
+=== Instalar PCL 1.9 (Demora bastante. USAR '-j' PODE TRAVAR A MÁQUINA!)
 **Dica: inicie a instalação a noite e vá dormir.
- wget https://github.com/PointCloudLibrary/pcl/archive/pcl-1.8.0.tar.gz
- tar -xf pcl-1.8.0.tar.gz
- cd pcl-pcl-1.8.0
+ wget https://github.com/PointCloudLibrary/pcl/archive/pcl-1.9.0.tar.gz
+ tar -xf pcl-1.9.0.tar.gz
+ cd pcl-pcl-1.9.0
  mkdir build && cd build
  cmake ..
  make
