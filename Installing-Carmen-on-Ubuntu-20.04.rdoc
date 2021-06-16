@@ -60,7 +60,7 @@ OBS: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as i
  libqhull* libgtest-dev git \
  libflann1.9 \
  libeigen3-dev \
- libboost-all-dev libflann-dev libproj-dev libsuitesparse-dev libqt4-dev qt4-qmake \
+ libflann-dev libproj-dev libsuitesparse-dev libqt4-dev qt4-qmake \
  make libtiff5-dev tcsh wget \
  linux-headers-`uname -r` kmod libraw1394-11 libgtkmm-2.4-dev libglademm-2.4-dev \
  libgtkglextmm-x11-1.2-dev libudev-dev \
@@ -261,6 +261,18 @@ MODELO DE INSTALAÇÃO PARA VERSÃO NOVA do g2o
 Caso no futuro haja alguma problema de compatibilidade com essa LIB, um fork na ultima versão funcionando está no git do lcad (aqui)[https://github.com/LCAD-UFES/g2o-1.git]
 
 (((*OBS!*))O REPOSITÓRIO OFICIAL do g2o FOI ATUALIZADO PARA O g++14 e atualmente estamos no g++11. Caso seja necessário utilizar a versão oficial, efetuar o git clone da versão: https://github.com/RainerKuemmerle/g2o.git em vez da versão do LCAD (Instale apenas UMA das versões).
+
+=== Instalar a boost:
+
+ cd
+ wget http://downloads.sourceforge.net/project/boost/boost/1.54.0/boost_1_61_0.tar.gz
+ tar -zxvf boost_1_61_0.tar.gz
+ cd boost_1_61_0
+ # get the no of cpucores to make faster
+ cpuCores=`cat /proc/cpuinfo | grep "cpu cores" | uniq | awk '{print $NF}'`
+ echo "Available CPU cores: "$cpuCores
+ ./bootstrap.sh  # this will generate ./b2
+ sudo ./b2 --with=all -j $cpuCores install
 
 
 === Faça o link abaixo da boost 
