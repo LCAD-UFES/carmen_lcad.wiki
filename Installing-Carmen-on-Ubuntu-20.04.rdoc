@@ -190,7 +190,11 @@ Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/mod
  ./bootstrap.sh  # this will generate ./b2
  sudo ./b2 --with=all -j $cpuCores install
 
-
+=== Faça os links abaixo:
+ sudo ln -s /usr/local/lib/libboost_thread.a /usr/local/lib/libboost_thread-mt.a
+ sudo ln -s /usr/local/lib/libboost_thread.so /usr/local/lib/libboost_thread-mt.so
+ sudo ln -s /usr/local/lib/libboost_thread.so.1.61.0 /usr/local/lib/libboost_thread-mt.so.1.61.0
+ 
 === Instalar PCL 1.9 (Demora bastante. USAR '-j' PODE TRAVAR A MÁQUINA!)
 **Dica: inicie a instalação a noite e vá dormir.
  wget https://github.com/PointCloudLibrary/pcl/archive/pcl-1.9.0.tar.gz
