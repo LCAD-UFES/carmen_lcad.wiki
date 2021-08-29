@@ -4,6 +4,7 @@ Para funcionar o raid:
 ```
 sudo apt-get install dmraid
 ```
+Para configurar o OpenJAUS siga o tutorial em : $CARMEN_HOME/sharedlib/OpenJAUS/README_ALBERTO.txt
 
 Para que o GPS e o XSENS sejam configurados automaticamente ao serem conectados às portas USB, copie o seguinte arquivo do diretório data do Carmen para sua máquina:
 ```
