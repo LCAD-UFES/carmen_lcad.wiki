@@ -39,15 +39,17 @@ editar o /etc/rc.local e adicionar a linha abaixo antes de "exit 0":
 (Creditos: Raphael)
 Certifique-se de que os arquivos "restore-iptable.sh" e "restore-iptables-connection.service" estão em $CARMEN_HOME/src/utilities/scripts e faça:
 ```
+Copie o restore-iptable.sh para o /usr/bin
+  sudo cp $CARMEN_HOME/src/utilities/scripts/restore-iptable.sh /usr/bin/
 Certifique que o script esteja executável: 
-  chmod +x  restore-iptable.sh
+  sudo chmod +x  /usr/bin/restore-iptable.sh
 
 Instale o serviço systemd e habilite-o para início automático no boot:
-  sudo  cp  $CARMEN_HOME/src/utilities/scripts/restore-iptables-connection.service /etc/systemd/system/ 
-  sudo  chmod  664   /etc/systemd/system/restore-iptables-connection.service
-  sudo  systemctl  daemon-reload
-  sudo  systemctl  enable  restore-iptables-connection.service
-  sudo  systemctl  start  restore-iptables-connection.service
+  sudo cp $CARMEN_HOME/src/utilities/scripts/restore-iptables-connection.service /etc/systemd/system/ 
+  sudo chmod 664 /etc/systemd/system/restore-iptables-connection.service
+  sudo systemctl daemon-reload
+  sudo systemctl enable restore-iptables-connection.service
+  sudo systemctl start restore-iptables-connection.service
 ```
 A configuração está concluída. Faça um reboot para testar se a internet para todos os dispositivos na rede fica acessível (raspbery, GPS com conexão NTRIP).
 
