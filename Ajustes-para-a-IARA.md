@@ -51,8 +51,6 @@ Instale o serviço systemd e habilite-o para início automático no boot:
   sudo systemctl enable restore-iptables-connection.service
   sudo systemctl start restore-iptables-connection.service
 ```
-A configuração está concluída. Faça um reboot para testar se a internet para todos os dispositivos na rede fica acessível (raspbery, GPS com conexão NTRIP).
-
 Caso queira conhecer outras opções válidas no systemd: man  systemd.service
 
 É necessário ainda:
@@ -65,6 +63,8 @@ Para tornar isso permanente, inclua as linhas abaixo em /etc/sysctl.conf:
   net.ipv4.conf.default.forwarding=1
   net.ipv4.conf.all.forwarding=1
 ```
+
+A configuração está concluída. Faça um reboot para testar se a internet para todos os dispositivos na rede fica acessível (raspbery, GPS com conexão NTRIP).
 No Network Manager, tem que setar "Use this connection only for resources on its network" (Network Manager->IPv4 Settings->Routes) em todas as redes cabeadas exceto a do iPhone.
 
 ### Ajustes acesso Raspberry
