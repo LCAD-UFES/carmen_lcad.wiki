@@ -44,8 +44,10 @@ OBS: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as i
  libxi-dev libxi6 \
  libxmu-dev libxmu6 \
  build-essential libforms-dev \
- byacc flex doxygen \
- libgflags-dev \
+ byacc flex doxygen
+
+
+ sudo apt-get install libgflags-dev \
  libespeak-dev libfftw3-dev pkg-config \
  libavcodec-dev libavformat-dev libswscale-dev libtbb2 libtbb-dev \
  libjpeg-dev libpng-dev libpng++-dev libtiff-dev \
