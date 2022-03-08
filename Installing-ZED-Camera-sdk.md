@@ -1,4 +1,4 @@
-Carmen-LCAD has integrated support for the [Zed Stereo Camera](https://www.stereolabs.com/zed/). To utilize it, you will need to download the Zed camera sdk. The last version used was [3.6 click here to got to the download page](the https://www.stereolabs.com/developers/release/3.6/)
+Carmen-LCAD has integrated support for the [Zed Stereo Camera](https://www.stereolabs.com/zed/). To utilize it, you will need to download the Zed camera sdk. The last version used was [3.6 click here to got to the download page](https://www.stereolabs.com/developers/release/3.6/)
 We are using the cuda 10.0 version
 CUDA 10.0
 
