@@ -5,7 +5,16 @@ _ Erros muito frequêntes/versão de programas devem alterar o tutorial de insta
 
 ## Instalação Ubuntu 18.04
 
-#### Erros Compilação modulos que usam a biblioteca bullet
+#### Erros Compilação modulos que usam a biblioteca bullet ou LinearMath.h
+
+Primeiro verifique se a biblioteca bullet foi compilada corretamente.
+
+  sudo apt-get update 
+  sudo apt-get install libbullet-dev
+
+https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Carmen-LCAD-on-Ubuntu-18.04#instalar-bullet-fann-e-kvaser-sdk-
+
+Depois de instalar, tente compilar novamente. 
 
 Alguns módulos que usam a bullet como o neural_object_detector3 ou velodyne_camera_calibration apresentaram erro de compilação
  por falta de link com alguns .h da bullet, isso foi resolvido adicionando ao makefile o caminho no IFLAGS 
