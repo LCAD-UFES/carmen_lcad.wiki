@@ -6,14 +6,14 @@ Se for instalar o Ubuntu 18.04, no inicio da instalação do Ubuntu, marque a op
 Uma novidade que você pode encontrar na instalação é MOK (https://wiki.ubuntu.com/UEFI/SecureBoot/DKMS). Para tudo dar certo use uma senha para o MOK e, no reboot após a instalação, escolha, na tela azul, "Enroll MOK" e NÃO reboot; depois entre sua senha MOK; "Continue" e então reboot.
 
 
-Após a instalação do Ubuntu 18.04, execute o programa Software Updater.
+Após a instalação do Ubuntu 18.04, execute o programa Software & Updates.
 
 Acesse a aba Additional drivers, selecione a primeira opção de driver NVIDIA, clique em Apply Changes. Aguarde o fim do processo, quando aparecerá a opção de reiniciar o computador, e o reinicie.
 
 ### Instalação de CUDA 10.0 (Ubuntu 18.04)
 
 Acesse o link abaixo:\
-[CUDA 10.0 download runfile](https://developer.nvidia.com/cuda-10.0-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804)
+[CUDA 10.0 download runfile](https://developer.nvidia.com/cuda-10.0-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=runfilelocal)
 
 Faça download do Base Installer e, com o terminal aberto na pasta de Downloads, digite o comando:
 ```
