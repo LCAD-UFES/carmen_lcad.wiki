@@ -167,7 +167,7 @@ Comandos acima em uma linha:
  git clone https://github.com/RhobanDeps/flycapture.git && cd flycapture && sudo sh install_flycapture.sh && cd ..
 
 Caso ocorra algum erro relacionado ao dpkg, com a descrição de "dependency problems - leaving unconfigured",
-veja no FAQ a solução ( aqui[https://github.com/LCAD-UFES/carmen_lcad/wiki/FAQ-Instala%C3%A7%C3%A3o-Carmen#erros-instala%C3%A7%C3%A3o-do-flycapture] )
+veja no FAQ a solução ( aqui[https://github.com/LCAD-UFES/carmen_lcad/wiki/FAQ-Instala%C3%A7%C3%A3o-Carmen#erros-instala%C3%A7%C3%A3o-do-flycapture] ).
 
 Depois de instalar as dependências, adicionar a linha abaixo no arquivo /etc/modules (PRECISA?):
 
@@ -253,7 +253,7 @@ MODELO DE INSTALAÇÃO PARA VERSÃO NOVA do g2o:
  sudo make install
  cd ../..
 
-Caso no futuro haja alguma problema de compatibilidade com essa LIB, um fork na ultima versão funcionando está no git do lcad (aqui)[https://github.com/LCAD-UFES/g2o-1.git]
+Caso no futuro haja alguma problema de compatibilidade com essa LIB, um fork na ultima versão funcionando está no git do lcad ( aqui[https://github.com/LCAD-UFES/g2o-1.git] ).
 
 (((*OBS!*))O REPOSITÓRIO OFICIAL do g2o FOI ATUALIZADO PARA O g++14 e atualmente estamos no g++11. Caso seja necessário utilizar a versão oficial, efetuar o git clone da versão: https://github.com/RainerKuemmerle/g2o.git em vez da versão do LCAD (Instale apenas UMA das versões).
 
