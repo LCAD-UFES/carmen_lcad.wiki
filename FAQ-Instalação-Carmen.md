@@ -35,9 +35,7 @@ dpkg: error processing linux-server (--configure):
  dependency problems - leaving unconfigured
 ```
 
-* Descrição:
-
-O problema não é do flycapture, mas sim do dpkg.
+OBS: O problema não é do flycapture, mas sim do dpkg.
 
 * Solução Proposta:
 
