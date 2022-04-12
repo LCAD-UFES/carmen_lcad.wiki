@@ -155,7 +155,7 @@ Comandos acima em uma linha:
 
  cd linuxcan && make && sudo make install && cd ../FANN-2.2.0-Source && mkdir build && cd build && cmake .. && make && sudo make install && cd ~/packages_carmen
 
-=== Instalar a versao 2.11 do flycapture 
+=== Instalar a versão 2.11 do flycapture 
 
  git clone https://github.com/RhobanDeps/flycapture.git
  cd flycapture
