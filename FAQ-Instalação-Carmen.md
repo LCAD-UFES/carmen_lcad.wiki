@@ -24,6 +24,43 @@ Alguns módulos que usam a bullet como o neural_object_detector3 ou velodyne_cam
 -I/usr/include/bullet/
 ```
 
+#### Erros Instalação do flycapture
+
+***
+
+* Erro (Exemplo):
+
+```
+dpkg: error processing linux-server (--configure):
+ dependency problems - leaving unconfigured
+```
+
+* Descrição:
+
+O problema não é do flycapture, mas sim do dpkg.
+
+* Solução Proposta:
+
+```
+dpkg --configure -a
+apt-get update
+```
+
+Opcional:
+```
+ find /var/lib/apt/lists -type f  |xargs rm -f >/dev/null \
+```
+Continuando:
+```
+dpkg --remove linux-server
+apt-get install -f
+apt-get install linux-server
+```
+
+Fonte:
+https://askubuntu.com/questions/252777/how-can-i-resolve-dpkg-dependency
+
+
 #### Erros Instalação da Caffe-enet
 
 ***
