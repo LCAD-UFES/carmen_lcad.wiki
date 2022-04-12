@@ -70,7 +70,7 @@ OBS: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as i
  libgtk-3-dev \
  cmake cmake-curses-gui cmake-qt-gui
 
-Obs: Retirei a libglewmx-dev da lista pois estava dando conflito no Ubuntu 18.04. Se alguem verificar que é necessária verificar a versão correta que não dê conflito.
+Obs: Retirei a libglewmx-dev da lista pois estava dando conflito no Ubuntu 18.04. Se alguem verificar que é necessária, verificar a versão correta que não dê conflito.
 
 Em seguida:
  sudo add-apt-repository "deb http://security.ubuntu.com/ubuntu xenial-security main"
@@ -82,12 +82,12 @@ Em seguida:
 
 === Para instalação do Eclipse, siga os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Eclipse.
 
-=== IMPORTANTE: A INSTALAÇÃO DOS PACOTES ABAIXO PODEM SEGUIR SEU CRITÉRIO DE ORGANIZAÇÃO DE DIRETÓRIOS NO SEU LINUX! POR EXEMPLO, O LOCAL MAIS COMUM É O /usr/local/ PARA PACOTES DE BIBLIOTECAS. JÁ PARA PROGRAMAS COMO O ECLIPSE O MAIS COMUM É o diretório /opt/ DE FORMA QUE ESSES PACOTES FICARÃO DISPONÍVEIS PARA TODOS OS USUÁRIOS DA MÁQUINA (PARA ACESSAR AS PASTAS DE INSTALAÇÃO, POIS QUANDO O PACOTE É INSTALADO A MAIORIA JÁ É INSTALADA PARA TODOS OS USÚARIOS) 
-=== SE VOCÊ PREFERIR UM OUTRO MODELO QUE SUGERIMOS É CRIAR UMA PASTA NA SUA HOME COM NOME packages_carmen PARA CENTRALIZAR E SEPARAR ESSES PACOTES.
+=== IMPORTANTE: A INSTALAÇÃO DOS PACOTES ABAIXO PODEM SEGUIR SEU CRITÉRIO DE ORGANIZAÇÃO DE DIRETÓRIOS NO SEU LINUX! POR EXEMPLO, O LOCAL MAIS COMUM É O /usr/local/ PARA PACOTES DE BIBLIOTECAS. JÁ PARA PROGRAMAS COMO O ECLIPSE, O MAIS COMUM É O DIRETÓRIO /opt/ , DE FORMA QUE ESSES PACOTES FICARÃO DISPONÍVEIS PARA TODOS OS USUÁRIOS DA MÁQUINA (PARA ACESSAR AS PASTAS DE INSTALAÇÃO, POIS QUANDO O PACOTE É INSTALADO A MAIORIA JÁ É INSTALADA PARA TODOS OS USÚARIOS) 
+=== SE VOCÊ PREFERIR, UM OUTRO MODELO QUE SUGERIMOS É CRIAR UMA PASTA NA SUA HOME COM NOME packages_carmen PARA CENTRALIZAR E SEPARAR ESSES PACOTES.
 
-=== ABAIXO DE CADA PASSO DE INSTALACAO HAVERA UM BLOCO DE "Comandos acima em uma linha". ESSA OPÇÃO JUNTA TODOS OS COMANDOS DO PASSO EM UMA UNICA LINHA DE CODIGO. SE VOCE AINDA NAO INSTALOU O CARMEN MAIS DE 5 VEZES, NAO USE ESSA OPÇÃO.
+=== ABAIXO DE CADA PASSO DE INSTALACAO HAVERÁ UM BLOCO DE "Comandos acima em uma linha". ESSA OPÇÃO JUNTA TODOS OS COMANDOS DO PASSO EM UMA ÚNICA LINHA DE CODIGO. SE VOCÊ AINDA NÃO INSTALOU O CARMEN MAIS DE 5 VEZES, NÃO USE ESSA OPÇÃO.
 
-=== ESSA INSTALAÇÃO SEGUIRÁ O MODELO DE INSTALAÇÃO no ~/packages_carmen LEMBRE-SE DE APAGAR AS PASTAS COMPACTADAS (tar.gz etc) APÓS TERMINAR AS INSTALAÇÕES
+=== ESSA INSTALAÇÃO SEGUIRÁ O MODELO DE INSTALAÇÃO no ~/packages_carmen , LEMBRE-SE DE APAGAR AS PASTAS COMPACTADAS (tar.gz etc) APÓS TERMINAR AS INSTALAÇÕES
 
 === Instalar OpenCV 3.2.0: 
  cd ~/packages_carmen
@@ -111,7 +111,7 @@ Comandos acima em uma linha:
 
 
 
-NA compilação pode aparecer o erro de "Hdf5 nÃo encontrado", para resolver, edit o arquivo common.cmake (no diretório ../opencv/modules/python) e , (logo abaixo da linha set(PYTHON_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../"), insira as seguintes linhas:
+Na compilação pode aparecer o erro de "Hdf5 não encontrado", para resolver, edit o arquivo common.cmake (no diretório ../opencv/modules/python) e , (logo abaixo da linha set(PYTHON_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../"), insira as seguintes linhas:
 
   find_package(HDF5)
   include_directories(${HDF5_INCLUDE_DIRS})
@@ -136,7 +136,7 @@ Comandos acima em uma linha:
 
  cd ~/packages_carmen && sudo apt-get update && sudo apt-get install libbullet-dev && wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz && wget "https://www.kvaser.com/download/?utm_source=software&utm_ean=7330130980754&utm_status=latest" -O linuxcan.tar.gz && tar -xvf linuxcan.tar.gz && tar -xvf FANN-2.2.0-Source.tar.gz
 
-Continuando a instala'c~ao:
+Continuando a instalação:
 
  cd linuxcan
  make
@@ -153,7 +153,7 @@ Comandos acima em uma linha:
 
  cd linuxcan && make && sudo make install && cd ../FANN-2.2.0-Source && mkdir build && cd build && cmake .. && make && sudo make install && cd ~/packages_carmen
 
-=== Intalar a versao 2.11 do flycapture 
+=== Instalar a versao 2.11 do flycapture 
 
  git clone https://github.com/RhobanDeps/flycapture.git
  cd flycapture
@@ -164,7 +164,7 @@ Comandos acima em uma linha:
 
  git clone https://github.com/RhobanDeps/flycapture.git && cd flycapture && sudo sh install_flycapture.sh && cd ..
 
-Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/modules (PRECISA?):
+Depois de instalar as dependências, adicionar a linha abaixo no arquivo /etc/modules (PRECISA?):
 
  raw1394 
 
@@ -413,12 +413,12 @@ Atualize as variáveis de ambiente em todos os terminais executando o comando "b
 
 === Instalar a MAE
 
-Tenha certeza que o bash foi atualizado de forma que as variáveis de ambiente sejam carregadas.
+Tenha certeza que o bash foi atualizado, de forma que as variáveis de ambiente sejam carregadas.
 
  cd $MAEHOME
  make
 
-Verifique se a biblioteca da MAE libnet_conn.a foi gerado em MAEHOME/lib e se o compilador da MAE netcomp foi gerado em MAEHOME/bin.
+Verifique se a biblioteca da MAE libnet_conn.a foi gerada em MAEHOME/lib , e se o compilador da MAE netcomp foi gerado em MAEHOME/bin.
 
 === Instalar o CARMEN 
 
@@ -432,8 +432,8 @@ IMPORTANTE: (1) Se o seu computador não possui placa de vídeo NVIDIA, Editar o
  enter nessa linha -> Install path [/usr/local/]: 
  Robot numbers [*]: 1,2
 
-Para compilar, use o script make_all. Ele limpa os arquivos gerados no make anterior (make clean) e executa a instalação de todos os pacotes do Carmen. *Parabéns ao Rafael por ter escrito este script! =D* 
-O script do Rafael tem duas etapas. Na primeira, ele pode mostrar alguns erros na tela, mas não tem problema. Na segunda etapa, é onde a compilação acontece de verdade. Nessa fase, o script deveria ir até o final sem erros.
+Para compilar, use o script make_all. Ele limpa os arquivos gerados no make anterior (make clean) e executa a instalação de todos os pacotes do Carmen. *Parabéns ao Raphael por ter escrito este script! =D* 
+O script do Raphael tem duas etapas. Na primeira, ele pode mostrar alguns erros na tela, mas não tem problema. Na segunda etapa, é onde a compilação acontece de verdade. Nessa fase, o script deveria ir até o final sem erros.
 Quem quiser, pode usar o comando 'make' na pasta carmen_lcad/src (veja observações abaixo). 
 
  cd ..
