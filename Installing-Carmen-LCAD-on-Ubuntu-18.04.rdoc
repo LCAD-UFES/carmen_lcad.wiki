@@ -240,7 +240,7 @@ Se houver alguma forma mais eficiente, por favor contribua! =D
 
 Fica a seu critério usar o /usr/local ou o ~/packages_carmen para instalar essa lib, se usar o /usr/local todos os comandos tem que ser sudo.
 
-MODELO DE INSTALAÇÃO PARA VERSÃO NOVA do g2o
+MODELO DE INSTALAÇÃO PARA VERSÃO NOVA do g2o:
  
  Tenha certeza de ter lido atentamente o texto anterior até aqui!
  cd ~/packages_carmen
