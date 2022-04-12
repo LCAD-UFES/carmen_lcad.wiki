@@ -167,7 +167,7 @@ Comandos acima em uma linha:
  git clone https://github.com/RhobanDeps/flycapture.git && cd flycapture && sudo sh install_flycapture.sh && cd ..
 
 Caso ocorra algum erro relacionado ao dpkg, com a descrição de "dependency problems - leaving unconfigured",
-veja no FAQ a solução: https://github.com/LCAD-UFES/carmen_lcad/wiki/FAQ-Instala%C3%A7%C3%A3o-Carmen#erros-instala%C3%A7%C3%A3o-do-flycapture
+veja no FAQ a solução aqui[https://github.com/LCAD-UFES/carmen_lcad/wiki/FAQ-Instala%C3%A7%C3%A3o-Carmen#erros-instala%C3%A7%C3%A3o-do-flycapture]
 
 Depois de instalar as dependências, adicionar a linha abaixo no arquivo /etc/modules (PRECISA?):
 
