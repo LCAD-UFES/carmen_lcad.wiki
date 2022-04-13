@@ -92,7 +92,7 @@ Em seguida:
 === Instalar OpenCV 3.2.0:
  cd $HOME
  mkdir packages_carmen 
- cd ~/packages_carmen
+ cd packages_carmen
  wget https://github.com/opencv/opencv/archive/3.2.0.tar.gz -O opencv_3.2.0.tar.gz
  wget https://github.com/opencv/opencv_contrib/archive/3.2.0.tar.gz -O opencv_contrib-3.2.0_.tar.gz
  tar xvzf opencv_3.2.0.tar.gz
