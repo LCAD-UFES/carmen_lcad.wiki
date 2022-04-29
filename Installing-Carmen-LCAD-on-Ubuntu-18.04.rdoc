@@ -266,7 +266,7 @@ Caso no futuro haja alguma problema de compatibilidade com essa LIB, um fork na 
  cd ~/packages_carmen
  git clone https://github.com/davisking/dlib.git
  cd dlib/
- git checkout v19.17
+ git checkout -b v19.17
  git pull origin v19.17
  mkdir build && cd build
  cmake ..
