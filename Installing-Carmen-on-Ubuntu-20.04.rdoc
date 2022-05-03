@@ -207,7 +207,7 @@ Atenção: Caso esse link fique fora do ar, obtenha de outro local com essa mesm
  tar -xf pcl-1.8.0.tar.gz
  cd pcl-pcl-1.8.0
  mkdir build && cd build
-  perl -i.bak  -p -e 's/return \(plane_coeff_d_\);/return \(*plane_coeff_d_\);/g;' ../segmentation/include/pcl/segmentation/plane_coefficient_comparator.h
+ perl -i.bak  -p -e 's/return \(plane_coeff_d_\);/return \(*plane_coeff_d_\);/g;' ../segmentation/include/pcl/segmentation/plane_coefficient_comparator.h
  cmake ..
  perl -i.bak  -p -e 's/-lm/-lm -llz4/g;' kdtree/CMakeFiles/pcl_kdtree.dir/link.txt # O certo é inserir isso no cmake do pcl, se alguém encontrar uma forma melhor de fazer isso, modifique
  make
