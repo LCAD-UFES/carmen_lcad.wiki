@@ -209,7 +209,7 @@ Atenção: Caso esse link fique fora do ar, obtenha de outro local com essa mesm
  mkdir build && cd build
   perl -i.bak  -p -e 's/return \(plane_coeff_d_\);/return \(*plane_coeff_d_\);/g;' ../segmentation/include/pcl/segmentation/plane_coefficient_comparator.h
  cmake ..
- perl -i.bak  -p -e 's/-lm/-lm -llz4/g;' kdtree/CMakeFiles/pcl_kdtree.dir/link.txt
+ perl -i.bak  -p -e 's/-lm/-lm -llz4/g;' kdtree/CMakeFiles/pcl_kdtree.dir/link.txt # O certo é inserir isso no cmake do pcl, se alguém encontrar uma forma melhor de fazer isso, modifique
  make
  sudo make install
  cd ../..
@@ -295,7 +295,7 @@ Caso no futuro haja alguma problema de compatibilidade com essa LIB, um fork na 
  cd ~/packages_carmen
  git clone https://github.com/davisking/dlib.git
  cd dlib/
- git checkout v19.17
+ git checkout -b v19.17
  git pull origin v19.17
  mkdir build && cd build
  cmake ..
@@ -305,7 +305,7 @@ Caso no futuro haja alguma problema de compatibilidade com essa LIB, um fork na 
 
 Comandos acima em uma linha:
 
- cd ~/packages_carmen && git clone https://github.com/davisking/dlib.git && cd dlib/ && git checkout v19.17 &&  git pull origin v19.17 && mkdir build && cd build && cmake .. && make -j 8 && sudo make install && cd ../..
+ cd ~/packages_carmen && git clone https://github.com/davisking/dlib.git && cd dlib/ && git checkout -b v19.17 &&  git pull origin v19.17 && mkdir build && cd build && cmake .. && make -j 8 && sudo make install && cd ../..
 
 === Instalar libwnn: 
 
@@ -478,13 +478,14 @@ IMPORTANTE 1: Se der erro na compilação por falta da biblioteca lippicv (modul
 
 IMPORTANTE 2: Em função da ordem de compilação do Carmen, podem aparecer erros do tipo "carmen/web_cam_interface.h: No such file or directory" durante a compilação de alguns módulos. Quando isso acontecer, entre na pasta do modulo (e.g., "web_cam") que apresentou erro, compile o mesmo, e tente novamente. Isso pode acontecer com bibliotecas também durante a fase de linking. Nesse caso, o erro vai ser algo como "cannot find -llane_detector_interface". A solução é a mesma do caso anterior, entre no diretório "lane_detector", compile o módulo, e tente novamente.
 
+
 IMPORTANTE 4: Se der o erro "bash: ./configure: Permissão negada". Realize o comando chmod +x configure
 
-=== Baixar mapas do carro atualizado (map_ida_guarapari-20170403-3 e map_voltadaufes-201903025)
+=== Baixar mapas do carro atualizado (Obs.: Ajude a manter esses links atualizados!)
 
-https://drive.google.com/open?id=1PCnMImaJ59EPBnjI2ZCGebtOOs8ku_f5
+map_ida_guarapari-20170403-3[https://drive.google.com/open?id=1PCnMImaJ59EPBnjI2ZCGebtOOs8ku_f5]
 
-https://drive.google.com/file/d/1NFfLwCWqvoldjjaPb0pqO4j__LYkNnUr/view
+Mapa Volta Da Ufes Atualizado[https://drive.google.com/drive/folders/1TxcDDNIBQPujiUD0fW3Oszm6tFgE7a2N?usp=sharing]
 
 Descompacte para a pasta carmen_lcad/data
 
@@ -497,7 +498,7 @@ Git will store your credentials in clear text in a local file (.git-credentials)
   sudo chmod -R 777 /dados
 
 === Teste a instalação
-Para testar se a instalação foi bem sucedida, execute o Carmen seguindo os passos no vídeo {First execution of Carmen software}[https://youtu.be/n9A-i4MZfXo].
+Para testar se a instalação foi bem sucedida, execute o Carmen seguindo os passos no vídeo {First execution of Carmen-LCAD software}[https://youtu.be/O9rIQzc9N-o].
 
 === Somente para instalação na IARA
 Caso a instalação do Carmen esteja sendo feita no computador da IARA, acesse {Passos adicionais para instalação no computador da IARA}[https://github.com/LCAD-UFES/carmen_lcad/wiki/Passos-adicionais-para-instala%C3%A7%C3%A3o-no-computador-da-IARA].
