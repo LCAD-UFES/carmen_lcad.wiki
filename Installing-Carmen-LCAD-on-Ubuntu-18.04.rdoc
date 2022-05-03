@@ -276,7 +276,7 @@ Caso no futuro haja alguma problema de compatibilidade com essa LIB, um fork na 
 
 Comandos acima em uma linha:
 
- cd ~/packages_carmen && git clone https://github.com/davisking/dlib.git && cd dlib/ && git checkout v19.17 &&  git pull origin v19.17 && mkdir build && cd build && cmake .. && make -j 8 && sudo make install && cd ../..
+ cd ~/packages_carmen && git clone https://github.com/davisking/dlib.git && cd dlib/ && git checkout -b v19.17 &&  git pull origin v19.17 && mkdir build && cd build && cmake .. && make -j 8 && sudo make install && cd ../..
 
 === Instalar libwnn: 
 
@@ -455,7 +455,7 @@ IMPORTANTE 4: Se der o erro "bash: ./configure: Permissão negada". Realize o co
 
 map_ida_guarapari-20170403-3[https://drive.google.com/open?id=1PCnMImaJ59EPBnjI2ZCGebtOOs8ku_f5]
 
-Mapa Volda Da Ufes Atualizado[https://drive.google.com/drive/folders/1TxcDDNIBQPujiUD0fW3Oszm6tFgE7a2N?usp=sharing]
+Mapa Volta Da Ufes Atualizado[https://drive.google.com/drive/folders/1TxcDDNIBQPujiUD0fW3Oszm6tFgE7a2N?usp=sharing]
 
 Descompacte para a pasta carmen_lcad/data
 
