@@ -57,6 +57,11 @@ instale as bibliotecas recomendadas e tente compilar novamente:
 sudo apt-get install g++ freeglut3-dev build-essential libx11-dev libxmu-dev libxi-dev libglu1-mesa libglu1-mesa-dev
 ```
 
+Se após compilar o particles der erro, execute esse comando para testar (Feito no ubuntu 20):
+# Obtido de: https://forums.developer.nvidia.com/t/running-sample-gives-code-999-cudaerrorunknown-how-can-this-be-solved/128947
+```
+__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia ./particle
+```
 [CUDA_Installation_Guide_Linux](https://developer.download.nvidia.com/compute/cuda/10.0/Prod/docs/sidebar/CUDA_Installation_Guide_Linux.pdf)
 
 ### Instalar o CuDNN
