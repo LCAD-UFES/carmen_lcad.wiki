@@ -4,7 +4,9 @@ Se for instalar o Ubuntu 20.04, no inicio da instalação do Ubuntu, marque a op
 <img src="https://www.linuxtechi.com/wp-content/uploads/2018/04/Update-other-Software-Ubuntu18-04.jpg" width="800" title="Instalação Ubuntu">
 
 Se não foi feito o passo acima, execute o comando:
+```
  sudo apt-get install nvidia-driver-510
+```
 ### Instalação de CUDA 11.0 (Ubuntu 20.04)
 
 Acesse o link abaixo:\
