@@ -5,7 +5,7 @@ Se for instalar o Ubuntu 20.04, no inicio da instalação do Ubuntu, marque a op
 
 Se não foi feito o passo acima, execute o comando:
 ```
- sudo apt-get install nvidia-driver-510
+ sudo apt-get install nvidia-driver-470
 ```
 ### Instalação de CUDA 11.0 (Ubuntu 20.04)
 
