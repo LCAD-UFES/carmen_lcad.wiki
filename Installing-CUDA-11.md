@@ -65,7 +65,16 @@ Se após compilar o particles der erro, execute esse comando para testar (Feito 
 
 Obtido de: https://forums.developer.nvidia.com/t/running-sample-gives-code-999-cudaerrorunknown-how-can-this-be-solved/128947
 ```
-__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia ./particle
+__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia ./particles
+```
+
+Se ainda assim acontecer erro, execute:
+```
+sudo gedit /etc/environment
+```
+E insira o endereço seguinte na variável $PATH (Atenção, não apague os outros paths, apenas insira esse seguinte no final):
+```
+/usr/local/cuda-11.0/bin
 ```
 [CUDA_Installation_Guide_Linux](https://developer.download.nvidia.com/compute/cuda/10.0/Prod/docs/sidebar/CUDA_Installation_Guide_Linux.pdf)
 
