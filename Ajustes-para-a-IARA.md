@@ -19,7 +19,7 @@ Para o iPhone funcionar no Ubuntu 12.04 é necessário um tanto de coisas... Per
 
 Feito isso, é necessário criar um Gateway da máquina que tem acesso a Internet (car01) para uma subrede da IARA (192.168.0.0 - a subrede de Carro Network). Para isso (ver página de referência em https://help.ubuntu.com/community/Internet/ConnectionSharing (Gateway set up)), considerando o iPhone em eth2 e a subrede da IARA em eth1:
 ```
-  sudo iptables -A FORWARD -o eth2 -i eth1 -s 192.168.0.0/24 -m conntrack --ctstate NEW -j ACCEPT
+  sudo iptables -A FORWARD -o eth2 -i eth1 -s 192.168.1.0/24 -m conntrack --ctstate NEW -j ACCEPT
   sudo iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
   sudo iptables -t nat -F POSTROUTING
   sudo iptables -t nat -A POSTROUTING -o eth2 -j MASQUERADE
