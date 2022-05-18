@@ -92,6 +92,8 @@ Em seguida:
 Atualmente, no ubuntu 20 é necessário ter o Opencv 3 e Opencv 4
 
 === Instalar OpenCV 4.5.5: 
+ cd ~
+ mkdir packages_carmen 
  cd ~/packages_carmen
  wget https://github.com/opencv/opencv/archive/refs/tags/4.5.5.tar.gz -O opencv_4.5.5.tar.gz
  wget https://github.com/opencv/opencv_contrib/archive/refs/tags/4.5.5.tar.gz -O opencv_contrib-4.5.5_.tar.gz
@@ -108,9 +110,7 @@ Atualmente, no ubuntu 20 é necessário ter o Opencv 3 e Opencv 4
  cd ../..
 
 === Instalar OpenCV 3.2.0:
- cd $HOME
- mkdir packages_carmen 
- cd packages_carmen
+ cd ~/packages_carmen
  wget https://github.com/opencv/opencv/archive/3.2.0.tar.gz -O opencv_3.2.0.tar.gz
  wget https://github.com/opencv/opencv_contrib/archive/3.2.0.tar.gz -O opencv_contrib-3.2.0_.tar.gz
  tar xvzf opencv_3.2.0.tar.gz
