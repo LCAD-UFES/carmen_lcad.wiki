@@ -89,6 +89,8 @@ Em seguida:
 
 === ESSA INSTALAÇÃO SEGUIRÁ O MODELO DE INSTALAÇÃO no ~/packages_carmen LEMBRE-SE DE APAGAR AS PASTAS COMPACTADAS (tar.gz etc) APÓS TERMINAR AS INSTALAÇÕES
 
+Atualmente, no ubuntu 20 é necessário ter o Opencv 3 e Opencv 4
+
 === Instalar OpenCV 4.5.5: 
  cd ~/packages_carmen
  wget https://github.com/opencv/opencv/archive/refs/tags/4.5.5.tar.gz -O opencv_4.5.5.tar.gz
@@ -99,6 +101,24 @@ Em seguida:
  mkdir build
  cd build/
  cmake -D BUILD_TIFF=ON -D WITH_CUDA=OFF -D ENABLE_AVX=OFF -D WITH_OPENGL=OFF -D WITH_OPENCL=OFF -D WITH_IPP=OFF -D  WITH_TBB=ON -D WITH_EIGEN=OFF -D WITH_V4L=OFF -D WITH_VTK=OFF -D BUILD_TESTS=OFF -D  BUILD_PERF_TESTS=OFF -D INSTALL_C_EXAMPLES=ON -D BUILD_EXAMPLES=ON -D OPENCV_EXTRA_MODULES_PATH=../../opencv_contrib-4.5.5/modules -D CMAKE_BUILD_TYPE=RELEASE ..
+ make -j12
+ sudo make install
+ sudo ldconfig
+ sudo updatedb
+ cd ../..
+
+=== Instalar OpenCV 3.2.0:
+ cd $HOME
+ mkdir packages_carmen 
+ cd packages_carmen
+ wget https://github.com/opencv/opencv/archive/3.2.0.tar.gz -O opencv_3.2.0.tar.gz
+ wget https://github.com/opencv/opencv_contrib/archive/3.2.0.tar.gz -O opencv_contrib-3.2.0_.tar.gz
+ tar xvzf opencv_3.2.0.tar.gz
+ tar xzvf opencv_contrib-3.2.0_.tar.gz
+ cd opencv-3.2.0/
+ mkdir build
+ cd build/
+ cmake -D BUILD_TIFF=ON -D WITH_CUDA=OFF -D ENABLE_AVX=OFF -D WITH_OPENGL=OFF -D WITH_OPENCL=OFF -D WITH_IPP=OFF -D  WITH_TBB=ON -D WITH_EIGEN=OFF -D WITH_V4L=OFF -D WITH_VTK=OFF -D BUILD_TESTS=OFF -D  BUILD_PERF_TESTS=OFF -D INSTALL_C_EXAMPLES=ON -D BUILD_EXAMPLES=ON -D OPENCV_EXTRA_MODULES_PATH=../../opencv_contrib-3.2.0/modules -D CMAKE_BUILD_TYPE=RELEASE ..
  make -j12
  sudo make install
  sudo ldconfig
@@ -123,8 +143,6 @@ NA compilação pode aparecer o erro de "Hdf5 nÃo encontrado", para resolver, e
   find_package(HDF5)
   include_directories(${HDF5_INCLUDE_DIRS})
   recrie a pasta build e compile novamente
-
-OpenCV 3 e OpenCV 4 podem coexistir. Se precisar de instalar o OpenCV 4: https://linuxize.com/post/how-to-install-opencv-on-ubuntu-18-04/
 
 === Instalar bullet, FANN e Kvaser SDK
 
