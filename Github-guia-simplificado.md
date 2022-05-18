@@ -1,10 +1,36 @@
-Este é um guia de bolso/consulta 
+Este é um guia de bolso/consulta   
 Para aprender como funciona o Git qualquer um desses tutorias são muito bons:
 
 [LCAD-UFES/GIT-Wiki](https://github.com/LCAD-UFES/GIT-Wiki)  
 [Documentacao praticamente oficial](https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows)  
 [Atlassian](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow)  
 [Video Git #1 - Introdução](https://www.youtube.com/watch?v=C18qzn7j4SM&ab_channel=RodrigoBranas)  
+[Dicas avulsas](https://brorlandi.github.io/git-desfazendo-commits)
+
+
+### Criar um branch
+- Para criar um branch e já ir para ele use:
+```
+git checkout -b <branch_name>
+_Para commitar e subir o branch para o github_
+git commint -m "branch novo ai"
+git push --set-upstream origin <branch_name>
+```
+- Para mudar de branch, certifique-se de que está tudo commitado no branch atual e use:
+```
+git checkout <branch_name>
+
+_Exemplo para ir para o branch principal (main):_
+git checkout main
+```
+- Para subir alterações no seu branch depois de commitar use:
+```
+git push origin <branch_name>
+```
+- Para baixar as alterações apenas do seu branch (já dentro dele depois de ter usado o git checkout <branch_name>)
+```
+git pull origin <branch_name>
+```
 
 ### Desfazendo commits
 
@@ -27,5 +53,5 @@ git reset HEAD~1
 ```
 Veja que o commit foi desfeito mas as alterações nos arquivos ainda ficaram. Neste caso você pode fazer um novo commit com o conteúdo do commit desfeito.
 
-https://brorlandi.github.io/git-desfazendo-commits
+Fonte: https://brorlandi.github.io/git-desfazendo-commits
 
