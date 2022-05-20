@@ -130,7 +130,7 @@ Caso no make -j12 apresente algum erro relacionado ao ffmpeg, faça:
 
  gedit ~/packages_carmen/opencv-3.2.0/modules/videoio/src/cap_ffmpeg_impl.hpp
 
-Copie e cole no arquivo as três linhas abaixo:
+Copie e cole no arquivo as três linhas abaixo (Coloque no início do arquivo):
 
  #define AV_CODEC_FLAG_GLOBAL_HEADER (1 << 22)
  #define CODEC_FLAG_GLOBAL_HEADER AV_CODEC_FLAG_GLOBAL_HEADER
