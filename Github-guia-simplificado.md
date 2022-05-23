@@ -3,6 +3,8 @@ Para aprender como funciona o Git qualquer um desses tutorias são muito bons:
 
 [LCAD-UFES/GIT-Wiki](https://github.com/LCAD-UFES/GIT-Wiki)  
 [Documentacao praticamente oficial](https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows)  
+[Comandos Gits que você precisa conhecer Parte 1](https://www.treinaweb.com.br/blog/comandos-do-git-que-voce-precisa-conhecer-parte-1)  
+[Comandos Gits que você precisa conhecer Parte 1](https://www.treinaweb.com.br/blog/comandos-do-git-que-voce-precisa-conhecer-parte-2-repositorios-remotos)  
 [Atlassian](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow)  
 [Video Git #1 - Introdução](https://www.youtube.com/watch?v=C18qzn7j4SM&ab_channel=RodrigoBranas)  
 [Dicas avulsas](https://brorlandi.github.io/git-desfazendo-commits)
