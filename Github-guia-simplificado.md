@@ -31,6 +31,10 @@ git push origin <branch_name>
 ```
 git pull origin <branch_name>
 ```
+- Listar branches
+```
+git branch -a
+```
 
 ### Desfazendo commits
 
