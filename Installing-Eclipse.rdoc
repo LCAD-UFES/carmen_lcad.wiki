@@ -30,11 +30,9 @@ Add to the end of the file (modify according to the path returned by the update-
 
 === Install Eclipse
 
-Download Eclipse from: 
+Download the Eclipse IDE for C/C++ Developers from: 
 
  https://www.eclipse.org/downloads/eclipse-packages/
-
-It's recommended to utilize the Eclipse IDE for C/C++ Developers. At the time of writing, the newest version of Eclipse was https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/photon/R/eclipse-cpp-photon-R-linux-gtk-x86_64.tar.gz.
 
 Unzip eclipse:
 
