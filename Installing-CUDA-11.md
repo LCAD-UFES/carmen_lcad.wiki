@@ -10,7 +10,7 @@ Se não foi feito o passo acima, execute o comando:
 ### Instalação de CUDA 11.0 (Ubuntu 20.04)
 
 Acesse o link abaixo:\
-[CUDA 10.0 download runfile](https://developer.nvidia.com/cuda-11.0-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=2004&target_type=runfilelocal)
+[CUDA 11.0 download runfile](https://developer.nvidia.com/cuda-11.0-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=2004&target_type=runfilelocal)
 
 Faça download do Base Installer e, com o terminal aberto na pasta de Downloads, digite o comando:
 ```
