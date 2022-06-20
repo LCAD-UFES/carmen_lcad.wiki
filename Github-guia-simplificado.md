@@ -61,3 +61,19 @@ Veja que o commit foi desfeito mas as alterações nos arquivos ainda ficaram. N
 
 Fonte: https://brorlandi.github.io/git-desfazendo-commits
 
+### Criar um stash
+
+Caso você precise dar um checkout para outro branch e não queira commitar e subir todas as modificações no branch atual, uma opção é usar, COM MUITA PARSIMÔNIA, o stash. O Git stash arquiva alterações não commitadas do seu local de trabalho, ou seja, ele volta para o estado do seu último commit guardando as alterações adicionais que você tinha feito.
+
+- Como fazer:
+
+```
+Save changes to branch A.
+Run git stash.
+Check out branch B.
+Fix the bug in branch B.
+Commit and (optionally) push to remote.
+Check out branch A
+Run git stash pop to get your stashed changes back.
+```
+
