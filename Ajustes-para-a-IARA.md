@@ -24,7 +24,9 @@ Feito isso, é necessário criar um Gateway da máquina que tem acesso a Interne
   sudo iptables -t nat -F POSTROUTING
   sudo iptables -t nat -A POSTROUTING -o eth2 -j MASQUERADE
 ---
-Para adicionar uma nova interface (ex: você configurou o wifi mas também quer poder usar o dongle 4G, no caso mude o eth2)
+Para adicionar uma nova interface 
+(ex: você configurou o wifi, mas também quer poder usar o dongle 4G, no caso mude o eth2 para a interface do dongle 4G)
+obs: esse metodo é para a utilização de uma das alternativas, não foi testado com a WIFI e o dongle 4G de forma simultanea 
   sudo iptables -A FORWARD -o eth2 -i eth1 -s 192.168.1.0/24 -m conntrack --ctstate NEW -j ACCEPT
   sudo iptables -t nat -A POSTROUTING -o eth2 -j MASQUERADE
 --
