@@ -78,7 +78,8 @@ Run git stash pop to get your stashed changes back.
 ```
 
 ### Dar um checkout em vários arquivos de uma só vez
-Em muitas situações, é necessário dar checkout em vários arquivos do carmen. Para fazer o checkout de todos os arquivos de uma só vez, execute: 
+Em muitas situações, é necessário dar checkout em vários arquivos do carmen. (ATENÇÂO: esse comando vai remover todas suas modificações que não estão atualizadas no git, use esse comando com cuidado.)
+Para fazer o checkout de todos os arquivos de uma só vez, execute: 
 ```
 git checkout --force
 ```
