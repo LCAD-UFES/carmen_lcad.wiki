@@ -1,5 +1,6 @@
 Este é um guia de bolso/consulta   
 Para aprender como funciona o Git qualquer um desses tutorias são muito bons:
+Use o sumário na aba lateral para navegar nos tópicos
 
 [LCAD-UFES/GIT-Wiki](https://github.com/LCAD-UFES/GIT-Wiki)  
 [Documentacao praticamente oficial](https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows)  
@@ -83,3 +84,12 @@ Para fazer o checkout de todos os arquivos de uma só vez, execute:
 ```
 git checkout --force
 ```
+
+### Commit com usuário e senha especifico
+Em outras máquinas onde o usuário e email do git são de outra pessoa ou genérico, use o seguinte comando para 
+commitar com suas credenciais (Isso facilita a identificação no github na web)
+```
+git -c "user.name=Your Name" -c "user.email=Your email" commit -m "Comentario do seu commit"
+```
+
+Font: https://stackoverflow.com/questions/19840921/override-configured-user-for-a-single-git-commit
