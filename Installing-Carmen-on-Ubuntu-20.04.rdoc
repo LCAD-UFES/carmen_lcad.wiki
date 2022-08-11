@@ -198,8 +198,7 @@ Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/mod
 Atenção: Caso esse link fique fora do ar, obtenha de outro local com essa mesma versão. O carmen atualmente NÃO funciona com outra versão do boost no ubuntu 20.04
 
  cd ~/packages_carmen
- wget https://sourceforge.net/projects/boost/files/boost/1.61.0/boost_1_61_0.tar.gz
- tar -zxvf boost_1_61_0.tar.gz
+ tar -xf ~/carmen_lcad/ubuntu_packages/boost_1_61_0.tar.xz -C .
  cd boost_1_61_0
  # get the no of cpucores to make faster
  cpuCores=`cat /proc/cpuinfo | grep "cpu cores" | uniq | awk '{print $NF}'`
