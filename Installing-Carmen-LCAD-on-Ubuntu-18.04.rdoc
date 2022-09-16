@@ -68,7 +68,7 @@ OBS: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as i
  mpg123 portaudio19-dev libjsoncpp-dev \
  libglew2.0 libglew-dev \
  libgtk-3-dev \
- cmake cmake-curses-gui cmake-qt-gui
+ cmake cmake-curses-gui cmake-qt-gui gnuplot-qt inkscape
 
 Obs: Retirei a libglewmx-dev da lista pois estava dando conflito no Ubuntu 18.04. Se alguem verificar que é necessária, verificar a versão correta que não dê conflito.
 
