@@ -17,18 +17,18 @@ Para conectar o novo GPS Trimble é necessário uma conexão com a Internet dent
 
 Para o iPhone funcionar no Ubuntu 12.04 é necessário um tanto de coisas... Perdemos o histórico mas dá para achar na Internet (Google iPhone 4S ubuntu 12.04 mount). Precisa instalar uns pacotes (apt-get install ...). Se você tiver sucesso, vai ser possível usar o iPhone como Personal Hotspot, ou seja, usar a Internet de dentro da IARA.
 
-Feito isso, é necessário criar um Gateway da máquina que tem acesso a Internet (car01) para uma subrede da IARA (192.168.0.0 - a subrede de Carro Network). Para isso (ver página de referência em https://help.ubuntu.com/community/Internet/ConnectionSharing (Gateway set up)), considerando o iPhone em eth2 e a subrede da IARA em eth1:
+Feito isso, é necessário criar um Gateway da máquina que tem acesso a Internet (car01) para uma subrede da IARA (192.168.0.0 - a subrede de Carro Network). Para isso (ver página de referência em https://help.ubuntu.com/community/Internet/ConnectionSharing (Gateway set up)), considerando o iPhone em wlp0s20f3 e a subrede da IARA em enp7s0:
 ```
-  sudo iptables -A FORWARD -o eth2 -i eth1 -s 192.168.1.0/24 -m conntrack --ctstate NEW -j ACCEPT
+  sudo iptables -A FORWARD -o wlp0s20f3 -i enp7s0 -s 192.168.1.0/24 -m conntrack --ctstate NEW -j ACCEPT
   sudo iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
   sudo iptables -t nat -F POSTROUTING
-  sudo iptables -t nat -A POSTROUTING -o eth2 -j MASQUERADE
+  sudo iptables -t nat -A POSTROUTING -o wlp0s20f3 -j MASQUERADE
 ---
 Para adicionar uma nova interface 
 (ex: você configurou o wifi, mas também quer poder usar o dongle 4G, no caso mude o eth2 para a interface do dongle 4G)
 obs: esse metodo é para a utilização de uma das alternativas, não foi testado com a WIFI e o dongle 4G de forma simultanea 
-  sudo iptables -A FORWARD -o eth2 -i eth1 -s 192.168.1.0/24 -m conntrack --ctstate NEW -j ACCEPT
-  sudo iptables -t nat -A POSTROUTING -o eth2 -j MASQUERADE
+  sudo iptables -A FORWARD -o wlp0s20f3 -i enp7s0 -s 192.168.1.0/24 -m conntrack --ctstate NEW -j ACCEPT
+  sudo iptables -t nat -A POSTROUTING -o wlp0s20f3 -j MASQUERADE
 --
 Não esqueca:
   sudo iptables-save | sudo tee /etc/iptables.sav
