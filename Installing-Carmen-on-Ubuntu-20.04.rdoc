@@ -454,7 +454,7 @@ Edite o .bashrc (gedit ~/.bashrc) e coloque no final
 
 Atualize as variáveis de ambiente em todos os terminais executando o comando "bash".
 
-=== Se você usa Caffe, siga os passos de instalação listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Caffe.
+=== (Realize esse passo SOMENTE se for trabalhar com o road_mapper, caso contrário pode ignorar, pois esse passo pode quebrar a instalação do carmen) Se você usa Caffe, siga os passos de instalação listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Caffe.
 
 === Instalar a MAE
 
