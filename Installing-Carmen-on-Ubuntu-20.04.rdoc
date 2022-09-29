@@ -145,6 +145,10 @@ NA compilação pode aparecer o erro de "Hdf5 nÃo encontrado", para resolver, e
   include_directories(${HDF5_INCLUDE_DIRS})
   recrie a pasta build e compile novamente
 
+
+NA compilação pode aparecer o erro de "fata error: LAPACKE_H_PATH-NOTFOUND when building OpenCV", para resolver, você pode dar `sudo apt-get install liblapacke-dev checkinstall` e então modificar `#include "LAPACKE_H_PATH-NOTFOUND/lapacke.h"` em `#include "lapacke.h"`, em seguida dar make novamente.
+
+
 === Instalar bullet, FANN e Kvaser SDK
 
  sudo apt-get update 
