@@ -1,4 +1,4 @@
-# [How to Install ZED SDK on Linux](https://www.stereolabs.com/docs/installation/linux/)
+[How to Install ZED SDK on Linux](https://www.stereolabs.com/docs/installation/linux/)
 
 Tested with ZED SDK 3.7.7
 
