@@ -44,7 +44,7 @@ OBS: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as i
  libxmu-dev libxmu6 \
  build-essential libforms-dev \
  byacc flex doxygen libgflags-dev 
- 
+
  sudo apt-get install libespeak-dev libfftw3-dev pkg-config \
  libavcodec-dev libavformat-dev libswscale-dev libtbb2 libtbb-dev \
  libjpeg-dev libpng-dev libpng++-dev libtiff-dev \
@@ -495,6 +495,8 @@ IMPORTANTE 2: Em função da ordem de compilação do Carmen, podem aparecer err
 
 
 IMPORTANTE 4: Se der o erro "bash: ./configure: Permissão negada". Realize o comando chmod +x configure
+
+IMPORTANTE 5: Se der erro na compilação por conta do traffic_lights, entre na pasta ~/carmen_lcad/src/traffic_light, dê um make, depois vá até a pasta ~/carmen_lcad/src, e dê um make. NÃO execute o ./make_all após isso
 
 === Baixar mapas do carro atualizado (Obs.: Ajude a manter esses links atualizados!)
 
