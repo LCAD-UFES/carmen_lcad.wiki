@@ -39,6 +39,11 @@ git pull origin <branch_name>
 git branch -a
 ```
 
+- Deleter branches
+```
+git branch --delete <BRANCH_NAME>
+```
+
 ### Desfazendo commits
 
 - Voltar para commit antigo de apenas uma pasta / diretorio
