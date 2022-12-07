@@ -2,7 +2,8 @@ Este é um guia de bolso/consulta
 Para aprender como funciona o Git qualquer um desses tutorias são muito bons:
 Use o sumário na aba lateral para navegar nos tópicos
 
-[LCAD-UFES/GIT-Wiki](https://github.com/LCAD-UFES/GIT-Wiki)  
+[LCAD-UFES/GIT-Wiki](https://github.com/LCAD-UFES/GIT-Wiki) 
+[Guia rápido e prático](http://rogerdudler.github.io/git-guide/index.pt_BR.html)
 [Documentacao praticamente oficial](https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows)  
 [Comandos Gits que você precisa conhecer Parte 1](https://www.treinaweb.com.br/blog/comandos-do-git-que-voce-precisa-conhecer-parte-1)  
 [Comandos Gits que você precisa conhecer Parte 1](https://www.treinaweb.com.br/blog/comandos-do-git-que-voce-precisa-conhecer-parte-2-repositorios-remotos)  
