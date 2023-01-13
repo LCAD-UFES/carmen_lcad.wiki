@@ -398,7 +398,9 @@ TO DO: Checar se os passos abaixo são mesmo necessários ((*(Vinicius esta test
 
 === Instalar ouster sdk
 Faça o download do SDK 0.4.1:
+```sh
  https://drive.google.com/file/d/1L5wQ-yqk9REpW62EWWOS1pmnvYHFsHPE/view?usp=sharing
+```
 
 Instale as dependências:
 ```sh
