@@ -46,6 +46,28 @@ git branch -a
 git branch --delete <BRANCH_NAME>
 ```
 
+### Tags
+- Para criar uma tag use:
+Para uma tag simples:
+```
+git tag NomeDaSuaTag
+```
+
+Para uma tag anotada (com descricao):
+Criar uma tag anotada no Git é simples. A forma mais fácil é por especificar o parâmetro -a quando você executa o comando tag:
+```
+git tag -a v1.4 -m "my version 1.4"
+```
+
+Subindo para o git
+```
+git push origin NomeDaSuaTag
+```
+Listando suas Tags
+```
+git tag
+```
+
 ### Desfazendo commits
 
 - Voltar para commit antigo de apenas uma pasta / diretorio
