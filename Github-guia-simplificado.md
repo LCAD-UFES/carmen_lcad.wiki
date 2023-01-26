@@ -67,6 +67,14 @@ Listando suas Tags
 ```
 git tag
 ```
+Voltando a versao para a tag ja criando branch
+```
+git checkout -b version2 v2.0.0
+```
+Voltando a versao temporariamente
+```
+git checkout v2.0.0
+```
 
 ### Desfazendo commits
 
