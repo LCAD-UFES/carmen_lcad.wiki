@@ -80,6 +80,9 @@ Em seguida:
 Em seguida:
  curl https://bootstrap.pypa.io/pip/2.7/get-pip.py --output get-pip.py
 
+=== Instalar biblioteca de otimização CasADi:
+ pip3 install casadi
+
 === Se o computador possui placa NVIDIA, siga os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA-11.
 
 === Para instalação do Eclipse, siga os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Eclipse.
@@ -474,6 +477,10 @@ Edite o .bashrc (gedit ~/.bashrc) e coloque no final
  export SYSTEM=linux
  export MACHINE=x86_64
  export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$CARMEN_HOME/packages_carmen/Porcupine/lib/linux/x86_64
+
+ #offroad_planner
+ export CASADI_DIR=$(/usr/bin/env python3 -c "import casadi; print(casadi.__path__[0])")
+ export LD_LIBRARY_PATH=$CASADI_DIR:$LD_LIBRARY_PATH
 
  #NOD_Tracker - sempre por ultimo
  export PYTHONPATH=$CARMEN_HOME/src/neural_object_detector3/pedestrian_tracker:$PYTHONPATH
