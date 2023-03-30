@@ -268,13 +268,18 @@ cd ..
 ```
 ls /usr/local/carmen_boost/lib 
 ```
+7- Adicione no ~/.bashrc a seguinte linha:
+```
+#CARMEN BOOST
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/carmen_boost/lib
+```
 
 === Faça os links abaixo:
  sudo ln -s /usr/local/lib/libboost_thread.a /usr/local/lib/libboost_thread-mt.a
  sudo ln -s /usr/local/lib/libboost_thread.so /usr/local/lib/libboost_thread-mt.so
  sudo ln -s /usr/local/lib/libboost_thread.so.1.61.0 /usr/local/lib/libboost_thread-mt.so.1.61.0
 
-==== Links para a nova Boost:
+=== Links para a nova Boost:
  sudo ln -s /usr/local/carmen_boost/lib/libboost_thread.a /usr/local/carmen_boost/lib/libboost_thread-mt.a
  sudo ln -s /usr/local/carmen_boost/lib/libboost_thread.so /usr/local/carmen_boost/lib/libboost_thread-mt.so
  sudo ln -s /usr/local/carmen_boost/lib/libboost_thread.so.1.61.0 /usr/local/carmen_boost/lib/libboost_thread-mt.so.1.61.0
