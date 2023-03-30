@@ -273,6 +273,11 @@ ls /usr/local/carmen_boost/lib
  sudo ln -s /usr/local/lib/libboost_thread.a /usr/local/lib/libboost_thread-mt.a
  sudo ln -s /usr/local/lib/libboost_thread.so /usr/local/lib/libboost_thread-mt.so
  sudo ln -s /usr/local/lib/libboost_thread.so.1.61.0 /usr/local/lib/libboost_thread-mt.so.1.61.0
+
+==== Links para a nova Boost:
+ sudo ln -s /usr/local/carmen_boost/lib/libboost_thread.a /usr/local/carmen_boost/lib/libboost_thread-mt.a
+ sudo ln -s /usr/local/carmen_boost/lib/libboost_thread.so /usr/local/carmen_boost/lib/libboost_thread-mt.so
+ sudo ln -s /usr/local/carmen_boost/lib/libboost_thread.so.1.61.0 /usr/local/carmen_boost/lib/libboost_thread-mt.so.1.61.0
  
 === Instalar PCL 1.8 (Demora bastante. USAR '-j' PODE TRAVAR A MÁQUINA!)
 **Dica: inicie a instalação a noite e vá dormir.  ATENÇÃO: A instalação no ubuntu 20.04 demanda algumas alterações no código antes de realizar a compilação da pcl. Execute os comandos com atenção.
