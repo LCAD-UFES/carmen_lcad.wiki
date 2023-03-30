@@ -204,7 +204,7 @@ Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/mod
  raw1394 
 
 === Instalar a boost:
-Atenção: Caso esse link fique fora do ar, obtenha de outro local com essa mesma versão. O carmen atualmente NÃO funciona com outra versão do boost no ubuntu 20.04
+Atenção: Caso esse link fique fora do ar, obtenha de outro local com essa mesma versão. O carmen atualmente NÃO funciona com outra versão do boost no ubuntu 20.04 (Instalação antiga)
 
  cd ~/packages_carmen
  tar -xf ~/carmen_lcad/ubuntu_packages/boost_1_61_0.tar.xz -C .
@@ -215,6 +215,59 @@ Atenção: Caso esse link fique fora do ar, obtenha de outro local com essa mesm
  ./bootstrap.sh  # this will generate ./b2
  sudo ./b2 --with=all -j $cpuCores install
  cd ..
+
+Devido ao conflito do ROS Noetic no Ubunto 20.04, a instalação da boost não ocorrerá no diretório /usr/local e sim no /usr/local/carmen_boost
+
+## DESINSTALAR A BOOST (Caso esteja com a Instalação antiga)
+
+1- Abra o terminal (Ctrl+Alt+T) e delete /usr/local/lib/libboost* e /usr/local/include/boost com os seguintes comandos:
+```
+sudo rm /usr/local/lib/libboost* 
+sudo rm -r /usr/local/include/boost
+```
+
+2- Vá para a pasta packages_carmen  e remova a boost também: 
+```
+sudo rm -r ~/packages_carmen/boost_1_61_0
+```
+
+## REINSTALAÇÃO DA BOOST 
+
+Vamos reinstalar a boost no /usr/local/carmen_boost ao inves do /usr/local , devido a conflidos com a boost do ROS.
+
+1- Com o terminal aberto digite:
+```
+cd ~/packages_carmen
+tar -xf ~/carmen_lcad/ubuntu_packages/boost_1_61_0.tar.xz -C .
+cd boost_1_61_0
+cpuCores=`cat /proc/cpuinfo | grep "cpu cores" | uniq | awk '{print $NF}'`
+echo "Available CPU cores: "$cpuCores 
+```
+2- Crie o diretório "carmen_boost".
+```
+sudo mkdir /usr/local/carmen_boost
+```
+
+3- Edite no arquivo bootstrap.sh a constante PREFIX (linha 14) para "PREFIX=/usr/local/carmen_boost" e salve (Ctrl+S):
+```
+gedit~/packages_carmen/boost_1_61_0/bootstrap.sh
+```
+
+4- Execute o sh  # this will generate ./b2
+```
+./bootstrap.sh
+```
+5- Instale a boost novamente:
+```
+sudo ./b2 --with=all -j $cpuCores install
+```
+```
+cd ..
+```
+6- Veja se as libs estão no caminho correto:
+```
+ls /usr/local/carmen_boost/lib 
+```
 
 === Faça os links abaixo:
  sudo ln -s /usr/local/lib/libboost_thread.a /usr/local/lib/libboost_thread-mt.a
