@@ -206,6 +206,9 @@ Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/mod
 === Instalar a boost:
 Atenção: Caso esse link fique fora do ar, obtenha de outro local com essa mesma versão. O carmen atualmente NÃO funciona com outra versão do boost no ubuntu 20.04 (Instalação antiga)
 
+Devido ao conflito do ROS Noetic no Ubunto 20.04, a instalação da boost não ocorrerá no diretório /usr/local e sim no /usr/local/carmen_boost
+, caso vá usar o ROS, pule para a parte de Reinstalação da Boost.
+
  cd ~/packages_carmen
  tar -xf ~/carmen_lcad/ubuntu_packages/boost_1_61_0.tar.xz -C .
  cd boost_1_61_0
@@ -215,8 +218,6 @@ Atenção: Caso esse link fique fora do ar, obtenha de outro local com essa mesm
  ./bootstrap.sh  # this will generate ./b2
  sudo ./b2 --with=all -j $cpuCores install
  cd ..
-
-Devido ao conflito do ROS Noetic no Ubunto 20.04, a instalação da boost não ocorrerá no diretório /usr/local e sim no /usr/local/carmen_boost
 
 ===== DESINSTALAR A BOOST (Caso esteja com a Instalação antiga)
 
@@ -274,18 +275,23 @@ ls /usr/local/carmen_boost/lib
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/carmen_boost/lib
 ```
 
+Caso esteja usando o ROS, faça os links para o novo local da Boost
+
 === Faça os links abaixo:
  sudo ln -s /usr/local/lib/libboost_thread.a /usr/local/lib/libboost_thread-mt.a
  sudo ln -s /usr/local/lib/libboost_thread.so /usr/local/lib/libboost_thread-mt.so
  sudo ln -s /usr/local/lib/libboost_thread.so.1.61.0 /usr/local/lib/libboost_thread-mt.so.1.61.0
 
-=== Links para a nova Boost:
+=== Links para o novo local da Boost:
  sudo ln -s /usr/local/carmen_boost/lib/libboost_thread.a /usr/local/carmen_boost/lib/libboost_thread-mt.a
  sudo ln -s /usr/local/carmen_boost/lib/libboost_thread.so /usr/local/carmen_boost/lib/libboost_thread-mt.so
  sudo ln -s /usr/local/carmen_boost/lib/libboost_thread.so.1.61.0 /usr/local/carmen_boost/lib/libboost_thread-mt.so.1.61.0
  
 === Instalar PCL 1.8 (Demora bastante. USAR '-j' PODE TRAVAR A MÁQUINA!)
 **Dica: inicie a instalação a noite e vá dormir.  ATENÇÃO: A instalação no ubuntu 20.04 demanda algumas alterações no código antes de realizar a compilação da pcl. Execute os comandos com atenção.
+
+Caso tenha feito a instalação da Boost no novo local, pule para o passo abaixo.
+
  wget https://github.com/PointCloudLibrary/pcl/archive/pcl-1.8.0.tar.gz
  tar -xf pcl-1.8.0.tar.gz
  cd pcl-pcl-1.8.0
@@ -296,6 +302,29 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/carmen_boost/lib
  make
  sudo make install
  cd ../..
+
+(Caso esteja com a Boost no novo local) Antes de realizar o último make (não o "sudo make install") do passo anterior altere o seguinte arquivo:
+
+ gedit ~/packages_carmen/pcl-pcl-1.8.0/cmake/pcl_find_boost.cmake
+
+e altere o include_directories e o link_directories assim :
+
+```
+include_directories(/usr/local/carmen_boost/include SYSTEM ${Boost_INCLUDE_DIRS})
+link_directories(/usr/local/carmen_boost/lib ${Boost_LIBRARY_DIRS})
+```
+
+Caso o seguinte erro aconteça : 
+
+```
+undefined reference to `LZ4_resetStreamHC'
+```
+
+Abra o link.txt :
+
+ gedit ~/packages_carmen/pcl-pcl-1.8.0/build/kdtree/CMakeFiles/pcl_kdtree.dir/link.txt
+
+e adicione -llz4 ao final do arquivo.
 
 Comandos acima em uma linha:
 
