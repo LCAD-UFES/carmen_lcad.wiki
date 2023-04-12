@@ -303,7 +303,7 @@ Caso tenha feito a instalação da Boost no novo local, pule para o passo abaixo
  sudo make install
  cd ../..
 
-(Caso esteja com a Boost no novo local) Antes de realizar o último make (não o "sudo make install") do passo anterior altere o seguinte arquivo:
+(Caso esteja com a Boost no novo local) Faça o passo anterior até o último make (não o "sudo make install" apenas o "make" ) e altere o seguinte arquivo:
 
  gedit ~/packages_carmen/pcl-pcl-1.8.0/cmake/pcl_find_boost.cmake
 
@@ -399,8 +399,13 @@ Caso no futuro haja alguma problema de compatibilidade com essa LIB, um fork na 
 
 (((*OBS!*))O REPOSITÓRIO OFICIAL do g2o FOI ATUALIZADO PARA O g++14 e atualmente estamos no g++11. Caso seja necessário utilizar a versão oficial, efetuar o git clone da versão: https://github.com/RainerKuemmerle/g2o.git em vez da versão do LCAD (Instale apenas UMA das versões).
 
+Caso tenha o ROS instalado, faça o segundo link abaixo.
+
 === Faça o link abaixo da boost 
  sudo ln -s /usr/lib/x86_64-linux-gnu/libboost_thread.so /usr/lib/x86_64-linux-gnu/libboost_thread-mt.so
+
+=== Faça o link abaixo do novo local da boost (caso tenha instalado o ROS) 
+sudo ln -s /usr/local/carmen_boost/lib/libboost_thread.so /usr/local/carmen_boost/lib/libboost_thread-mt.so
 
 === Instalar dlib: 
 
