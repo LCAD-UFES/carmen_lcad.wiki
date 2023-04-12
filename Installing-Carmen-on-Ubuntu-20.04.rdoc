@@ -405,7 +405,7 @@ Caso tenha o ROS instalado, faça o segundo link abaixo.
  sudo ln -s /usr/lib/x86_64-linux-gnu/libboost_thread.so /usr/lib/x86_64-linux-gnu/libboost_thread-mt.so
 
 === Faça o link abaixo do novo local da boost (caso tenha instalado o ROS) 
-sudo ln -s /usr/local/carmen_boost/lib/libboost_thread.so /usr/local/carmen_boost/lib/libboost_thread-mt.so
+ sudo ln -s /usr/local/carmen_boost/lib/libboost_thread.so /usr/local/carmen_boost/lib/libboost_thread-mt.so
 
 === Instalar dlib: 
 
