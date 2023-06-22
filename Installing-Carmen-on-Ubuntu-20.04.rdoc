@@ -1,3 +1,5 @@
+===OBS: Caso vá usar ROS, primeiro termine a instação da CARMEN inteira. Ao baixar o ROS, ele exclui pacotes necessários para a compilação do CARMEN, portanto dará erros. Caso esteja com o ROS baixado, instale o CARMEN completamente, depois apenas baixe os pacotes do ROS que foram excluidos.
+
 === Atualizar o apt: 
   sudo apt-get update  
 
