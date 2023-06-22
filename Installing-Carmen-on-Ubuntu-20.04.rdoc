@@ -310,7 +310,7 @@ Abra o link.txt :
 
  gedit ~/packages_carmen/pcl-pcl-1.8.0/build/kdtree/CMakeFiles/pcl_kdtree.dir/link.txt
 
-E adicione "-llz4" ao final do arquivo.
+E adicione "-llz4" ao final do arquivo e compile novamente.
 
 === Instalar bibliotecas para usar KINECT
  sudo apt install libusb-1.0-0
