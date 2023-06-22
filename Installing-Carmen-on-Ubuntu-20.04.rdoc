@@ -286,7 +286,7 @@ Abra o arquivo:
 
  gedit ~/packages_carmen/pcl-pcl-1.8.0/cmake/pcl_find_boost.cmake
 
-e altere o include_directories e o link_directories assim :
+Altere o include_directories e o link_directories assim :
 
 ```
 include_directories(/usr/local/carmen_boost/include SYSTEM ${Boost_INCLUDE_DIRS})
@@ -308,7 +308,7 @@ Abra o link.txt :
 
  gedit ~/packages_carmen/pcl-pcl-1.8.0/build/kdtree/CMakeFiles/pcl_kdtree.dir/link.txt
 
-e adicione -llz4 ao final do arquivo.
+E adicione `-llz4` ao final do arquivo.
 
 Comandos acima em uma linha:
 
@@ -383,10 +383,7 @@ Caso no futuro haja alguma problema de compatibilidade com essa LIB, um fork na 
 
 (((*OBS!*))O REPOSITÓRIO OFICIAL do g2o FOI ATUALIZADO PARA O g++14 e atualmente estamos no g++11. Caso seja necessário utilizar a versão oficial, efetuar o git clone da versão: https://github.com/RainerKuemmerle/g2o.git em vez da versão do LCAD (Instale apenas UMA das versões).
 
-Caso tenha o ROS instalado, faça o segundo link abaixo.
-
-=== Faça o link abaixo da boost 
- sudo ln -s /usr/lib/x86_64-linux-gnu/libboost_thread.so /usr/lib/x86_64-linux-gnu/libboost_thread-mt.so
+Devido ao novo lugar da `libboost`, faça o segundo link abaixo.
 
 === Faça o link abaixo do novo local da boost (caso tenha instalado o ROS) 
  sudo ln -s /usr/local/carmen_boost/lib/libboost_thread.so /usr/local/carmen_boost/lib/libboost_thread-mt.so
