@@ -171,7 +171,7 @@ Comandos acima em uma linha:
 
  cd ~/packages_carmen && sudo apt-get update && sudo apt-get install libbullet-dev && wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz && wget "https://www.kvaser.com/download/?utm_source=software&utm_ean=7330130980754&utm_status=latest" -O linuxcan.tar.gz && tar -xvf linuxcan.tar.gz && tar -xvf FANN-2.2.0-Source.tar.gz
 
-Continuando a instala'c~ao:
+Continuando a instalação:
 
  cd linuxcan
  make
@@ -206,7 +206,7 @@ Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/mod
 === Instalar a boost:
 Atenção: Caso esse link fique fora do ar, obtenha de outro local com essa mesma versão. O carmen atualmente NÃO funciona com outra versão do boost no ubuntu 20.04 (Instalação antiga)
 
-Devido ao conflito do ROS Noetic no Ubunto 20.04, a instalação da boost não ocorrerá no diretório /usr/local e sim no /usr/local/carmen_boost.
+Devido ao conflito do ROS Noetic no Ubunto 20.04, a instalação da boost não ocorrerá no diretório /usr/local e sim no /usr/local/carmen_boost .
 
 ===== DESINSTALAR A BOOST (Caso esteja com a Instalação antiga)
 
@@ -272,7 +272,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/carmen_boost/lib
 === Instalar PCL 1.8 (Demora bastante. USAR '-j' PODE TRAVAR A MÁQUINA!)
 **Dica: inicie a instalação a noite e vá dormir.  ATENÇÃO: A instalação no ubuntu 20.04 demanda algumas alterações no código antes de realizar a compilação da pcl. Execute os comandos com atenção.
 
-Caso tenha feito a instalação da Boost no novo local, pule para o passo abaixo.
+Devido a instalação da Boost no novo local, teremos que editar alguns arquivos .
 
  wget https://github.com/PointCloudLibrary/pcl/archive/pcl-1.8.0.tar.gz
  tar -xf pcl-1.8.0.tar.gz
@@ -281,11 +281,8 @@ Caso tenha feito a instalação da Boost no novo local, pule para o passo abaixo
  perl -i.bak  -p -e 's/return \(plane_coeff_d_\);/return \(*plane_coeff_d_\);/g;' ../segmentation/include/pcl/segmentation/plane_coefficient_comparator.h
  cmake ..
  perl -i.bak  -p -e 's/-lm/-lm -llz4/g;' kdtree/CMakeFiles/pcl_kdtree.dir/link.txt # O certo é inserir isso no cmake do pcl, se alguém encontrar uma forma melhor de fazer isso, modifique
- make
- sudo make install
- cd ../..
-
-(Caso esteja com a Boost no novo local) Faça o passo anterior até o último make (não o "sudo make install" apenas o "make" ) e altere o seguinte arquivo:
+ 
+Abra o arquivo:
 
  gedit ~/packages_carmen/pcl-pcl-1.8.0/cmake/pcl_find_boost.cmake
 
@@ -295,6 +292,11 @@ e altere o include_directories e o link_directories assim :
 include_directories(/usr/local/carmen_boost/include SYSTEM ${Boost_INCLUDE_DIRS})
 link_directories(/usr/local/carmen_boost/lib ${Boost_LIBRARY_DIRS})
 ```
+
+ make
+ sudo make install
+ cd ../..
+
 
 Caso o seguinte erro aconteça : 
 
