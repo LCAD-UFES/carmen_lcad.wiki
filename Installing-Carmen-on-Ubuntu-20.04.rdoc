@@ -173,7 +173,7 @@ Comandos acima em uma linha:
 
 Continuando a instala'c~ao:
 
- cd ../linuxcan
+ cd linuxcan
  make
  sudo make install 
 
@@ -208,16 +208,6 @@ Atenção: Caso esse link fique fora do ar, obtenha de outro local com essa mesm
 
 Devido ao conflito do ROS Noetic no Ubunto 20.04, a instalação da boost não ocorrerá no diretório /usr/local e sim no /usr/local/carmen_boost
 , caso vá usar o ROS, pule para a parte de Reinstalação da Boost.
-
- cd ~/packages_carmen
- tar -xf ~/carmen_lcad/ubuntu_packages/boost_1_61_0.tar.xz -C .
- cd boost_1_61_0
- # get the no of cpucores to make faster
- cpuCores=`cat /proc/cpuinfo | grep "cpu cores" | uniq | awk '{print $NF}'`
- echo "Available CPU cores: "$cpuCores
- ./bootstrap.sh  # this will generate ./b2
- sudo ./b2 --with=all -j $cpuCores install
- cd ..
 
 ===== DESINSTALAR A BOOST (Caso esteja com a Instalação antiga)
 
@@ -254,7 +244,7 @@ sudo mkdir /usr/local/carmen_boost
 gedit~/packages_carmen/boost_1_61_0/bootstrap.sh
 ```
 
-4- Execute o sh  # this will generate ./b2
+4- Execute o sh , isso ir[a gerar o "./b2"
 ```
 ./bootstrap.sh
 ```
@@ -274,13 +264,6 @@ ls /usr/local/carmen_boost/lib
 #CARMEN BOOST
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/carmen_boost/lib
 ```
-
-Caso esteja usando o ROS, faça os links para o novo local da Boost
-
-=== Faça os links abaixo:
- sudo ln -s /usr/local/lib/libboost_thread.a /usr/local/lib/libboost_thread-mt.a
- sudo ln -s /usr/local/lib/libboost_thread.so /usr/local/lib/libboost_thread-mt.so
- sudo ln -s /usr/local/lib/libboost_thread.so.1.61.0 /usr/local/lib/libboost_thread-mt.so.1.61.0
 
 === Links para o novo local da Boost:
  sudo ln -s /usr/local/carmen_boost/lib/libboost_thread.a /usr/local/carmen_boost/lib/libboost_thread-mt.a
