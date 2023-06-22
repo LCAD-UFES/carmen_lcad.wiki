@@ -592,10 +592,11 @@ Quem quiser, pode usar o comando 'make' na pasta carmen_lcad/src (veja observaç
  cd bin
  ./make_all        (veja abaixo antes de prosseguir) 
 
+IMPORTANTE 0: Não é nessário usar o script, apenas vá no "/src" e use o make. Dará alguns erros em relação a headers ou libs de módulos, para resolver esses problemas apenas use o terminal dentro do "/src" "find . -name "*nome_do_modulo*" ", ache a pasta do modulo e dê "make" nela. Retorne ao "/src" e dê "make" denovo para retomar a compilação. Não execute o "./make_all" presente no "/bin", uma vez que ele executa um "clean" nos binários e remove todas as alterações que você fez.
+
 IMPORTANTE 1: Se der erro na compilação por falta da biblioteca lippicv (modulos Road_finding, moving_objets..) localize a biblioteca libippicv (find /usr/local/ -name "libippicv*" ) e coloque a pasta onde ela está localizada no path, ou simplesmente copie a mesma para a pasta usr/local/lib
 
 IMPORTANTE 2: Em função da ordem de compilação do Carmen, podem aparecer erros do tipo "carmen/web_cam_interface.h: No such file or directory" durante a compilação de alguns módulos. Quando isso acontecer, entre na pasta do modulo (e.g., "web_cam") que apresentou erro, compile o mesmo, e tente novamente. Isso pode acontecer com bibliotecas também durante a fase de linking. Nesse caso, o erro vai ser algo como "cannot find -llane_detector_interface". A solução é a mesma do caso anterior, entre no diretório "lane_detector", compile o módulo, e tente novamente.
-
 
 IMPORTANTE 4: Se der o erro "bash: ./configure: Permissão negada". Realize o comando chmod +x configure
 
