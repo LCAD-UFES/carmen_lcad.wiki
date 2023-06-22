@@ -308,11 +308,7 @@ Abra o link.txt :
 
  gedit ~/packages_carmen/pcl-pcl-1.8.0/build/kdtree/CMakeFiles/pcl_kdtree.dir/link.txt
 
-E adicione ```-llz4``` ao final do arquivo.
-
-Comandos acima em uma linha:
-
- .
+E adicione "-llz4" ao final do arquivo.
 
 === Instalar bibliotecas para usar KINECT
  sudo apt install libusb-1.0-0
@@ -383,9 +379,9 @@ Caso no futuro haja alguma problema de compatibilidade com essa LIB, um fork na 
 
 (((*OBS!*))O REPOSITÓRIO OFICIAL do g2o FOI ATUALIZADO PARA O g++14 e atualmente estamos no g++11. Caso seja necessário utilizar a versão oficial, efetuar o git clone da versão: https://github.com/RainerKuemmerle/g2o.git em vez da versão do LCAD (Instale apenas UMA das versões).
 
-Devido ao novo lugar da ```libboost```, faça o segundo link abaixo.
+Devido ao novo lugar da "libboost", faça o link abaixo.
 
-=== Faça o link abaixo do novo local da boost 
+=== Faça o link do novo local da boost abaixo 
  sudo ln -s /usr/local/carmen_boost/lib/libboost_thread.so /usr/local/carmen_boost/lib/libboost_thread-mt.so
 
 === Instalar dlib: 
