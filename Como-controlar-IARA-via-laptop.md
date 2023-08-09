@@ -56,9 +56,9 @@ Check
 
 
 # Standard process
-* Autonomous: bin/process-volta_da_ufes_sensorbox.ini
-* Log: bin/process-volta_da_ufes_log_sensorbox.ini
-* Map generation: bin/process-volta_da_ufes_map_generation_sensorbox.ini
+* Autonomous: `bin/process-volta_da_ufes_sensorbox.ini`
+* Log: `bin/process-volta_da_ufes_log_sensorbox.ini`
+* Map generation: `bin/process-volta_da_ufes_map_generation_sensorbox.ini`
 
 
 
