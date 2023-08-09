@@ -55,6 +55,13 @@ Check
 ```
 
 
+# Standard process
+* Autonomous: bin/process-volta_da_ufes_sensorbox.ini
+* Log: bin/process-volta_da_ufes_log_sensorbox.ini
+* Map generation: bin/process-volta_da_ufes_map_generation_sensorbox.ini
+
+
+
 # Issues
 ## OpenJAUS
 Go to `$CARMEN_HOME/sharedlib/OpenJAUS/README_ALBERTO.txt`. Problably you need to install `sudo apt-get install subversion` and `sudo apt-get install libncurses5-dev` and make sure that the `JUDP_IP_Address` in the file `sharedlib/OpenJaus/ojNodeManager/nodeManager.conf` is the same as that of the machine where you are going to run this code.
