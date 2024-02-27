@@ -19,16 +19,16 @@ OBS: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as i
 
 === Instalar as bibliotecas/pacotes abaixo:
  sudo apt-get install make \
-libgtk2.0-dev swig \
-doxygen imagemagick \
-libmagick++-dev libwrap0-dev \
-freeglut3-dev qtbase5-dev \
-libgtkglext1-dev libfann-dev \
-libboost-all-dev \
-libbullet-extras-dev \
-libbullet-dev libgsl-dev \
-libglew-dev libopencv-dev \
-libcurlpp-dev
+ libgtk2.0-dev swig \
+ doxygen imagemagick \
+ libmagick++-dev libwrap0-dev \
+ freeglut3-dev qtbase5-dev \
+ libgtkglext1-dev libfann-dev \
+ libboost-all-dev \
+ libbullet-extras-dev \
+ libbullet-dev libgsl-dev \
+ libglew-dev libopencv-dev \
+ libcurlpp-dev
 
 === Preparação para instalação do CARMEN
 
