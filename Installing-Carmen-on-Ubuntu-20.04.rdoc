@@ -155,6 +155,32 @@ NA compilação pode aparecer o erro de "Hdf5 nÃo encontrado", para resolver, e
 
 NA compilação pode aparecer o erro de "fata error: LAPACKE_H_PATH-NOTFOUND when building OpenCV", para resolver, você pode dar `sudo apt-get install liblapacke-dev checkinstall` e então modificar `#include "LAPACKE_H_PATH-NOTFOUND/lapacke.h"` em `#include "lapacke.h"`, em seguida dar make novamente.
 
+Caso no cmake apresente algum erro semelhante ao erro abaixo:
+
+  -- Found PkgConfig: /usr/local/bin/pkg-config (found version "0.29.2")
+  -- Looking for ccache - found (/usr/local/bin/ccache)
+  CMake Error at cmake/OpenCVCompilerOptions.cmake:21 (else):
+    A duplicate ELSE command was found inside an IF block.
+  Call Stack (most recent call first):
+    CMakeLists.txt:495 (include)
+
+Edite o arquivo cmake/OpenCVCompilerOptions.cmake, e troque as seguintes linhas:
+
+       endif()
+    else()
+      message(STATUS "Looking for ccache - not found")
+     endif()
+   endif()
+ endif()
+
+Pelas linhas abaixo:
+
+       endif()
+     endif()
+   else()
+    message(STATUS "Looking for ccache - not found")
+   endif()
+ endif()
 
 === Instalar bullet, FANN e Kvaser SDK
 
