@@ -61,16 +61,16 @@ Add to the end of the file (if you installed java8, change the end from java-7-o
 Download Eclipse from:
 http://www.eclipse.org/downloads/
 
-=== Unzip Eclipse
+====Unzip Eclipse
  cd Downloads/
  sudo mv eclipse-cpp-kepler-R-linux-gtk-x86_64.tar.gz  /opt
  cd /opt/
  sudo tar -xvf eclipse-cpp-kepler-R-linux-gtk-x86_64.tar.gz 
 
-=== Create a desktop file and edit it in /usr/share/applications:
+==== Create a desktop file and edit it in /usr/share/applications:
  sudo gedit /usr/share/applications/eclipse.desktop
 
-=== Put the following content:
+==== Put the following content:
  [Desktop Entry]
  Name=Eclipse
  Type=Application
@@ -92,7 +92,7 @@ http://www.eclipse.org/downloads/
  libqt4-dev libqt4-opengl-dev sphinx-common texlive-latex-extra libv4l-dev libdc1394-22-dev \
  libavcodec-dev libavformat-dev libswscale-dev
 
-=== Download the files:
+==== Download the files:
  sudo su
  cd /usr/local/
 
@@ -131,23 +131,23 @@ http://www.eclipse.org/downloads/
  make
  make install
 
-=== Edit the file /etc/ld.so.conf.d/opencv.conf:
+==== Edit the file /etc/ld.so.conf.d/opencv.conf:
  gedit /etc/ld.so.conf.d/opencv.conf
 
-=== Add to the end of it:
+==== Add to the end of it:
  /usr/local/lib
 
-=== Execute:
+==== Run:
  ldconfig
 
-=== Edit the file /etc/bash.bashrc:
+==== Edit the file /etc/bash.bashrc:
  gedit /etc/bash.bashrc
 
-=== Add to the end of the file:
+==== Add to the end of the file:
  PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
  export PKG_CONFIG_PATH
 
-=== Exit root:
+==== Exit root:
  exit
 
 === Add to the .bashrc file:
@@ -171,7 +171,7 @@ http://www.eclipse.org/downloads/
  sudo apt-get install libgtkmm-2.4-dev
  sudo sh install_flycapture.sh
 
-=== Create symbolic link:
+==== Create symbolic link:
  sudo ln -s /usr/lib64/libgdk_imlib.so.1.9.15 /usr/lib64/libgdk_imlib.a
  sudo ln -s /usr/src/linux-headers-3.8.0-30/ /usr/src/linux
 
@@ -190,7 +190,7 @@ http://www.eclipse.org/downloads/
  make
  make install
 
-=== If there is an error with the installation above, try installing udev-dev first
+==== If there is an error with the installation above, try installing udev-dev first
  sudo apt-get install libudev-dev
 
  mkdir /usr/local/tplib
@@ -208,13 +208,13 @@ http://www.eclipse.org/downloads/
  ldconfig /usr/local/lib64/
  exit
 
-=== Run:
+==== Run:
  glview
 
-=== In case of an error, try:
+==== In case of an error, try:
  freenect-glview
 
-=== If there is an error,run:
+==== If there is an error,run:
  sudo ldconfig /usr/local/lib64/
 
 
