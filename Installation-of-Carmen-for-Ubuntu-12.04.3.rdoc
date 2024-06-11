@@ -1,4 +1,4 @@
-=== Atualizar o apt:
+=== Update apt:
  sudo apt-get update
 
 === Install subversion, git, gimp, meld, and vim:
@@ -50,7 +50,7 @@ Note: If you want to use the most updated version of Java for personal use, repl
  sudo apt-get update && sudo apt-get install oracle-jdk7-installer
  update-alternatives --display java
 
-=== Edit the file /etc/environment:
+Edit the file /etc/environment:
  sudo gedit /etc/environment
 
 Add to the end of the file (if you installed java8, change the end from java-7-oracle to java-8-oracle):
@@ -61,16 +61,16 @@ Add to the end of the file (if you installed java8, change the end from java-7-o
 Download Eclipse from:
 http://www.eclipse.org/downloads/
 
-====Unzip Eclipse
+Unzip Eclipse
  cd Downloads/
  sudo mv eclipse-cpp-kepler-R-linux-gtk-x86_64.tar.gz  /opt
  cd /opt/
  sudo tar -xvf eclipse-cpp-kepler-R-linux-gtk-x86_64.tar.gz 
 
-==== Create a desktop file and edit it in /usr/share/applications:
+Create a desktop file and edit it in /usr/share/applications:
  sudo gedit /usr/share/applications/eclipse.desktop
 
-==== Put the following content:
+Put the following content:
  [Desktop Entry]
  Name=Eclipse
  Type=Application
@@ -92,7 +92,7 @@ http://www.eclipse.org/downloads/
  libqt4-dev libqt4-opengl-dev sphinx-common texlive-latex-extra libv4l-dev libdc1394-22-dev \
  libavcodec-dev libavformat-dev libswscale-dev
 
-==== Download the files:
+Download the files:
  sudo su
  cd /usr/local/
 
@@ -131,26 +131,25 @@ http://www.eclipse.org/downloads/
  make
  make install
 
-==== Edit the file /etc/ld.so.conf.d/opencv.conf:
+Edit the file /etc/ld.so.conf.d/opencv.conf:
  gedit /etc/ld.so.conf.d/opencv.conf
 
-==== Add to the end of it:
+Add to the end of it:
  /usr/local/lib
-
-==== Run:
+Run:
  ldconfig
 
-==== Edit the file /etc/bash.bashrc:
+Edit the file /etc/bash.bashrc:
  gedit /etc/bash.bashrc
 
-==== Add to the end of the file:
+Add to the end of the file:
  PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
  export PKG_CONFIG_PATH
 
-==== Exit root:
+Exit root:
  exit
 
-=== Add to the .bashrc file:
+Add to the .bashrc file:
  #CARMEN
  export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
  export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib:/usr/lib/x86_64-linux-gnu:/usr/lib/i386-linux-gnu/:/usr/lib/libkml
@@ -171,7 +170,7 @@ http://www.eclipse.org/downloads/
  sudo apt-get install libgtkmm-2.4-dev
  sudo sh install_flycapture.sh
 
-==== Create symbolic link:
+Create symbolic link:
  sudo ln -s /usr/lib64/libgdk_imlib.so.1.9.15 /usr/lib64/libgdk_imlib.a
  sudo ln -s /usr/src/linux-headers-3.8.0-30/ /usr/src/linux
 
@@ -190,7 +189,7 @@ http://www.eclipse.org/downloads/
  make
  make install
 
-==== If there is an error with the installation above, try installing udev-dev first
+If there is an error with the installation above, try installing udev-dev first
  sudo apt-get install libudev-dev
 
  mkdir /usr/local/tplib
@@ -208,13 +207,13 @@ http://www.eclipse.org/downloads/
  ldconfig /usr/local/lib64/
  exit
 
-==== Run:
+Run:
  glview
 
-==== In case of an error, try:
+In case of an error, try:
  freenect-glview
 
-==== If there is an error,run:
+If there is an error,run:
  sudo ldconfig /usr/local/lib64/
 
 
@@ -233,14 +232,14 @@ http://www.eclipse.org/downloads/
 === Install the MAE libraries:
  apt-get install make g++ freeglut3-dev byacc libforms-dev libtiff4-dev libXi-dev libXmu-dev doxygen tcsh flex libdc1394-22-dev
 
-== Compile the MAE:
+Compile the MAE:
 Prerequisite: The environment variables MAEHOME and PATH must be set correctly;
 Navigate to the MAE directory: "cd $MAEHOME";
 Compile the MAE: "make";
 Check if the MAE library libnet_conn.a has been generated in MAEHOME/lib;
 Check if the MAE compiler netcomp has been generated in MAEHOME/bin;
 
-=== More information about MAE:
+More information about MAE:
   http://www.lcad.inf.ufes.br/wiki/index.php/M%C3%A1quina_Associadora_de_Eventos_-_MAE#Compilando_a_MAE
 
 === Installation of dlib:
@@ -254,7 +253,7 @@ Check if the MAE compiler netcomp has been generated in MAEHOME/bin;
  make
  make install
 
-=== Close all terminals and do:
+Close all terminals and do:
  cd $CARMEN_HOME/src
  ./configure --nojava --nocuda --nozlib
    Should the C++ tools be installed for CARMEN: [Y/n] Y
@@ -263,22 +262,22 @@ Check if the MAE compiler netcomp has been generated in MAEHOME/bin;
    Install path [/usr/local/]: 
    Robot numbers [*]: 1,2
 
-=== Before compiling CARMEN, we need the tracker module to be compiled separately for the navigator_spline to work:
+Before compiling CARMEN, we need the tracker module to be compiled separately for the navigator_spline to work:
  cd $CARMEN_HOME/src/tracker
  make
 
 There will be a compilation error, but everything is okay.
 
-=== To compile CARMEN, run:
+To compile CARMEN, run:
  cd $CARMEN_HOME/src
  make
 
-=== If an error occurs due to libusb.h, go to the file:
+If an error occurs due to libusb.h, go to the file:
   sudo vim /usr/local/include/libfreenect.hpp
 And change #include <libusb.h> to
   #include <libusb-1.0/libusb.h>
 
-= Adjustments for IARA =
+=== Adjustments for IARA 
 
 To configure OpenJAUS, follow the tutorial at: 
  
@@ -289,7 +288,7 @@ To configure the GPS and XSENS automatically when connected to the USB ports, co
  cd $CARMEN_HOME/data
  sudo cp 99-usb-serial.rules /etc/udev/rules.d/
 
-== Adjustments in the network for the GPS Trimble ==
+=== Adjustments in the network for the GPS Trimble 
 
 To connect the new GPS Trimble, it's necessary to have an Internet connection within the IARA. We opted to use an iPhone with a 3G connection.
 
@@ -305,10 +304,10 @@ Once that's done, you need to create a Gateway from the machine that has Interne
 The commands above create a NAT from the iPhone to the IARA subnet. Next, you need to edit /etc/rc.local and add the following line before "exit 0":
   iptables-restore < /etc/iptables.sav
 
-=== Additionally, you need to run:
+Additionally, you need to run:
   sudo sh -c "echo 1 > /proc/sys/net/ipv4/ip_forward"
 
-=== To make this change permanent, include the following lines in /etc/sysctl.conf:
+To make this change permanent, include the following lines in /etc/sysctl.conf:
   net.ipv4.ip_forward=1
   net.ipv4.conf.default.forwarding=1
   net.ipv4.conf.all.forwarding=1
