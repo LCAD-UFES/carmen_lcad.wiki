@@ -1,4 +1,4 @@
-=== Update apt:
+=== Atualizar o apt:
  sudo apt-get update
 
 === Install subversion, git, gimp, meld, and vim:
