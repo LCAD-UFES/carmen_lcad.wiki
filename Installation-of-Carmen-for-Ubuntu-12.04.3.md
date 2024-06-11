@@ -160,7 +160,7 @@ Add to the .bashrc file:
  export MAEHOME=~/MAE
  export PATH=$PATH:$MAEHOME/bin
 
-Instale os pacotes imlib e flycapture:
+Install imlib and flycapture packages:
  cd $CARMEN_HOME/ubuntu_packages/
  sudo dpkg -i imlib_1.9.15-20_amd64.deb 
  sudo dpkg -i imlib-devel_1.9.15-20_amd64.deb
@@ -171,16 +171,16 @@ Instale os pacotes imlib e flycapture:
  sudo apt-get install libgtkmm-2.4-dev
  sudo sh install_flycapture.sh
 
-Faça os links:
+ Create symbolic link:
  sudo ln -s /usr/lib64/libgdk_imlib.so.1.9.15 /usr/lib64/libgdk_imlib.a
  sudo ln -s /usr/src/linux-headers-3.8.0-30/ /usr/src/linux
 
-Instale a PCL:
+Install PCL:
  sudo add-apt-repository ppa:v-launchpad-jochen-sprickerhof-de/pcl
  sudo apt-get update
  sudo apt-get install libpcl-all
 
-Instale a câmera Kinect:
+Install Kinect camera:
  sudo su
  cd /usr/local
  wget http://sourceforge.net/projects/libusb/files/libusb-1.0/libusb-1.0.19/libusb-1.0.19.tar.bz2
@@ -190,7 +190,7 @@ Instale a câmera Kinect:
  make
  make install
 
-se der erro na instalacao acima tente instalar a udev-dev antes:
+If there is an error with the installation above, try installing udev-dev first
  sudo apt-get install libudev-dev
 
  mkdir /usr/local/tplib
@@ -208,17 +208,18 @@ se der erro na instalacao acima tente instalar a udev-dev antes:
  ldconfig /usr/local/lib64/
  exit
 
-Execute:
+Run:
  glview
 
-Caso dê erro, tente:
+In case of an error, try:
  freenect-glview
 
-Se der erro execute:
+If there is an error,run:
  sudo ldconfig /usr/local/lib64/
 
 
-Instalação da biblioteca G2O :
+
+Installation of the library G2O :
  sudo apt-get install cmake libsuitesparse-dev libqt4-dev qt4-qmake libqglviewer-qt4-dev
  cd /usr/local/
  sudo svn co https://svn.openslam.org/data/svn/g2o
@@ -228,20 +229,21 @@ Instalação da biblioteca G2O :
  sudo make install
 
 
-Instale as bibliotecas da MAE:
+
+Install the MAE libraries:
  apt-get install make g++ freeglut3-dev byacc libforms-dev libtiff4-dev libXi-dev libXmu-dev doxygen tcsh flex libdc1394-22-dev
 
-# Compilar a MAE:
-## Pré-requisito: as variáveis de ambiente MAEHOME e PATH devem estar ajustadas;
-## Entrar no diretório da MAE: "cd $MAEHOME";
-## Compilar a MAE: "make".
-## Verificar se a biblioteca da MAE libnet_conn.a foi gerado em MAEHOME/lib;
-## Verificar se o compilador da MAE netcomp foi gerado em MAEHOME/bin.
+# Compile the MAE:
+## Prerequisite: The environment variables MAEHOME and PATH must be set correctly;
+## Navigate to the MAE directory: "cd $MAEHOME";
+## Compile the MAE: "make";
+## Check if the MAE library libnet_conn.a has been generated in MAEHOME/lib;
+## Check if the MAE compiler netcomp has been generated in MAEHOME/bin;
 
-Mais informações sobre a MAE:
+More information about MAE:
   http://www.lcad.inf.ufes.br/wiki/index.php/M%C3%A1quina_Associadora_de_Eventos_-_MAE#Compilando_a_MAE
 
-Instalação da dlib:
+Installation of dlib:
  cd /usr/local
  sudo su
  git clone https://github.com/davisking/dlib.git
@@ -252,7 +254,7 @@ Instalação da dlib:
  make
  make install
 
-Feche todos os terminais e faça:
+Close all terminals and do:
  cd $CARMEN_HOME/src
  ./configure --nojava --nocuda --nozlib
    Should the C++ tools be installed for CARMEN: [Y/n] Y
@@ -261,56 +263,56 @@ Feche todos os terminais e faça:
    Install path [/usr/local/]: 
    Robot numbers [*]: 1,2
 
-Antes de compilar o CARMEN, precisamos que o módulo tracker seja compilado separadamente para que o navigator_spline funcione:
+Before compiling CARMEN, we need the tracker module to be compiled separately for the navigator_spline to work:
  cd $CARMEN_HOME/src/tracker
  make
 
-Vai dar um erro de compilação, mas está tudo ok.
+There will be a compilation error, but everything is okay.
 
-Para compilar o carmen rode:
+To compile CARMEN, run:
  cd $CARMEN_HOME/src
  make
 
-Caso dê erro por causa da libusb.h vá no arquivo:
+If an error occurs due to libusb.h, go to the file:
   sudo vim /usr/local/include/libfreenect.hpp
-E altere #include <libusb.h> para
+And change #include <libusb.h> to
   #include <libusb-1.0/libusb.h>
 
-= Ajustes para a IARA =
+= Adjustments for IARA =
 
-Para configurar o OpenJAUS siga o tutorial em : 
+To configure OpenJAUS, follow the tutorial at: 
  
  $CARMEN_HOME/sharedlib/OpenJAUS/README_ALBERTO.txt
 
-Para que o GPS e o XSENS sejam configurados automaticamente ao serem conectados às portas USB, copie o seguinte arquivo do diretório data do Carmen para sua máquina:
+To configure the GPS and XSENS automatically when connected to the USB ports, copy the following file from the Carmen data directory to your machine:
 
  cd $CARMEN_HOME/data
  sudo cp 99-usb-serial.rules /etc/udev/rules.d/
 
-== Ajustes na rede para o GPS Trimble ==
+== Adjustments in the network for the GPS Trimble ==
 
-Para conectar o novo GPS Trimble é necessário uma conexão com a Internet dentro da IARA. Optamos por usar um iPhone com conexão 3G.
+To connect the new GPS Trimble, it's necessary to have an Internet connection within the IARA. We opted to use an iPhone with a 3G connection.
 
-Para o iPhone funcionar no Ubuntu 12.04 é necessário um tanto de coisas... Perdemos o histórico mas dá para achar na Internet (Google iPhone 4S ubuntu 12.04 mount). Precisa instalar uns pacotes (apt-get install ...). Se você tiver sucesso, vai ser possível usar o iPhone como Personal Hotspot, ou seja, usar a Internet de dentro da IARA.
+For the iPhone to work on Ubuntu 12.04, several steps are required... We lost the history, but you can find the steps on the Internet (Google "iPhone 4S ubuntu 12.04 mount"). You need to install some packages (apt-get install ...). If you succeed, you'll be able to use the iPhone as a Personal Hotspot, meaning you can use the Internet from within the IARA.
 
-Feito isso, é necessário criar um Gateway da máquina que tem acesso a Internet (car01) para uma subrede da IARA (192.168.0.0 - a subrede de Carro Network). Para isso (ver página de referência em https://help.ubuntu.com/community/Internet/ConnectionSharing (Gateway set up)), considerando o iPhone em eth2 e a subrede da IARA em eth1:
+Once that's done, you need to create a Gateway from the machine that has Internet access (car01) to a subnet of the IARA (192.168.0.0 - the Car Network subnet). To do this (see reference page at https://help.ubuntu.com/community/Internet/ConnectionSharing (Gateway set up)), assuming the iPhone is on eth2 and the IARA subnet is on eth1:
   sudo iptables -A FORWARD -o eth2 -i eth1 -s 192.168.0.0/24 -m conntrack --ctstate NEW -j ACCEPT
   sudo iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
   sudo iptables -t nat -F POSTROUTING
   sudo iptables -t nat -A POSTROUTING -o eth2 -j MASQUERADE
   sudo iptables-save | sudo tee /etc/iptables.sav
 
-Os comandos acima criam um NAT do iPhone para a subrede da IARA. Em seguida, é necessário editar o /etc/rc.local e adicionar a linha abaixo antes de "exit 0":
+The commands above create a NAT from the iPhone to the IARA subnet. Next, you need to edit /etc/rc.local and add the following line before "exit 0":
   iptables-restore < /etc/iptables.sav
 
-É necessário ainda:
+Additionally, you need to run:
   sudo sh -c "echo 1 > /proc/sys/net/ipv4/ip_forward"
 
-Para tornar isso permanente, inclua as linhas abaixo em /etc/sysctl.conf:
+To make this change permanent, include the following lines in /etc/sysctl.conf:
   net.ipv4.ip_forward=1
   net.ipv4.conf.default.forwarding=1
   net.ipv4.conf.all.forwarding=1
 
-No Network Manager, tem que setar "Use this connection only for resources on its network" (Network Manager->IPv4 Settings->Routes) em todas as redes cabeadas exceto a do iPhone.
+In the Network Manager, you need to set "Use this connection only for resources on its network" (Network Manager->IPv4 Settings->Routes) for all wired networks except for the iPhone's.
 
-Pronto!
+That's it!
