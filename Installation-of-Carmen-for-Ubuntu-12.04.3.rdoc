@@ -233,11 +233,16 @@ If there is an error,run:
  apt-get install make g++ freeglut3-dev byacc libforms-dev libtiff4-dev libXi-dev libXmu-dev doxygen tcsh flex libdc1394-22-dev
 
 Compile the MAE:
-Prerequisite: The environment variables MAEHOME and PATH must be set correctly;
-Navigate to the MAE directory: "cd $MAEHOME";
-Compile the MAE: "make";
-Check if the MAE library libnet_conn.a has been generated in MAEHOME/lib;
-Check if the MAE compiler netcomp has been generated in MAEHOME/bin;
+Prerequisite: The environment variables MAEHOME and PATH must be set correctly.
+
+Navigate to the MAE directory: "cd $MAEHOME".
+
+Compile the MAE: "make".
+
+Check if the MAE library libnet_conn.a has been generated in MAEHOME/lib.
+
+Check if the MAE compiler netcomp has been generated in MAEHOME/bin.
+
 
 More information about MAE:
   http://www.lcad.inf.ufes.br/wiki/index.php/M%C3%A1quina_Associadora_de_Eventos_-_MAE#Compilando_a_MAE
