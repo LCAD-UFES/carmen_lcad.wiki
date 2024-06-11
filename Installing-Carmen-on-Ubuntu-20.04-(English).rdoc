@@ -629,15 +629,15 @@ Anyone who prefers can use the 'make' command in the carmen_lcad/src folder (see
  cd bin
  ./make_all        (See below before proceeding) 
 
-IMPORTANTE 0: It's not necessary to use the script. Just go to "/src" and use make. You'll encounter some errors related to headers or module libraries. To resolve these problems, simply use the terminal inside "/src" and run "find . -name "module_name", find the module folder, and run "make" inside it. Return to "/src" and run "make" again to resume compilation. Do not execute "./make_all" located in "/bin", as it cleans the binaries and removes all the changes you've made.
+IMPORTANT 0: It's not necessary to use the script. Just go to "/src" and use make. You'll encounter some errors related to headers or module libraries. To resolve these problems, simply use the terminal inside "/src" and run "find . -name "module_name", find the module folder, and run "make" inside it. Return to "/src" and run "make" again to resume compilation. Do not execute "./make_all" located in "/bin", as it cleans the binaries and removes all the changes you've made.
 
-IMPORTANTE 1: If there's a compilation error due to the lack of the lippicv library (modules Road_finding, moving_objects..), locate the libippicv library (find /usr/local/ -name "libippicv*" ) and add the folder where it's located to the path, or simply copy it to the /usr/local/lib folder.
+IMPORTANT 1: If there's a compilation error due to the lack of the lippicv library (modules Road_finding, moving_objects..), locate the libippicv library (find /usr/local/ -name "libippicv*" ) and add the folder where it's located to the path, or simply copy it to the /usr/local/lib folder.
 
-IMPORTANTE 2: Due to the compilation order of Carmen, errors like "carmen/web_cam_interface.h: No such file or directory" may appear during the compilation of some modules. When this happens, enter the directory of the module (e.g., "web_cam") that had the error, compile it, and try again. This can also happen with libraries during the linking phase. In this case, the error will be something like "cannot find -llane_detector_interface". The solution is the same as in the previous case, enter the "lane_detector" directory, compile the module, and try again.
+IMPORTANT 2: Due to the compilation order of Carmen, errors like "carmen/web_cam_interface.h: No such file or directory" may appear during the compilation of some modules. When this happens, enter the directory of the module (e.g., "web_cam") that had the error, compile it, and try again. This can also happen with libraries during the linking phase. In this case, the error will be something like "cannot find -llane_detector_interface". The solution is the same as in the previous case, enter the "lane_detector" directory, compile the module, and try again.
 
-IMPORTANTE 3: If you get the error "bash: ./configure: Permission denied". Run the command chmod +x configure.
+IMPORTANT 3: If you get the error "bash: ./configure: Permission denied". Run the command chmod +x configure.
 
-IMPORTANTE 4: If there's an error during compilation due to the traffic_lights module, navigate to the ~/carmen_lcad/src/traffic_light directory, run make, then go back to the ~/carmen_lcad/src directory, and run make. DO NOT run ./make_all afterward.
+IMPORTANT 4: If there's an error during compilation due to the traffic_lights module, navigate to the ~/carmen_lcad/src/traffic_light directory, run make, then go back to the ~/carmen_lcad/src directory, and run make. DO NOT run ./make_all afterward.
 
 
 === Download updated car maps (note: Help keep these links updated!)
