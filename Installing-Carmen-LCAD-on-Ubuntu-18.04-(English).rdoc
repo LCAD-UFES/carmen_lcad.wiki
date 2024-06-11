@@ -235,7 +235,7 @@ Ex:
   /usr/local/g2o ou ~/packages_carmen/g2o 
 
 
-And the following folders if they exist:
+And the following folders, if they exist:
 
   /usr/local/include/g2o
   /usr/local/lib/libg2o*
@@ -345,7 +345,7 @@ Commands above in one line:
  sudo apt-get install libimlib2-dev
 
 
-If it doesn't work... Go to the carmen_lcad/ubuntu_packages folder and execute the following commands: 
+If it doesn't work... Go to the carmen_lcad/ubuntu_packages folder and run the following commands: 
 
  sudo dpkg -i imlib_1.9.15-20_amd64.deb 
  sudo dpkg -i imlib-devel_1.9.15-20_amd64.deb
@@ -357,7 +357,7 @@ TO DO: Check if the steps below are really necessary (*((Vinicius is testing))*)
  sudo ln -s /usr/src/linux-headers-3.8.0-30/ /usr/src/linux
 
 === Install ouster sdk
-Faça o download do SDK 0.4.1:
+Download SDK 0.4.1:
 ```sh
  https://drive.google.com/file/d/1L5wQ-yqk9REpW62EWWOS1pmnvYHFsHPE/view?usp=sharing
 ```
@@ -433,7 +433,7 @@ Edit the .bashrc (gedit ~/.bashrc) and add at the end
 Update the environment variables in all terminals by running the command "bash".
 
 
-=== (Perform this step ONLY if you are going to work with the road_mapper, otherwise, you can ignore it, as this step may break the carmen installation) If you use Caffe, follow the installation steps listed at [https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Caffe].
+=== (Perform this step ONLY if you are going to work with the road_mapper, otherwise, you can ignore it, as this step may break the Carmen installation) If you use Caffe, follow the installation steps listed at [https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Caffe].
 
 === Install MAE
 
@@ -461,7 +461,7 @@ Anyone who prefers can use the 'make' command in the carmen_lcad/src folder (see
 
  cd ..
  cd bin
- ./make_all        (veja abaixo antes de prosseguir) 
+ ./make_all        (See below before proceeding) 
 
 IMPORTANT 1: If there's a compilation error due to the lack of the lippicv library (modules Road_finding, moving_objects..), locate the libippicv library (find /usr/local/ -name "libippicv*" ) and add the folder where it's located to the path, or simply copy it to the /usr/local/lib folder.
 
