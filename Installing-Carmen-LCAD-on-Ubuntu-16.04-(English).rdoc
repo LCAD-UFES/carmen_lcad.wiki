@@ -53,7 +53,7 @@ NOTE: If you obtained Carmen from a pendrive, perform "git pull" before starting
  libgtkglextmm-x11-1.2-dev libudev-dev libvtk5-dev qttools5-dev libasound2-dev \
  mpg123 portaudio19-dev libjsoncpp-dev
 
-=== If the computer has an NVIDIA GPU, follow the steps listed at https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA.
+=== If the computer has an NVIDIA GPU, follow the steps listed at https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA-%5BEnglish%5D.
 
 === For Eclipse installation, follow the steps listed at https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Eclipse.
 
