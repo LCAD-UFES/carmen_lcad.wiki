@@ -343,8 +343,7 @@ This step is disabled. The Porcupine GitHub has been updated and no longer inclu
 
 === Voice Interface
 *If you wish to use the voice interface, follow the installation link at:
-https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Voice-Interface
-
+https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Voice-Interface-[English]
 
 **A Google Cloud Console account with the credit option enabled will be required.
 
@@ -392,7 +391,7 @@ Edit the .bashrc (gedit ~/.bashrc) and add at the end
 
 Update the environment variables in all terminals by running the command "bash".
 
-=== If you use Caffe, follow the installation steps listed at https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Caffe.
+=== If you use Caffe, follow the installation steps listed at https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Caffe-[English].
 
 === Install MAE
 
@@ -450,4 +449,4 @@ Git will store your credentials in clear text in a local file (.git-credentials)
 To test if the installation was successful, run Carmen following the steps in the video. {First execution of Carmen software}[https://www.youtube.com/watch?v=O9rIQzc9N-o].
 
 === Only for installation on IARA
-If installing Carmen on the IARA computer, access {Additional steps for installation on the IARA computer}[https://github.com/LCAD-UFES/carmen_lcad/wiki/Passos-adicionais-para-instala%C3%A7%C3%A3o-no-computador-da-IARA].
+If installing Carmen on the IARA computer, access {Additional steps for installation on the IARA computer}[https://github.com/LCAD-UFES/carmen_lcad/wiki/Additional-Steps-for-Installation-on-the-IARA-Computer-%5BLCAD-EN%5D].
