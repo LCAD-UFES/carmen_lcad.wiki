@@ -39,7 +39,7 @@ CUDA Installer                                                               │
 ```
 Back on the CUDA 11.0 download page, download and install the existing patches one by one, similarly to the base installation:
 
-- Command sudo sh <filename>
+- Command `sudo sh <filename>`
 - Scroll through the terms by pressing the spacebar
 - Type accept at the end
 
@@ -153,7 +153,7 @@ This problem has so far only occurred with laptops using Ubuntu 20.04 LTS, usual
 
 <br/>
 
-*** NOTE: If the NVIDIA (Performance Mode) option is already checked:***
+***NOTE: If the NVIDIA (Performance Mode) option is already checked:***
 
 - Switch to the other available option, in the reference image use the option NVIDIA on-Demand;
 - Exit the app and restart the computer;
