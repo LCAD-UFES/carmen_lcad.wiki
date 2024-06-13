@@ -1,7 +1,7 @@
 === If the computer has an NVIDIA graphics card
 
 
-Examine the steps listed at https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA-10 before proceeding.
+Examine the steps listed at https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA-10-[English] before proceeding.
 
 === Update apt: 
   sudo apt-get update  
@@ -82,7 +82,7 @@ Next:
  sudo apt install libjasper1 libjasper-dev
  sudo updatedb
 
-=== If your computer has an NVIDIA card, follow the steps listed at https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA-10.
+=== If your computer has an NVIDIA card, follow the steps listed at https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA-10-[English] .
 
 === For Eclipse installation, follow the steps listed at https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Eclipse.
 
@@ -169,7 +169,7 @@ Commands above in one line:
 
  git clone https://github.com/RhobanDeps/flycapture.git && cd flycapture && sudo sh install_flycapture.sh && cd ..
 
-If you encounter any dpkg-related errors with the description "dependency problems - leaving unconfigured", please refer to the FAQ for the solution (here [https://github.com/LCAD-UFES/carmen_lcad/wiki/FAQ-Instala%C3%A7%C3%A3o-Carmen#erros-instala%C3%A7%C3%A3o-do-flycapture]).
+If you encounter any dpkg-related errors with the description "dependency problems - leaving unconfigured", please refer to the FAQ for the solution (here [https://github.com/LCAD-UFES/carmen_lcad/wiki/FAQ-Installing-carmen_lcad-[English]).
 
 After installing the dependencies, add the following line to the /etc/modules file (IS THIS NECESSARY?):
 
@@ -433,7 +433,7 @@ Edit the .bashrc (gedit ~/.bashrc) and add at the end
 Update the environment variables in all terminals by running the command "bash".
 
 
-=== (Perform this step ONLY if you are going to work with the road_mapper, otherwise, you can ignore it, as this step may break the Carmen installation) If you use Caffe, follow the installation steps listed at [https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Caffe].
+=== (Perform this step ONLY if you are going to work with the road_mapper, otherwise, you can ignore it, as this step may break the Carmen installation) If you use Caffe, follow the installation steps listed at [https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Caffe-[English]].
 
 === Install MAE
 
@@ -490,4 +490,4 @@ Git will store your credentials in clear text in a local file (.git-credentials)
 To test if the installation was successful, run Carmen following the steps in the video. {First execution of Carmen software}[https://www.youtube.com/watch?v=O9rIQzc9N-o].
 
 === Only for installation on IARA
-If installing Carmen on the IARA computer, access {Additional steps for installation on the IARA computer}[https://github.com/LCAD-UFES/carmen_lcad/wiki/Passos-adicionais-para-instala%C3%A7%C3%A3o-no-computador-da-IARA].
+If installing Carmen on the IARA computer, access {Additional steps for installation on the IARA computer}[https://github.com/LCAD-UFES/carmen_lcad/wiki/Additional-Steps-for-Installation-on-the-IARA-Computer-%5BLCAD-EN%5D].
