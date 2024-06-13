@@ -12,7 +12,7 @@ Primeiro verifique se a biblioteca bullet foi compilada corretamente.
   sudo apt-get update 
   sudo apt-get install libbullet-dev
 
-https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Carmen-LCAD-on-Ubuntu-18.04#instalar-bullet-fann-e-kvaser-sdk-
+https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Carmen-LCAD-on-Ubuntu-18.04-(Portuguese)#instalar-bullet-fann-e-kvaser-sdk-
 
 Depois de instalar, tente compilar novamente. 
 
