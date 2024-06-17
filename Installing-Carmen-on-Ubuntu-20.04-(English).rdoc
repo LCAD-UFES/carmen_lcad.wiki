@@ -274,7 +274,7 @@ sudo mkdir /usr/local/carmen_boost
 
 3- Edit the constant PREFIX (line 14) in the file bootstrap.sh to "PREFIX=/usr/local/carmen_boost" and save (Ctrl+S):
 ```
-gedit~/packages_carmen/boost_1_61_0/bootstrap.sh
+gedit ~/packages_carmen/boost_1_61_0/bootstrap.sh
 ```
 
 4- Run the following sh , it will generate the "./b2" executable
