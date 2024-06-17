@@ -545,7 +545,7 @@ This step is deactivated. The Porcupine GitHub has been updated, and the install
 
 === Voice Interface
 *If you wish to use the voice interface, follow the installation link at:
-https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Voice-Interface
+https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Voice-Interface-[English]
 
 
 **A Google Cloud Console account with the credit option enabled will be required.
