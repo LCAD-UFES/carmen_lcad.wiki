@@ -598,7 +598,7 @@ Edit the .bashrc (gedit ~/.bashrc) and add at the end
 Update the environment variables in all terminals by running the command "bash".
 
 
-=== (Perform this step ONLY if you are going to work with the road_mapper, otherwise, you can ignore it, as this step may break the Carmen installation) If you use Caffe, follow the installation steps listed at [https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Caffe].
+=== (Perform this step ONLY if you are going to work with the road_mapper, otherwise, you can ignore it, as this step may break the Carmen installation) If you use Caffe, follow the installation steps listed at [https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Caffe-[English].
 
 === Install MAE
 
