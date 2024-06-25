@@ -479,8 +479,6 @@ Delete the contents of the build folder to remove the configuration files, and r
  sudo make install
  cd ../..
 
-Obs: Na verdade foi atualizado para o opencv 3.2, então deve mudar o path do cmake para 3.2.
-
 === Install GSL 
  sudo apt-get install libgsl0-dev 
 
