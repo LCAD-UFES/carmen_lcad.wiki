@@ -1,33 +1,40 @@
-===NOTE: If you are going to use ROS, first finish the complete installation of CARMEN. When you download ROS, it deletes packages necessary for the compilation of CARMEN, so errors will occur. If you already have ROS downloaded, install CARMEN completely first, then just download the ROS packages that were deleted.
+### NOTE: If you are going to use ROS, first finish the complete installation of CARMEN. When you download ROS, it deletes packages necessary for the compilation of CARMEN, so errors will occur. If you already have ROS downloaded, install CARMEN completely first, then just download the ROS packages that were deleted.
 
-=== Update apt: 
-  sudo apt-get update  
-
-=== Install git: 
-  sudo apt-get install git
-
-=== Download Carmen and MAE via git (download while following the next steps) (To avoid conflicts with the system, execute cd ~ before git clone, DO NOT modify the folder locations):
+### Update apt: 
+```
+sudo apt-get update
+```  
+### Install git: 
+```
+sudo apt-get install git
+```
+### Download Carmen and MAE via git (download while following the next steps) (To avoid conflicts with the system, execute cd ~ before git clone, DO NOT modify the folder locations):
+```
   cd ~
   git clone https://github.com/LCAD-UFES/carmen_lcad 
   git clone https://github.com/LCAD-UFES/MAE.git
+```
 
-
-=== Alternatively, you can use gh:
+### Alternatively, you can use gh:
+```
   sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-key C99B11DEB97541F0
   sudo apt-add-repository https://cli.github.com/packages
   sudo apt update
   sudo apt install gh
   gh repo clone LCAD-UFES/carmen_lcad
   gh repo clone LCAD-UFES/MAE
+```
 
 
 NOTE: If you're getting Carmen from a USB drive, run "git pull" before starting the installations. 
 
-=== Add Qt repository: 
+### Add Qt repository: 
+```
  sudo add-apt-repository ppa:rock-core/qt4
  sudo apt update
-
-=== Install the following libraries/packages:
+```
+### Install the following libraries/packages:
+```
  sudo apt-get install swig \
  libgtk2.0-dev \
  libimlib2 libimlib2-dev \
@@ -47,9 +54,10 @@ NOTE: If you're getting Carmen from a USB drive, run "git pull" before starting 
  libxmu-dev libxmu6 \
  build-essential libforms-dev \
  byacc flex doxygen libgflags-dev 
+```
 
-
-===
+###
+```
  sudo apt-get install libespeak-dev libfftw3-dev pkg-config \
  libavcodec-dev libavformat-dev libswscale-dev libtbb2 libtbb-dev \
  libjpeg-dev libpng-dev libpng++-dev libtiff-dev \
@@ -70,34 +78,60 @@ NOTE: If you're getting Carmen from a USB drive, run "git pull" before starting 
  libglew2.1 libglew-dev \
  libgtk-3-dev \
  cmake cmake-curses-gui cmake-qt-gui mlocate inkscape gnuplot-qt
+```
+
+## Bibliotecas modificadas
+
+```
+REM = removido, SUG = sugerido, SUB = substituido
+REM libncurses5
+SUB libgsl23 -> libgslcblas0
+REM libdc1394-22
+REM libdc1394-22-dev
+REM libgtkglextmm-x11-1.2-0v5
+REM freeglut3
+REM libcurl4-nss-dev
+SUB libtbb2 -> libtbbmalloc2
+REM python-numpy
+SUB python-dev -> python-dev-is-python3
+REM libqt4-dev
+REM qt4-qmake
+REM libglademm-2.4-dev
+REM libgtkglextmm-x11-1.2-dev
+REM libglew2.1
+REM mlocate
+```
 
 Note: libglewmx-dev was removed from the list because it was causing conflicts on Ubuntu 18.04. If someone verifies that it's necessary, please check the correct version that doesn't cause conflicts.
 
 
-Next:
+## Next:
+```
  sudo add-apt-repository "deb http://security.ubuntu.com/ubuntu xenial-security main"
  sudo apt update
  sudo apt install libjasper1 libjasper-dev
  sudo updatedb
+```
 
 
-
-Next:
+## Next:
+```
  curl https://bootstrap.pypa.io/pip/2.7/get-pip.py --output get-pip.py
-
-=== Install the CasADi optimization library:
+```
+### Install the CasADi optimization library:
+```
  pip3 install casadi
+```
+### If your computer has an NVIDIA card, follow the steps listed at https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA-11-[English]
 
-=== If your computer has an NVIDIA card, follow the steps listed at https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA-11-[English]
+### For Eclipse installation, follow the steps listed at https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Eclipse.
 
-=== For Eclipse installation, follow the steps listed at https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Eclipse.
+### IMPORTANT: THE INSTALLATION OF THE PACKAGES BELOW CAN FOLLOW YOUR DIRECTORY ORGANIZATION CRITERIA ON YOUR LINUX SYSTEM! FOR EXAMPLE, THE MOST COMMON LOCATION IS /usr/local/ FOR LIBRARY PACKAGES. HOWEVER, FOR PROGRAMS LIKE ECLIPSE, THE MOST COMMON DIRECTORY IS /opt/, SO THAT THESE PACKAGES WILL BE AVAILABLE FOR ALL MACHINE USERS (TO ACCESS INSTALLATION FOLDERS, AS WHEN THE PACKAGE IS INSTALLED, MOST OF THEM ARE INSTALLED FOR ALL USERS)
+### IF YOU PREFER, ANOTHER MODEL WE SUGGEST IS TO CREATE A FOLDER IN YOUR HOME DIRECTORY NAMED packages_carmen, TO CENTRALIZE AND SEPARATE THESE PACKAGES.
 
-=== IMPORTANT: THE INSTALLATION OF THE PACKAGES BELOW CAN FOLLOW YOUR DIRECTORY ORGANIZATION CRITERIA ON YOUR LINUX SYSTEM! FOR EXAMPLE, THE MOST COMMON LOCATION IS /usr/local/ FOR LIBRARY PACKAGES. HOWEVER, FOR PROGRAMS LIKE ECLIPSE, THE MOST COMMON DIRECTORY IS /opt/, SO THAT THESE PACKAGES WILL BE AVAILABLE FOR ALL MACHINE USERS (TO ACCESS INSTALLATION FOLDERS, AS WHEN THE PACKAGE IS INSTALLED, MOST OF THEM ARE INSTALLED FOR ALL USERS)
-=== IF YOU PREFER, ANOTHER MODEL WE SUGGEST IS TO CREATE A FOLDER IN YOUR HOME DIRECTORY NAMED packages_carmen, TO CENTRALIZE AND SEPARATE THESE PACKAGES.
+### BELOW EACH INSTALLATION STEP, THERE WILL BE A BLOCK OF "Commands above in one line". THIS OPTION JOINS ALL THE STEP COMMANDS INTO A SINGLE LINE OF CODE. IF YOU HAVEN'T INSTALLED CARMEN MORE THAN 5 TIMES YET, DO NOT USE THIS OPTION.
 
-=== BELOW EACH INSTALLATION STEP, THERE WILL BE A BLOCK OF "Commands above in one line". THIS OPTION JOINS ALL THE STEP COMMANDS INTO A SINGLE LINE OF CODE. IF YOU HAVEN'T INSTALLED CARMEN MORE THAN 5 TIMES YET, DO NOT USE THIS OPTION.
-
-=== THIS INSTALLATION WILL FOLLOW THE INSTALLATION MODEL IN ~/packages_carmen, REMEMBER TO DELETE THE COMPRESSED FOLDERS (tar.gz etc) AFTER FINISHING THE INSTALLATIONS.
+### THIS INSTALLATION WILL FOLLOW THE INSTALLATION MODEL IN ~/packages_carmen, REMEMBER TO DELETE THE COMPRESSED FOLDERS (tar.gz etc) AFTER FINISHING THE INSTALLATIONS.
 
 Currently, on Ubuntu 20, it is necessary to have both OpenCV 3 and OpenCV 4.
 
