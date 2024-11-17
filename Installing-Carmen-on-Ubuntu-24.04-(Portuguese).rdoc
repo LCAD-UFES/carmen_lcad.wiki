@@ -1,40 +1,32 @@
-### NOTE: If you are going to use ROS, first finish the complete installation of CARMEN. When you download ROS, it deletes packages necessary for the compilation of CARMEN, so errors will occur. If you already have ROS downloaded, install CARMEN completely first, then just download the ROS packages that were deleted.
+===OBS: Caso vá usar ROS, primeiro termine a instalação da CARMEN inteira. Ao baixar o ROS, ele exclui pacotes necessários para a compilação do CARMEN, portanto dará erros. Caso esteja com o ROS baixado, instale o CARMEN completamente, depois apenas baixe os pacotes do ROS que foram excluidos.
 
-### Update apt: 
-```
-sudo apt-get update
-```  
-### Install git: 
-```
-sudo apt-get install git
-```
-### Download Carmen and MAE via git (download while following the next steps) (To avoid conflicts with the system, execute cd ~ before git clone, DO NOT modify the folder locations):
-```
+=== Atualizar o apt: 
+  sudo apt-get update  
+
+=== Instalar o git: 
+  sudo apt-get install git
+
+=== Baixar o Carmen e a MAE pelo git (faça o download enquanto segue os próximos passos) (Para evitar conflitos com o sistema, efetue o cd ~ antes de dar o git clone, NÃO modifique o local das pastas):
   cd ~
   git clone https://github.com/LCAD-UFES/carmen_lcad 
   git clone https://github.com/LCAD-UFES/MAE.git
-```
 
-### Alternatively, you can use gh:
-```
+=== Alternativamente pode-se usar o gh:
   sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-key C99B11DEB97541F0
   sudo apt-add-repository https://cli.github.com/packages
   sudo apt update
   sudo apt install gh
   gh repo clone LCAD-UFES/carmen_lcad
   gh repo clone LCAD-UFES/MAE
-```
 
 
-NOTE: If you're getting Carmen from a USB drive, run "git pull" before starting the installations. 
+OBS: Se você pegar o Carmen do pendrive, faça "git pull" antes de iniciar as instalações. 
 
-### Add Qt repository: 
-```
+=== Adicionar repositório do Qt:
  sudo add-apt-repository ppa:rock-core/qt4
  sudo apt update
-```
-### Install the following libraries/packages:
-```
+
+=== Instalar as bibliotecas/pacotes abaixo:
  sudo apt-get install swig \
  libgtk2.0-dev \
  libimlib2 libimlib2-dev \
@@ -54,10 +46,9 @@ NOTE: If you're getting Carmen from a USB drive, run "git pull" before starting 
  libxmu-dev libxmu6 \
  build-essential libforms-dev \
  byacc flex doxygen libgflags-dev 
-```
 
-###
-```
+
+===
  sudo apt-get install libespeak-dev libfftw3-dev pkg-config \
  libavcodec-dev libavformat-dev libswscale-dev libtbb2 libtbb-dev \
  libjpeg-dev libpng-dev libpng++-dev libtiff-dev \
@@ -78,64 +69,36 @@ NOTE: If you're getting Carmen from a USB drive, run "git pull" before starting 
  libglew2.1 libglew-dev \
  libgtk-3-dev \
  cmake cmake-curses-gui cmake-qt-gui mlocate inkscape gnuplot-qt
-```
 
-## Bibliotecas modificadas
+Obs: Retirei a libglewmx-dev da lista pois estava dando conflito no Ubuntu 18.04. Se alguem verificar que é necessária, verificar a versão correta que não dê conflito.
 
-```
-REM = removido, SUG = sugerido, SUB = substituido
-REM libncurses5
-SUB libgsl23 -> libgslcblas0
-REM libdc1394-22
-REM libdc1394-22-dev
-REM libgtkglextmm-x11-1.2-0v5
-REM freeglut3
-REM libcurl4-nss-dev
-SUB libtbb2 -> libtbbmalloc2
-REM python-numpy
-SUB python-dev -> python-dev-is-python3
-REM libqt4-dev
-REM qt4-qmake
-REM libglademm-2.4-dev
-REM libgtkglextmm-x11-1.2-dev
-REM libglew2.1
-REM mlocate
-```
-
-Note: libglewmx-dev was removed from the list because it was causing conflicts on Ubuntu 18.04. If someone verifies that it's necessary, please check the correct version that doesn't cause conflicts.
-
-
-## Next:
-```
+Em seguida:
  sudo add-apt-repository "deb http://security.ubuntu.com/ubuntu xenial-security main"
  sudo apt update
  sudo apt install libjasper1 libjasper-dev
  sudo updatedb
-```
 
 
-## Next:
-```
+Em seguida:
  curl https://bootstrap.pypa.io/pip/2.7/get-pip.py --output get-pip.py
-```
-### Install the CasADi optimization library:
-```
+
+=== Instalar biblioteca de otimização CasADi:
  pip3 install casadi
-```
-### If your computer has an NVIDIA card, follow the steps listed at https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA-11-[English]
 
-### For Eclipse installation, follow the steps listed at https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Eclipse.
+=== Se o computador possui placa NVIDIA, siga os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA-11.
 
-### IMPORTANT: THE INSTALLATION OF THE PACKAGES BELOW CAN FOLLOW YOUR DIRECTORY ORGANIZATION CRITERIA ON YOUR LINUX SYSTEM! FOR EXAMPLE, THE MOST COMMON LOCATION IS /usr/local/ FOR LIBRARY PACKAGES. HOWEVER, FOR PROGRAMS LIKE ECLIPSE, THE MOST COMMON DIRECTORY IS /opt/, SO THAT THESE PACKAGES WILL BE AVAILABLE FOR ALL MACHINE USERS (TO ACCESS INSTALLATION FOLDERS, AS WHEN THE PACKAGE IS INSTALLED, MOST OF THEM ARE INSTALLED FOR ALL USERS)
-### IF YOU PREFER, ANOTHER MODEL WE SUGGEST IS TO CREATE A FOLDER IN YOUR HOME DIRECTORY NAMED packages_carmen, TO CENTRALIZE AND SEPARATE THESE PACKAGES.
+=== Para instalação do Eclipse, siga os passos listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Eclipse.
 
-### BELOW EACH INSTALLATION STEP, THERE WILL BE A BLOCK OF "Commands above in one line". THIS OPTION JOINS ALL THE STEP COMMANDS INTO A SINGLE LINE OF CODE. IF YOU HAVEN'T INSTALLED CARMEN MORE THAN 5 TIMES YET, DO NOT USE THIS OPTION.
+=== IMPORTANTE: A INSTALAÇÃO DOS PACOTES ABAIXO PODEM SEGUIR SEU CRITÉRIO DE ORGANIZAÇÃO DE DIRETÓRIOS NO SEU LINUX! POR EXEMPLO, O LOCAL MAIS COMUM É O /usr/local/ PARA PACOTES DE BIBLIOTECAS. JÁ PARA POROGRAMAS COMO O ECLIPSE O MAIS COMUM É o diretório /opt/ DE FORMA QUE ESSES PACOTES FICARÃO DISPONÍVEIS PARA TODOS OS USUÁRIOS DA MÁQUINA (PARA ACESSAR AS PASTAS DE INSTALAÇÃO, POIS QUANDO O PACOTE É INSTALADO A MAIORIA JÁ É INSTALADA PARA TODOS OS USÚARIOS) 
+=== SE VOCÊ PREFERIR UM OUTRO MODELO QUE SUGERIMOS É CRIAR UMA PASTA NA SUA HOME COM NOME packages_carmen PARA CENTRALIZAR E SEPARAR ESSES PACOTES.
 
-### THIS INSTALLATION WILL FOLLOW THE INSTALLATION MODEL IN ~/packages_carmen, REMEMBER TO DELETE THE COMPRESSED FOLDERS (tar.gz etc) AFTER FINISHING THE INSTALLATIONS.
+=== ABAIXO DE CADA PASSO DE INSTALACAO HAVERA UM BLOCO DE "Comandos acima em uma linha". ESSA OPÇÃO JUNTA TODOS OS COMANDOS DO PASSO EM UMA UNICA LINHA DE CODIGO. SE VOCE AINDA NAO INSTALOU O CARMEN MAIS DE 5 VEZES, NAO USE ESSA OPÇÃO.
 
-Currently, on Ubuntu 20, it is necessary to have both OpenCV 3 and OpenCV 4.
+=== ESSA INSTALAÇÃO SEGUIRÁ O MODELO DE INSTALAÇÃO no ~/packages_carmen LEMBRE-SE DE APAGAR AS PASTAS COMPACTADAS (tar.gz etc) APÓS TERMINAR AS INSTALAÇÕES
 
-=== Install OpenCV 4.5.5: 
+Atualmente, no ubuntu 20 é necessário ter o Opencv 3 e Opencv 4
+
+=== Instalar OpenCV 4.5.5: 
  cd ~
  mkdir packages_carmen 
  cd ~/packages_carmen
@@ -153,7 +116,7 @@ Currently, on Ubuntu 20, it is necessary to have both OpenCV 3 and OpenCV 4.
  sudo updatedb
  cd ../..
 
-=== Install OpenCV 3.2.0:
+=== Instalar OpenCV 3.2.0:
  cd ~/packages_carmen
  wget https://github.com/opencv/opencv/archive/3.2.0.tar.gz -O opencv_3.2.0.tar.gz
  wget https://github.com/opencv/opencv_contrib/archive/3.2.0.tar.gz -O opencv_contrib-3.2.0_.tar.gz
@@ -170,30 +133,29 @@ Currently, on Ubuntu 20, it is necessary to have both OpenCV 3 and OpenCV 4.
  sudo updatedb
  cd ../..
 
-If the make -j12 command presents any error related to ffmpeg, do the following:
+Caso no make -j12 apresente algum erro relacionado ao ffmpeg, faça:
 
  gedit ~/packages_carmen/opencv-3.2.0/modules/videoio/src/cap_ffmpeg_impl.hpp
 
-Copy and paste the three lines below into the file (Place them at the beginning of the file):
+Copie e cole no arquivo as três linhas abaixo (Coloque no início do arquivo):
 
  #define AV_CODEC_FLAG_GLOBAL_HEADER (1 << 22)
  #define CODEC_FLAG_GLOBAL_HEADER AV_CODEC_FLAG_GLOBAL_HEADER
  #define AVFMT_RAWPICTURE 0x0020
 
-
-Commands above in one line:
+Comandos acima em uma linha:
  .
 
-During compilation, you may encounter the "Hdf5 not found" error. To resolve this, edit the common.cmake file (in the directory ../opencv/modules/python), and (right below the line set(PYTHON_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../"), insert the following lines:
+NA compilação pode aparecer o erro de "Hdf5 nÃo encontrado", para resolver, edit o arquivo common.cmake (no diretório ../opencv/modules/python) e , (logo abaixo da linha set(PYTHON_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../"), insira as seguintes linhas:
 
   find_package(HDF5)
   include_directories(${HDF5_INCLUDE_DIRS})
   recrie a pasta build e compile novamente
 
 
-During the compilation, you might encounter the error "fatal error: LAPACKE_H_PATH-NOTFOUND when building OpenCV". To resolve this, you can run sudo apt-get install liblapacke-dev checkinstall and then modify #include "LAPACKE_H_PATH-NOTFOUND/lapacke.h" to #include "lapacke.h", then run make again.
+NA compilação pode aparecer o erro de "fata error: LAPACKE_H_PATH-NOTFOUND when building OpenCV", para resolver, você pode dar `sudo apt-get install liblapacke-dev checkinstall` e então modificar `#include "LAPACKE_H_PATH-NOTFOUND/lapacke.h"` em `#include "lapacke.h"`, em seguida dar make novamente.
 
-If cmake presents an error similar to the one below:
+Caso no cmake apresente algum erro semelhante ao erro abaixo:
 
   -- Found PkgConfig: /usr/local/bin/pkg-config (found version "0.29.2")
   -- Looking for ccache - found (/usr/local/bin/ccache)
@@ -202,7 +164,7 @@ If cmake presents an error similar to the one below:
   Call Stack (most recent call first):
     CMakeLists.txt:495 (include)
 
-Edit the file cmake/OpenCVCompilerOptions.cmake, and replace the following lines:
+Edite o arquivo cmake/OpenCVCompilerOptions.cmake, e troque as seguintes linhas:
 
        endif()
     else()
@@ -211,7 +173,7 @@ Edit the file cmake/OpenCVCompilerOptions.cmake, and replace the following lines
    endif()
  endif()
 
-For the following ones:
+Pelas linhas abaixo:
 
        endif()
      endif()
@@ -220,7 +182,7 @@ For the following ones:
    endif()
  endif()
 
-=== Install bullet, FANN and Kvaser SDK
+=== Instalar bullet, FANN e Kvaser SDK
 
  sudo apt-get update 
  sudo apt-get install libbullet-dev
@@ -228,17 +190,16 @@ For the following ones:
  wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz
  wget "https://www.kvaser.com/download/?utm_source=software&utm_ean=7330130980754&utm_status=latest" -O linuxcan.tar.gz
 
-Note: The previous procedure to download the LINUXCAN.TAR.GZ file was to go to the website "https://www.kvaser.com/downloads-kvaser/", then select the option "Kvaser LINUX Driver and SDK".
+NOTA: O PROCEDIMENTO ANTERIOR PARA BAIXAR A LINUXCAN.TAR.GZ ERA IR NO SITE "https://www.kvaser.com/downloads-kvaser/", IR NA OPÇÃO "Kvaser LINUX Driver and SDK".
 
  tar -xvf linuxcan.tar.gz
  tar -xvf FANN-2.2.0-Source.tar.gz
 
-Commands above in one line:
+Comandos acima em uma linha:
 
  cd ~/packages_carmen && sudo apt-get update && sudo apt-get install libbullet-dev && wget http://downloads.sourceforge.net/project/fann/fann/2.2.0/FANN-2.2.0-Source.tar.gz && wget "https://www.kvaser.com/download/?utm_source=software&utm_ean=7330130980754&utm_status=latest" -O linuxcan.tar.gz && tar -xvf linuxcan.tar.gz && tar -xvf FANN-2.2.0-Source.tar.gz
 
-
-Continuing with the installation:
+Continuando a instalação:
 
  cd linuxcan
  make
@@ -251,49 +212,48 @@ Continuing with the installation:
  sudo make install
  cd ../..
 
-
-Commands above in one line:
+Comandos acima em uma linha:
 
  cd linuxcan && make && sudo make install && cd ../FANN-2.2.0-Source && mkdir build && cd build && cmake .. && make && sudo make install && cd ~/packages_carmen
 
-=== Install flycapture 2.11 version 
+=== Instalar a versao 2.11 do flycapture 
 
  git clone https://github.com/RhobanDeps/flycapture.git
  cd flycapture
  sudo sh install_flycapture.sh
  cd ..
 
-Commands above in one line:
+Comandos acima em uma linha:
 
  git clone https://github.com/RhobanDeps/flycapture.git && cd flycapture && sudo sh install_flycapture.sh && cd ..
 
-After installing the dependencies, add the following line to the /etc/modules file (IS THIS NECESSARY?):
+Depois de instalar as dependências adicionar a linha abaixo no arquivo /etc/modules (PRECISA?):
 
  raw1394 
 
-=== Install boost:
-Attention: If this link goes offline, obtain it from another source with the same version. CARMEN currently does NOT work with any other version of Boost on Ubuntu 20.04 (older installation).
+=== Instalar a boost:
+Atenção: Caso esse link fique fora do ar, obtenha de outro local com essa mesma versão. O carmen atualmente NÃO funciona com outra versão do boost no ubuntu 20.04 (Instalação antiga)
 
-Due to the conflict with ROS Noetic on Ubuntu 20.04, the Boost installation will not occur in the /usr/local directory but in /usr/local/carmen_boost.
+Devido ao conflito do ROS Noetic no Ubunto 20.04, a instalação da boost não ocorrerá no diretório /usr/local e sim no /usr/local/carmen_boost .
 
-===== UNINSTALL BOOST (If you have the older installation)
+===== DESINSTALAR A BOOST (Caso esteja com a Instalação antiga)
 
-1- Open the terminal (Ctrl+Alt+T) and delete /usr/local/lib/libboost* and /usr/local/include/boost with the following commands:
+1- Abra o terminal (Ctrl+Alt+T) e delete /usr/local/lib/libboost* e /usr/local/include/boost com os seguintes comandos:
 ```
 sudo rm /usr/local/lib/libboost* 
 sudo rm -r /usr/local/include/boost
 ```
 
-2- Go to the packages_carmen folder and remove Boost there as well:
+2- Vá para a pasta packages_carmen  e remova a boost também: 
 ```
 sudo rm -r ~/packages_carmen/boost_1_61_0
 ```
 
-===== BOOST REINSTALLATION
+===== REINSTALAÇÃO DA BOOST 
 
-We will reinstall Boost in /usr/local/carmen_boost instead of /usr/local, due to conflicts with the Boost from ROS.
+Vamos reinstalar a boost no /usr/local/carmen_boost ao inves do /usr/local , devido a conflidos com a boost do ROS.
 
-1- With the terminal open, type:
+1- Com o terminal aberto digite:
 ```
 cd ~/packages_carmen
 tar -xf ~/carmen_lcad/ubuntu_packages/boost_1_61_0.tar.xz -C .
@@ -301,46 +261,46 @@ cd boost_1_61_0
 cpuCores=`cat /proc/cpuinfo | grep "cpu cores" | uniq | awk '{print $NF}'`
 echo "Available CPU cores: "$cpuCores 
 ```
-2- Create "carmen_boost" directory.
+2- Crie o diretório "carmen_boost".
 ```
 sudo mkdir /usr/local/carmen_boost
 ```
 
-3- Edit the constant PREFIX (line 14) in the file bootstrap.sh to "PREFIX=/usr/local/carmen_boost" and save (Ctrl+S):
+3- Edite no arquivo bootstrap.sh a constante PREFIX (linha 14) para "PREFIX=/usr/local/carmen_boost" e salve (Ctrl+S):
 ```
-gedit ~/packages_carmen/boost_1_61_0/bootstrap.sh
+gedit~/packages_carmen/boost_1_61_0/bootstrap.sh
 ```
 
-4- Run the following sh , it will generate the "./b2" executable
+4- Execute o sh , isso ir[a gerar o "./b2"
 ```
 ./bootstrap.sh
 ```
-5- Install boost again:
+5- Instale a boost novamente:
 ```
 sudo ./b2 --with=all -j $cpuCores install
 ```
 ```
 cd ..
 ```
-6- Check if the libs are on the right directory:
+6- Veja se as libs estão no caminho correto:
 ```
 ls /usr/local/carmen_boost/lib 
 ```
-7- Add the following line to ~/.bashrc:
+7- Adicione no ~/.bashrc a seguinte linha:
 ```
 #CARMEN BOOST
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/carmen_boost/lib
 ```
 
-=== Symbolic links for the new Boost path:
+=== Links para o novo local da Boost:
  sudo ln -s /usr/local/carmen_boost/lib/libboost_thread.a /usr/local/carmen_boost/lib/libboost_thread-mt.a
  sudo ln -s /usr/local/carmen_boost/lib/libboost_thread.so /usr/local/carmen_boost/lib/libboost_thread-mt.so
  sudo ln -s /usr/local/carmen_boost/lib/libboost_thread.so.1.61.0 /usr/local/carmen_boost/lib/libboost_thread-mt.so.1.61.0
  
-=== Install PCL 1.8 (It takes a long time. USING '-j' CAN CRASH THE MACHINE!)
-**Tip: Start the installation at night and go to sleep. ATTENTION: Installation on Ubuntu 20.04 requires some changes to the code before compiling PCL. Execute the commands carefully.
+=== Instalar PCL 1.8 (Demora bastante. USAR '-j' PODE TRAVAR A MÁQUINA!)
+**Dica: inicie a instalação a noite e vá dormir.  ATENÇÃO: A instalação no ubuntu 20.04 demanda algumas alterações no código antes de realizar a compilação da pcl. Execute os comandos com atenção.
 
-Due to the Boost installation in the new location, we will need to edit some files.
+Devido a instalação da Boost no novo local, teremos que editar alguns arquivos .
 
  wget https://github.com/PointCloudLibrary/pcl/archive/pcl-1.8.0.tar.gz
  tar -xf pcl-1.8.0.tar.gz
@@ -348,13 +308,13 @@ Due to the Boost installation in the new location, we will need to edit some fil
  mkdir build && cd build
  perl -i.bak  -p -e 's/return \(plane_coeff_d_\);/return \(*plane_coeff_d_\);/g;' ../segmentation/include/pcl/segmentation/plane_coefficient_comparator.h
  cmake ..
- perl -i.bak  -p -e 's/-lm/-lm -llz4/g;' kdtree/CMakeFiles/pcl_kdtree.dir/link.txt # The right approach is to insert this into the PCL cmake file. If someone finds a better way to do this, modify it.
-
-Open the following file:
+ perl -i.bak  -p -e 's/-lm/-lm -llz4/g;' kdtree/CMakeFiles/pcl_kdtree.dir/link.txt # O certo é inserir isso no cmake do pcl, se alguém encontrar uma forma melhor de fazer isso, modifique
+ 
+Abra o arquivo:
 
  gedit ~/packages_carmen/pcl-pcl-1.8.0/cmake/pcl_find_boost.cmake
 
-Change the include_directories and link_directories like this:
+Altere o include_directories e o link_directories assim :
 
 ```
 include_directories(/usr/local/carmen_boost/include SYSTEM ${Boost_INCLUDE_DIRS})
@@ -366,25 +326,24 @@ link_directories(/usr/local/carmen_boost/lib ${Boost_LIBRARY_DIRS})
  cd ../..
 
 
-If the following error occurs: 
+Caso o seguinte erro aconteça : 
 
 ```
 undefined reference to `LZ4_resetStreamHC'
 ```
 
-Open the link.txt :
+Abra o link.txt :
 
  gedit ~/packages_carmen/pcl-pcl-1.8.0/build/kdtree/CMakeFiles/pcl_kdtree.dir/link.txt
 
-And add "-llz4" at the end of the file, then compile again.
+E adicione "-llz4" ao final do arquivo e compile novamente.
 
-=== Install libraries to use KINECT
+=== Instalar bibliotecas para usar KINECT
  sudo apt install libusb-1.0-0
  sudo apt-get install -y libfreenect-dev 
  sudo apt install libfreenect-bin
 
-
-If it doesn't work..
+Se não funcionar...
  wget http://sourceforge.net/projects/libusb/files/libusb-1.0/libusb-1.0.19/libusb-1.0.19.tar.bz2
  tar -xvf libusb-1.0.19.tar.bz2
  cd libusb-1.0.19
@@ -406,32 +365,32 @@ If it doesn't work..
  sudo ldconfig /usr/local/lib64/
  cd ../..
 
-Commands above in one line:
+Comandos acima em uma linha:
 
  wget http://sourceforge.net/projects/libusb/files/libusb-1.0/libusb-1.0.19/libusb-1.0.19.tar.bz2 && tar -xvf libusb-1.0.19.tar.bz2 && cd libusb-1.0.19 && ./configure && make && sudo make install && cd .. && wget https://github.com/OpenKinect/libfreenect/archive/v0.5.7.tar.gz && tar -xzvf v0.5.7.tar.gz && cd libfreenect-0.5.7 && mkdir build && cd build && cmake .. && cp src/libfreenect.pc ../../ &&  make && cp ../src/libfreenect.pc.in src/libfreenect.pc && cp ../fakenect/fakenect.sh.in fakenect/fakenect.sh && sudo make install && sudo ldconfig /usr/local/lib64/ && cd ../..
  
-To test run: 
+Para testar Execute: 
 
  freenect-glview
 
-=== Install G2O library (READ CAREFULLY!):
-Tip: Restart the machine beforehand, it's a time-consuming installation and may freeze the machine.
+=== Instalar biblioteca G2O (LEIA ATENTAMENTE!):
+Dica: Reinicie a máquina antes, é uma instalação demorada e com chances de travar a máquina.
 
-If you have an old version of g2o, remove it from where it was downloaded.
+Se estiver com o g2o antigo, remova-o do local onde foi baixado
 Ex:
   /usr/local/g2o ou ~/packages_carmen/g2o 
 
-And the following folders, if they exist:
+e as seguintes pastas se existirem:
 
   /usr/local/include/g2o
   /usr/local/lib/libg2o*
   Você leu atentamente?!
 
-If there's a more efficient way, please feel free to contribute! =D
+Se houver alguma forma mais eficiente, por favor contribua! =D
 
-It's up to you whether to use /usr/local or ~/packages_carmen to install this library. If you use /usr/local, all commands must be sudo.
+Fica a seu critério usar o /usr/local ou o ~/packages_carmen para instalar essa lib, se usar o /usr/local todos os comandos tem que ser sudo.
 
-INSTALLATION MODEL FOR NEW VERSION of g2o:
+MODELO DE INSTALAÇÃO PARA VERSÃO NOVA do g2o
  
  Tenha certeza de ter lido atentamente o texto anterior até aqui!
  cd ~/packages_carmen
@@ -444,16 +403,16 @@ INSTALLATION MODEL FOR NEW VERSION of g2o:
  sudo make install
  cd ../..
 
-In case there's any compatibility issue with this library in the future, a fork of the latest working version is available on the LCAD git (here [https://github.com/LCAD-UFES/g2o-1.git]).
+Caso no futuro haja alguma problema de compatibilidade com essa LIB, um fork na ultima versão funcionando está no git do lcad (aqui)[https://github.com/LCAD-UFES/g2o-1.git]
 
-((NOTE!)) The OFFICIAL g2o repository HAS BEEN UPDATED TO g++14, and currently, we are using g++11. If it's necessary to use the official version, clone the version from: [https://github.com/RainerKuemmerle/g2o.git] instead of the LCAD version (Install only ONE of the versions).
+(((*OBS!*))O REPOSITÓRIO OFICIAL do g2o FOI ATUALIZADO PARA O g++14 e atualmente estamos no g++11. Caso seja necessário utilizar a versão oficial, efetuar o git clone da versão: https://github.com/RainerKuemmerle/g2o.git em vez da versão do LCAD (Instale apenas UMA das versões).
 
-=== Due to the new location of "libboost", create the symbolic link below.
+Devido ao novo lugar da "libboost", faça o link abaixo.
 
-sudo ln -s /usr/local/carmen_boost/lib/libboost_thread.so /usr/local/carmen_boost/lib/libboost_thread-mt.so
+=== Faça o link do novo local da boost abaixo 
+ sudo ln -s /usr/local/carmen_boost/lib/libboost_thread.so /usr/local/carmen_boost/lib/libboost_thread-mt.so
 
-
-=== Install dlib: 
+=== Instalar dlib: 
 
  cd ~/packages_carmen
  git clone https://github.com/davisking/dlib.git
@@ -466,11 +425,11 @@ sudo ln -s /usr/local/carmen_boost/lib/libboost_thread.so /usr/local/carmen_boos
  sudo make install
  cd ../..
 
-Commands above in one line:
+Comandos acima em uma linha:
 
  cd ~/packages_carmen && git clone https://github.com/davisking/dlib.git && cd dlib/ && git checkout -b v19.17 &&  git pull origin v19.17 && mkdir build && cd build && cmake .. && make -j 8 && sudo make install && cd ../..
 
-=== Install libwnn: 
+=== Instalar libwnn: 
 
  git clone http://github.com/filipemtz/libwnn
  cd libwnn
@@ -480,12 +439,12 @@ Commands above in one line:
  sudo make install
  cd ../..
 
-Commands above in one line:
+Comandos acima em uma linha:
 
  git clone http://github.com/filipemtz/libwnn && cd libwnn && mkdir build && cd build && cmake .. && make -j 8 && sudo make install && cd ../..
 
 
-Observation: If the following error occurs:
+Observação: Caso o seguinte erro aconteça: 
 
  CMake Warning at /home/mscdo/opencv-3.1.0/cmake/OpenCVConfig.cmake:166 (message):
    Found OpenCV Windows Pack but it has no binaries compatible with your
@@ -504,7 +463,7 @@ Observation: If the following error occurs:
    but it set OpenCV_FOUND to FALSE so package "OpenCV" is considered to be
    NOT FOUND.
 
-Delete the contents of the build folder to remove the configuration files, and rerun the cmake command adding the path to the OpenCV build folder: 
+Apague o conteúdo da pasta build para remover os arquivos de configuração, e refaça o comando cmake adicionando o caminho para a pasta build da OpenCV: 
 
  rm -rf libwnn/build/*
  cd libwnn/build
@@ -513,10 +472,10 @@ Delete the contents of the build folder to remove the configuration files, and r
  sudo make install
  cd ../..
 
-=== Install GSL 
+=== Instalar GSL 
  sudo apt-get install libgsl0-dev 
 
-If it doesn't work...
+Se não funcionar...
  wget ftp://ftp.gnu.org/gnu/gsl/gsl-2.4.tar.gz
  tar -zxvf gsl-*.*.tar.gz
  cd gsl-2.4
@@ -525,35 +484,35 @@ If it doesn't work...
  sudo make install
  cd ..
 
-Commands above in one line:
+Comandos acima em uma linha:
 
  wget ftp://ftp.gnu.org/gnu/gsl/gsl-2.4.tar.gz && tar -zxvf gsl-*.*.tar.gz && cd gsl-2.4 && ./configure && make && sudo make install && cd ..
 
-=== Install IMLIB
+=== Instalar IMLIB
  sudo apt-get install libimlib2-dev
 
-If it doesn't work... Go to the carmen_lcad/ubuntu_packages folder and run the following commands:  
+Se não funcionar... Vá para a pasta carmen_lcad/ubuntu_packages e execute os comandos abaixo: 
 
  sudo dpkg -i imlib_1.9.15-20_amd64.deb 
  sudo dpkg -i imlib-devel_1.9.15-20_amd64.deb
 
-TO DO: Check if the steps below are really necessary (*((Vinicius is testing))*)
+TO DO: Checar se os passos abaixo são mesmo necessários ((*(Vinicius esta testando)*)).
 
  sudo ln -s /usr/lib64/libgdk_imlib.so.1.9.15 /usr/lib64/libgdk_imlib.a
  sudo ln -s /usr/src/linux-headers-3.8.0-30/ /usr/src/linux
 
-=== Install ouster sdk
-Download  SDK 0.4.1:
+=== Instalar ouster sdk
+Faça o download do SDK 0.4.1:
 ```sh
  https://drive.google.com/file/d/1L5wQ-yqk9REpW62EWWOS1pmnvYHFsHPE/view?usp=sharing
 ```
 
-Install the dependencies:
+Instale as dependências:
 ```sh
 sudo apt install build-essential cmake libjsoncpp-dev libeigen3-dev libcurl4-openssl-dev \
 libtins-dev libpcap-dev libglfw3-dev libglew-dev
 ```
-Next:
+Em seguida:
  unzip ~/Downloads/ouster_example-master.zip
  mv ouster_example-master ~/packages_carmen/ouster_example-master
  cd ~/packages_carmen/ouster_example-master
@@ -562,8 +521,8 @@ Next:
  make
  sudo make install
 
-=== Install Porcupine -(skip)
-This step is deactivated. The Porcupine GitHub has been updated, and the installation method described is no longer available.
+=== Instalar Porcupine -(pular)
+Este passo esta desativado. O github do Porcupine foi atualizado e não consta mais o modo de instalação descrito
 ```sh
  cd packages_carmen
  git clone https://github.com/Picovoice/Porcupine.git
@@ -578,15 +537,14 @@ This step is deactivated. The Porcupine GitHub has been updated, and the install
 ```
 
 === Voice Interface
-*If you wish to use the voice interface, follow the installation link at:
-https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Voice-Interface-[English]
+* Caso deseje utilizar a interface de voz, siga o link de instalação em:
+https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Voice-Interface
 
+** Será necessário uma conta Google Cloud Console com a opção de crédito habilitada.
 
-**A Google Cloud Console account with the credit option enabled will be required.
+=== Preparação para instalação da MAE e do CARMEN
 
-=== Preparation for MAE and CARMEN installation
-
-Edit the .bashrc (gedit ~/.bashrc) and add at the end
+Edite o .bashrc (gedit ~/.bashrc) e coloque no final
 
  #CARMEN
  export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
@@ -626,26 +584,25 @@ Edit the .bashrc (gedit ~/.bashrc) and add at the end
  export CASADI_DIR=$(/usr/bin/env python3 -c "import casadi; print(casadi.__path__[0])")
  export LD_LIBRARY_PATH=$CASADI_DIR:$LD_LIBRARY_PATH
 
- #NOD_Tracker - always at the end
+ #NOD_Tracker - sempre por ultimo
  export PYTHONPATH=$CARMEN_HOME/src/neural_object_detector3/pedestrian_tracker:$PYTHONPATH
 
-Update the environment variables in all terminals by running the command "bash".
+Atualize as variáveis de ambiente em todos os terminais executando o comando "bash".
 
+=== (Realize esse passo SOMENTE se for trabalhar com o road_mapper, caso contrário pode ignorar, pois esse passo pode quebrar a instalação do carmen) Se você usa Caffe, siga os passos de instalação listados em https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Caffe.
 
-=== (Perform this step ONLY if you are going to work with the road_mapper, otherwise, you can ignore it, as this step may break the Carmen installation) If you use Caffe, follow the installation steps listed at [https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Caffe-[English].
+=== Instalar a MAE
 
-=== Install MAE
-
-Make sure that bash has been updated so that the environment variables are loaded.
+Tenha certeza que o bash foi atualizado de forma que as variáveis de ambiente sejam carregadas.
 
  cd $MAEHOME
  make
 
-Check if the MAE library libnet_conn.a was generated in MAEHOME/lib and if the MAE compiler netcomp was generated in MAEHOME/bin.
+Verifique se a biblioteca da MAE libnet_conn.a foi gerado em MAEHOME/lib e se o compilador da MAE netcomp foi gerado em MAEHOME/bin.
 
-=== Install CARMEN 
+=== Instalar o CARMEN 
 
-IMPORTANT: (1) If your computer does not have an NVIDIA graphics card, Edit the Makefile with 'gedit ../src/Makefile &' and comment out the packages 'tracker', 'neural_object_detector', and 'traffic_light'.
+IMPORTANTE: (1) Se o seu computador não possui placa de vídeo NVIDIA, Editar o Makefile com 'gedit ../src/Makefile &' e comentar os pacotes 'tracker', 'neural_object_detector' e 'traffic_light'. 
 
  cd $CARMEN_HOME/src
  ./configure --nojava  --nozlib --nocuda
@@ -655,46 +612,42 @@ IMPORTANT: (1) If your computer does not have an NVIDIA graphics card, Edit the 
  enter nessa linha -> Install path [/usr/local/]: 
  Robot numbers [*]: 1,2
 
-To compile, use the make_all script. It cleans the files generated in the previous make (make clean) and executes the installation of all Carmen packages. *Congratulations to Rafael for writing this script! =D*
-Rafael's script has two steps. In the first one, it may display some errors on the screen, but it's okay. In the second step, the actual compilation occurs. In this phase, the script should proceed to the end without errors.
-Anyone who prefers can use the 'make' command in the carmen_lcad/src folder (see notes below).
+Para compilar, use o script make_all. Ele limpa os arquivos gerados no make anterior (make clean) e executa a instalação de todos os pacotes do Carmen. *Parabéns ao Rafael por ter escrito este script! =D* 
+O script do Rafael tem duas etapas. Na primeira, ele pode mostrar alguns erros na tela, mas não tem problema. Na segunda etapa, é onde a compilação acontece de verdade. Nessa fase, o script deveria ir até o final sem erros.
+Quem quiser, pode usar o comando 'make' na pasta carmen_lcad/src (veja observações abaixo). 
 
  cd ..
  cd bin
- ./make_all        (See below before proceeding) 
+ ./make_all        (veja abaixo antes de prosseguir) 
 
-IMPORTANT 0: It's not necessary to use the script. Just go to "/src" and use make. You'll encounter some errors related to headers or module libraries. To resolve these problems, simply use the terminal inside "/src" and run "find . -name "module_name", find the module folder, and run "make" inside it. Return to "/src" and run "make" again to resume compilation. Do not execute "./make_all" located in "/bin", as it cleans the binaries and removes all the changes you've made.
+IMPORTANTE 0: Não é nessário usar o script, apenas vá no "/src" e use o make. Dará alguns erros em relação a headers ou libs de módulos, para resolver esses problemas apenas use o terminal dentro do "/src" "find . -name "*nome_do_modulo*" ", ache a pasta do modulo e dê "make" nela. Retorne ao "/src" e dê "make" denovo para retomar a compilação. Não execute o "./make_all" presente no "/bin", uma vez que ele executa um "clean" nos binários e remove todas as alterações que você fez.
 
-IMPORTANT 1: If there's a compilation error due to the lack of the lippicv library (modules Road_finding, moving_objects..), locate the libippicv library (find /usr/local/ -name "libippicv*" ) and add the folder where it's located to the path, or simply copy it to the /usr/local/lib folder.
+IMPORTANTE 1: Se der erro na compilação por falta da biblioteca lippicv (modulos Road_finding, moving_objets..) localize a biblioteca libippicv (find /usr/local/ -name "libippicv*" ) e coloque a pasta onde ela está localizada no path, ou simplesmente copie a mesma para a pasta usr/local/lib
 
-IMPORTANT 2: Due to the compilation order of Carmen, errors like "carmen/web_cam_interface.h: No such file or directory" may appear during the compilation of some modules. When this happens, enter the directory of the module (e.g., "web_cam") that had the error, compile it, and try again. This can also happen with libraries during the linking phase. In this case, the error will be something like "cannot find -llane_detector_interface". The solution is the same as in the previous case, enter the "lane_detector" directory, compile the module, and try again.
+IMPORTANTE 2: Em função da ordem de compilação do Carmen, podem aparecer erros do tipo "carmen/web_cam_interface.h: No such file or directory" durante a compilação de alguns módulos. Quando isso acontecer, entre na pasta do modulo (e.g., "web_cam") que apresentou erro, compile o mesmo, e tente novamente. Isso pode acontecer com bibliotecas também durante a fase de linking. Nesse caso, o erro vai ser algo como "cannot find -llane_detector_interface". A solução é a mesma do caso anterior, entre no diretório "lane_detector", compile o módulo, e tente novamente.
 
-IMPORTANT 3: If you get the error "bash: ./configure: Permission denied". Run the command chmod +x configure.
+IMPORTANTE 4: Se der o erro "bash: ./configure: Permissão negada". Realize o comando chmod +x configure
 
-IMPORTANT 4: If there's an error during compilation due to the traffic_lights module, navigate to the ~/carmen_lcad/src/traffic_light directory, run make, then go back to the ~/carmen_lcad/src directory, and run make. DO NOT run ./make_all afterward.
+IMPORTANTE 5: Se der erro na compilação por conta do traffic_lights, entre na pasta ~/carmen_lcad/src/traffic_light, dê um make, depois vá até a pasta ~/carmen_lcad/src, e dê um make. NÃO execute o ./make_all após isso
 
-
-=== Download updated car maps (note: Help keep these links updated!)
+=== Baixar mapas do carro atualizado (Obs.: Ajude a manter esses links atualizados!)
 
 map_ida_guarapari-20170403-3[https://drive.google.com/open?id=1PCnMImaJ59EPBnjI2ZCGebtOOs8ku_f5]
 
 Mapa Volta Da Ufes Atualizado[https://drive.google.com/drive/folders/1TxcDDNIBQPujiUD0fW3Oszm6tFgE7a2N?usp=sharing]
 
-Unzip to the carmen_lcad/data folder
+Descompacte para a pasta carmen_lcad/data
 
-
-=== To store your git login and password:
+=== Para armazenar seu login e senha do git:
   git config credential.helper store
 Git will store your credentials in clear text in a local file (.git-credentials) under your project directory (see below for the "home" directory)
 
-=== Create data folder with permission:
+=== Criar pasta dados com permissão:
   sudo mkdir /dados
   sudo chmod -R 777 /dados
 
-=== Test the installation
+=== Teste a instalação
+Para testar se a instalação foi bem sucedida, execute o Carmen seguindo os passos no vídeo {First execution of Carmen-LCAD software}[https://youtu.be/O9rIQzc9N-o].
 
-To test if the installation was successful, run Carmen following the steps in the video. {First execution of Carmen software}[https://www.youtube.com/watch?v=O9rIQzc9N-o].
-
-
-=== Only for installation on IARA
-If installing Carmen on the IARA computer, access {Additional steps for installation on the IARA computer}[https://github.com/LCAD-UFES/carmen_lcad/wiki/Passos-adicionais-para-instala%C3%A7%C3%A3o-no-computador-da-IARA].
+=== Somente para instalação na IARA
+Caso a instalação do Carmen esteja sendo feita no computador da IARA, acesse {Passos adicionais para instalação no computador da IARA}[https://github.com/LCAD-UFES/carmen_lcad/wiki/Passos-adicionais-para-instala%C3%A7%C3%A3o-no-computador-da-IARA].
