@@ -31,7 +31,19 @@ NOTE: If you're getting Carmen from a USB drive, run "git pull" before starting 
  sudo apt-get install swig \
  libgtk2.0-dev \
  libimlib2 libimlib2-dev \
-	@@ -47,9 +54,10 @@ NOTE: If you're getting Carmen from a USB drive, run "git pull" before starting
+ imagemagick libmagick++-dev \
+ libwrap0 libwrap0-dev tcpd \
+ libncurses5 libncurses5-dev libgsl23 \
+ libdc1394-22 libdc1394-22-dev libdc1394-utils \
+ libgtkglext1 libgtkglext1-dev \
+ libgtkglextmm-x11-1.2-0v5 \
+ libglade2-0 libglade2-dev \
+ freeglut3 freeglut3-dev \
+ libcurl4 libcurl4-nss-dev \
+ libkml-dev \
+ liburiparser1 liburiparser-dev \
+ libusb-1.0-0 libusb-1.0-0-dev libusb-dev \
+ libxi-dev libxi6 \
  libxmu-dev libxmu6 \
  build-essential libforms-dev \
  byacc flex doxygen libgflags-dev 
@@ -41,10 +53,24 @@ NOTE: If you're getting Carmen from a USB drive, run "git pull" before starting 
  sudo apt-get install libespeak-dev libfftw3-dev pkg-config \
  libavcodec-dev libavformat-dev libswscale-dev libtbb2 libtbb-dev \
  libjpeg-dev libpng-dev libpng++-dev libtiff-dev \
-	@@ -70,34 +78,60 @@ NOTE: If you're getting Carmen from a USB drive, run "git pull" before starting
+ libgstreamer-plugins-base1.0-dev gimp meld vim \
+ python-numpy python-dev python3-numpy python3-dev \
+ python3-pip python3-wheel \
+ g++ mpi-default-dev openmpi-bin openmpi-common \
+ libqhull* libgtest-dev git-core \
+ libflann1.9 \
+ libeigen3-dev \
+ libboost-all-dev libflann-dev libproj-dev libsuitesparse-dev libqt4-dev qt4-qmake \
+ make libtiff5-dev tcsh wget \
+ linux-headers-`uname -r` kmod libraw1394-11 libgtkmm-2.4-dev libglademm-2.4-dev \
+ libgtkglextmm-x11-1.2-dev libudev-dev \
+ libvtk6* \
+ qttools5-dev libasound2-dev \
+ mpg123 portaudio19-dev libjsoncpp-dev \
  libglew2.1 libglew-dev \
  libgtk-3-dev \
  cmake cmake-curses-gui cmake-qt-gui mlocate inkscape gnuplot-qt
+
 
 Note: libglewmx-dev was removed from the list because it was causing conflicts on Ubuntu 18.04. If someone verifies that it's necessary, please check the correct version that doesn't cause conflicts.
 
