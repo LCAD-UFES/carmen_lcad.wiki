@@ -16,7 +16,7 @@
 
  git clone https://github.com/wkhtmltopdf/qt.git
  cd qt
- CXXFLAGS="-fpermissive -Wno-deprecated-copy -Wno-class-memaccess -Wno-parentheses -Wno-implicit-fallthrough -Wno-deprecated-declarations -Wno-unused-function -Wno-misleading-indentation -Wno-cast-function-type -Wno-terminate -Wno-placement-new" ./configure -prefix /usr/local/qt4.8.7 -opensource -confirm-license -release -shared -no-phonon -no-phonon-backend -no-webkit -openssl -I /usr/local/ssl/include -L /usr/local/ssl/lib
+ CXXFLAGS="-std=gnu++98 -fpermissive -Wno-deprecated-copy -Wno-class-memaccess -Wno-parentheses -Wno-implicit-fallthrough -Wno-deprecated-declarations -Wno-unused-function -Wno-misleading-indentation -Wno-cast-function-type -Wno-terminate -Wno-placement-new" ./configure -prefix /usr/local/qt4.8.7 -opensource -confirm-license -release -shared -no-phonon -no-phonon-backend -no-webkit -openssl -I /usr/local/ssl/include -L /usr/local/ssl/lib
 
 Edit the file src/corelib/global/qglobal.h and, in line 2500, replace the break by a continue.
 
