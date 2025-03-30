@@ -1,4 +1,7 @@
 === Install Qt4 in Argos:
+
+First, install openssl-1.0.2u:
+
  cd ~/packages_carmen
  wget wget https://www.openssl.org/source/old/1.0.2/openssl-1.0.2u.tar.gz
  tar -xvzf openssl-1.0.2u.tar.gz
@@ -9,14 +12,34 @@
  sudo ldconfig
  sudo updatedb
  cd ../..
+
+
+Then, download and configure Qt4:
+
+ wget https://download.qt.io/archive/qt/4.8/4.8.7/qt-everywhere-opensource-src-4.8.7.tar.gz
+ tar -xvzf qt-everywhere-opensource-src-4.8.7.tar.gz
+ cd qt-everywhere-opensource-src-4.8.7
+ CXXFLAGS="-fpermissive -Wno-deprecated-copy -Wno-class-memaccess -Wno-parentheses -Wno-implicit-fallthrough -Wno-deprecated-declarations -Wno-unused-function -Wno-misleading-indentation -Wno-cast-function-type -Wno-terminate -Wno-placement-new" ./configure -prefix /usr/local/qt4.8.7 -opensource -confirm-license -release -shared -no-phonon -no-phonon-backend -no-webkit -openssl -I /usr/local/ssl/include -L /usr/local/ssl/lib
+
+Download and apply this patch:
+
+ wget -O qtscript-4.8.7-gcc-6.0.patch https://bugs.gentoo.org/attachment.cgi?id=433746
+ patch -p1 < qtscript-4.8.7-gcc-6.0.patch
+
+Edit the file ./src/sql/drivers/mysql/qsql_mysql.cpp and add "typedef bool my_bool;" to line 57.
+
+Edit the file ./src/plugins/accessible/widgets/itemviews.cpp and chamge line 396 from:
  
- # wget https://download.qt.io/archive/qt/4.8/4.8.7/qt-everywhere-opensource-src-4.8.7.tar.gz
- # tar -xvzf qt-everywhere-opensource-src-4.8.7.tar.gz
- # cd qt-everywhere-opensource-src-4.8.7
+ view()->selectionModel()->select(index, QItemSelectionModel::Columns & QItemSelectionModel::Deselect);
 
- git clone https://github.com/wkhtmltopdf/qt.git
- cd qt
- CXXFLAGS="-std=gnu++98 -fpermissive -Wno-deprecated-copy -Wno-class-memaccess -Wno-parentheses -Wno-implicit-fallthrough -Wno-deprecated-declarations -Wno-unused-function -Wno-misleading-indentation -Wno-cast-function-type -Wno-terminate -Wno-placement-new" ./configure -prefix /usr/local/qt4.8.7 -opensource -confirm-license -release -shared -no-phonon -no-phonon-backend -no-webkit -openssl -I /usr/local/ssl/include -L /usr/local/ssl/lib
+to:
+ 
+ view()->selectionModel()->select(index, (QItemSelectionModel::SelectionFlags) (QItemSelectionModel::Columns & QItemSelectionModel::Deselect));
 
-Edit the file src/corelib/global/qglobal.h and, in line 2500, replace the break by a continue.
+
+Finally, compile Qt4:
+ 
+ make -j 12
+ sudo make install
+
 
