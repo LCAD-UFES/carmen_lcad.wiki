@@ -13,8 +13,9 @@ First, install openssl-1.0.2u:
  sudo updatedb
  cd ../..
 
-Include the lines belo in ~/.bashrc:
+Include the lines below in ~/.bashrc:
 
+ #OpenSSL 1.0.x -> due to installation of Qt4 via source
  export PATH=/usr/local/ssl/bin:$PATH
  export LD_LIBRARY_PATH=/usr/local/ssl/lib:$LD_LIBRARY_PATH
  export OPENSSL_LIBS='-L/usr/local/ssl/lib -lssl -lcrypto'
@@ -50,4 +51,12 @@ Finally, compile Qt4:
  make -j 12
  sudo make install
 
+Include the following lines in ~/.bashrc:
 
+ #Qt4
+ export PATH=/usr/local/qt4.8.7/bin:$PATH
+ export LD_LIBRARY_PATH=/usr/local/qt4.8.7/lib:$LD_LIBRARY_PATH
+
+And add the following link:
+
+ sudo ln -s /usr/local/qt4.8.7/bin/qmake /usr/local/qt4.8.7/bin/qmake-qt4
