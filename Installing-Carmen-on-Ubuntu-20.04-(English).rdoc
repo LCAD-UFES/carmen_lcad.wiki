@@ -27,6 +27,9 @@ NOTE: If you're getting Carmen from a USB drive, run "git pull" before starting 
  sudo add-apt-repository ppa:rock-core/qt4
  sudo apt update
 
+If you are installing carmen_lcad in the Argos robot (Jetson machine), please install Qt4 via source:
+[https://github.com/LCAD-UFES/carmen_lcad/wiki/Instaling-Qt4-in-Argos]
+
 === Install the following libraries/packages:
  sudo apt-get install swig \
  libgtk2.0-dev \
