@@ -13,9 +13,17 @@ First, install openssl-1.0.2u:
  sudo updatedb
  cd ../..
 
+Include the lines belo in ~/.bashrc:
 
-Then, download and configure Qt4:
+ export PATH=/usr/local/ssl/bin:$PATH
+ export LD_LIBRARY_PATH=/usr/local/ssl/lib:$LD_LIBRARY_PATH
+ export OPENSSL_LIBS='-L/usr/local/ssl/lib -lssl -lcrypto'
+ export OPENSSL_INCDIR=/usr/local/ssl/include
+ export OPENSSL_LIBDIR=/usr/local/ssl/lib
 
+Restart the terminal and, then, download and configure Qt4:
+
+ cd ~/packages_carmen
  wget https://download.qt.io/archive/qt/4.8/4.8.7/qt-everywhere-opensource-src-4.8.7.tar.gz
  tar -xvzf qt-everywhere-opensource-src-4.8.7.tar.gz
  cd qt-everywhere-opensource-src-4.8.7
