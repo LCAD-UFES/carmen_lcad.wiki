@@ -60,3 +60,22 @@ Include the following lines in ~/.bashrc:
 And add the following link:
 
  sudo ln -s /usr/local/qt4.8.7/bin/qmake /usr/local/qt4.8.7/bin/qmake-qt4
+
+=== Install ICP in Argos:
+
+Download the IPC for Jetson from:
+ 
+ https://drive.google.com/file/d/1ZfF7nIi2aTKff9CbO68mNrufM8BBCxDO/view?usp=sharing
+
+Then:
+ 
+ cd ~/packages_carmen
+ unzip ~/Downloads/ipc.zip
+ cd ipc
+ mkdir build
+ cd build
+ cmake ..
+ make
+ sudo cp c/central /usr/local/bin/
+ sudo cp c/libs/libipc.a /usr/local/lib/
+  
