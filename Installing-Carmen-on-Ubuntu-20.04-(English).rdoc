@@ -92,7 +92,7 @@ Next:
 === Install the CasADi optimization library:
  pip3 install casadi
 
-=== If your computer has an NVIDIA card, follow the steps listed at https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA-11-[English]
+=== If your computer has an NVIDIA card, follow the steps listed at https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-CUDA-11
 
 === For Eclipse installation, follow the steps listed at https://github.com/LCAD-UFES/carmen_lcad/wiki/Installing-Eclipse.
 
