@@ -600,6 +600,25 @@ Tenha certeza que o bash foi atualizado de forma que as variáveis de ambiente s
 
 Verifique se a biblioteca da MAE libnet_conn.a foi gerado em MAEHOME/lib e se o compilador da MAE netcomp foi gerado em MAEHOME/bin.
 
+Para arquiteturas ARM ( Como o Argos e Prometheus ), pode aparecer o seguinte erro : 
+```
+gcc: error: unrecognized command line option ‘-mpopcnt’
+gcc: error: unrecognized command line option ‘-mfpmath=sse’
+gcc: error: unrecognized command line option ‘-msse2’
+gcc: error: unrecognized command line option ‘-msse4.2’
+```
+Já que essas opções não existem para ela, apague essas linhas de comando do ´$MAEHOME/src/Makefile` e as substitua por : 
+
+```
+-march=armv8-a+simd
+```
+E instale a seguinte lib : 
+```
+sudo apt update
+sudo apt install libfl-dev
+```
+E tente compilar novamente
+
 === Instalar o CARMEN 
 
 IMPORTANTE: (1) Se o seu computador não possui placa de vídeo NVIDIA, Editar o Makefile com 'gedit ../src/Makefile &' e comentar os pacotes 'tracker', 'neural_object_detector' e 'traffic_light'. 
