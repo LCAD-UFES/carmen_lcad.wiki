@@ -623,7 +623,7 @@ E tente compilar novamente
 
 IMPORTANTE: (1) Se o seu computador não possui placa de vídeo NVIDIA, Editar o Makefile com 'gedit ../src/Makefile &' e comentar os pacotes 'tracker', 'neural_object_detector' e 'traffic_light'. 
 
-IMPORTANTE: (2) Se não ache o header do linux ( problema que ocorreu no Prometheus ), edite a linha 945 do script do configure, e coloque o path para o /include fixo ( ou edite e deixe fixo a variável path ), o header do linux pode ser encontrado em `ls /usr/src/ | grep linux-headers`.
+IMPORTANTE: (2) Se não ache o header do linux ( problema que ocorreu no Prometheus ), edite a linha 945 do script do configure, e coloque o path para o /include fixo ( ou edite e deixe fixo a variável path ), o header do linux pode ser encontrado em 'ls /usr/src/ | grep linux-headers'.
 
  cd $CARMEN_HOME/src
  ./configure --nojava  --nozlib --nocuda
