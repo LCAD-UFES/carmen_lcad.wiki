@@ -431,7 +431,7 @@ Comandos acima em uma linha:
 
 === Instalar libwnn: 
 
- git clone http://github.com/filipemtz/libwnn
+ git clone https://github.com/filipemtz/libwnn
  cd libwnn
  mkdir build && cd build
  cmake ..
