@@ -32,7 +32,7 @@ tar -xvf log_volta_da_ufes_20230422-1.tar.gz
 Antes de rodar o process, é necessário iniciar o módulo central, para isso abra um terminal e execute:
 
 ```bash
-~/carmen_lcad/bin/
+cd ~/carmen_lcad/bin/
 ./central
 ```
 
@@ -50,7 +50,7 @@ Para rodar o playback, execute o process, que define:
 Abra outro terminal e execute o comando:
 
 ```bash
-~/carmen_lcad/bin/
+cd ~/carmen_lcad/bin/
 ./proccontrol process-volta_da_ufes_playback_viewer_3D.ini
 ```
 
