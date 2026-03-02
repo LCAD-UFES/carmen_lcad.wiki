@@ -670,5 +670,8 @@ Git will store your credentials in clear text in a local file (.git-credentials)
 === Teste a instalação
 Para testar se a instalação foi bem sucedida, execute o Carmen seguindo os passos no vídeo {First execution of Carmen-LCAD software}[https://youtu.be/O9rIQzc9N-o].
 
+=== Modo playback
+Para aprender a usar no modo playback siga o tutorial nesse link https://github.com/LCAD-UFES/carmen_lcad/wiki/Running-CARMEN-on-playback-mode.
+
 === Somente para instalação na IARA
 Caso a instalação do Carmen esteja sendo feita no computador da IARA, acesse {Passos adicionais para instalação no computador da IARA}[https://github.com/LCAD-UFES/carmen_lcad/wiki/Passos-adicionais-para-instala%C3%A7%C3%A3o-no-computador-da-IARA].
