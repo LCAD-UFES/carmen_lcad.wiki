@@ -675,3 +675,12 @@ To learn how to use the system in Playback mode, follow the tutorial available a
 
 === Only for installation on IARA
 If installing Carmen on the IARA computer, access {Additional steps for installation on the IARA computer}[https://github.com/LCAD-UFES/carmen_lcad/wiki/Passos-adicionais-para-instala%C3%A7%C3%A3o-no-computador-da-IARA].
+
+=== Only for installation on Hercules
+If you are going to use Hercules, install ROS1 Noetic and run the command below:
+
+ cd ~/carmen_lcad/src/ros_bridge/ros1_noetic_ros_drive
+ source /opt/ros/noetic/setup.bash
+ catkin_make
+
+Also install the I2CA/catkin_ws repository.
